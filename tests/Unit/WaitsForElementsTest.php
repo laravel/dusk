@@ -3,6 +3,7 @@
 namespace Laravel\Dusk\Tests\Unit;
 
 use Facebook\WebDriver\Exception\TimeOutException;
+use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Facebook\WebDriver\Remote\RemoteWebElement;
 use Facebook\WebDriver\WebDriver;
 use Facebook\WebDriver\WebDriverWait;
@@ -29,7 +30,7 @@ class WaitsForElementsTest extends TestCase
         $element->shouldReceive('getText')->andReturn('bar');
         $element->shouldReceive('isDisplayed')->andReturnTrue();
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(5, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -59,7 +60,7 @@ class WaitsForElementsTest extends TestCase
     {
         Browser::$waitSeconds = 2;
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(2, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -82,7 +83,7 @@ class WaitsForElementsTest extends TestCase
     {
         Browser::$waitSeconds = 2;
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(0, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -103,7 +104,7 @@ class WaitsForElementsTest extends TestCase
 
     public function test_wait_using()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(5, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -119,7 +120,7 @@ class WaitsForElementsTest extends TestCase
     {
         Browser::$pauseBeforeWaiting = false;
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(5, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -136,7 +137,7 @@ class WaitsForElementsTest extends TestCase
     {
         $this->expectException(TimeOutException::class);
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -150,7 +151,7 @@ class WaitsForElementsTest extends TestCase
 
     public function test_can_wait_for_location()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')
             ->with("return window.location.pathname == '/home';")
             ->andReturnTrue();
@@ -165,7 +166,7 @@ class WaitsForElementsTest extends TestCase
 
     public function test_can_wait_for_a_url_location()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')
             ->with('return `${location.protocol}//${location.host}${location.pathname}` == \'http://example.com/home\';')
             ->andReturnTrue();
@@ -180,7 +181,7 @@ class WaitsForElementsTest extends TestCase
 
     public function test_can_wait_for_a_ssl_url_location()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')
             ->with('return `${location.protocol}//${location.host}${location.pathname}` == \'https://example.com/home\';')
             ->andReturnTrue();
@@ -197,7 +198,7 @@ class WaitsForElementsTest extends TestCase
     {
         $this->swapUrlGenerator();
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')
             ->with("return window.location.pathname == '/home/';")
             ->andReturnTrue();
@@ -215,7 +216,7 @@ class WaitsForElementsTest extends TestCase
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('Discount: 20%');
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(2, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -235,7 +236,7 @@ class WaitsForElementsTest extends TestCase
             ->times(3)
             ->andReturn('Discount: 20%', 'Discount: 20%', 'SOLD OUT!');
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(2, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -255,7 +256,7 @@ class WaitsForElementsTest extends TestCase
             ->times(2)
             ->andReturn(true, false);
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(2, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -272,7 +273,7 @@ class WaitsForElementsTest extends TestCase
     {
         $element = m::mock(RemoteWebElement::class);
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -290,7 +291,7 @@ class WaitsForElementsTest extends TestCase
 
     public function test_wait_until_present_failure_message()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -313,7 +314,7 @@ class WaitsForElementsTest extends TestCase
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('Discount: 20%');
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -336,7 +337,7 @@ class WaitsForElementsTest extends TestCase
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('Discount: None');
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -356,7 +357,7 @@ class WaitsForElementsTest extends TestCase
 
     public function test_wait_for_text_in_failure_message_containing_a_percent_character()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -377,7 +378,7 @@ class WaitsForElementsTest extends TestCase
 
     public function test_wait_for_attribute_in_failure_message_containing_a_percent_character()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -398,7 +399,7 @@ class WaitsForElementsTest extends TestCase
 
     public function test_wait_for_link_failure_message_containing_a_percent_character()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->andThrow(TimeOutException::class, 'Waited 1 seconds for link [https://laravel.com?q=foo%20bar].');
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
@@ -416,7 +417,7 @@ class WaitsForElementsTest extends TestCase
 
     public function test_wait_for_location_failure_message_containing_a_percent_character()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->andThrow(TimeOutException::class, 'Waited 1 seconds for location [https://laravel.com?q=foo%20bar].');
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
@@ -437,7 +438,7 @@ class WaitsForElementsTest extends TestCase
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isEnabled')->andReturnTrue();
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -455,7 +456,7 @@ class WaitsForElementsTest extends TestCase
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isEnabled')->andReturn(false);
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -473,7 +474,7 @@ class WaitsForElementsTest extends TestCase
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('Discount: 20%');
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(2, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -492,7 +493,7 @@ class WaitsForElementsTest extends TestCase
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getAttribute')->with('data-state')->andReturn('open');
 
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(1, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
         });
@@ -508,7 +509,7 @@ class WaitsForElementsTest extends TestCase
 
     public function test_wait_for_link()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')
             ->times(1)
             ->andReturnTrue();
@@ -534,7 +535,7 @@ JS;
 
     public function test_wait_until_vue()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->andReturn('bar');
         $driver->shouldReceive('wait')->with(2, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
@@ -550,7 +551,7 @@ JS;
 
     public function test_wait_until_vue_is_not()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->andReturn('bar');
         $driver->shouldReceive('wait')->with(2, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
@@ -566,7 +567,7 @@ JS;
 
     public function test_wait_for_dialog()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('wait')->with(2, 100)->andReturn($driverWait = m::mock(WebDriverWait::class));
         $driverWait->shouldReceive('until')->andReturnTrue();
 
@@ -577,7 +578,7 @@ JS;
 
     public function test_wait_for_reload()
     {
-        $driver = m::mock(WebDriver::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')
             ->times(2)
             ->andReturnTrue();
@@ -592,11 +593,12 @@ JS;
 
     public function test_wait_for_event()
     {
-        $driver = m::mock(WebDriver::class);
+        $form = m::mock(RemoteWebElement::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('manage->timeouts->setScriptTimeout')->with(3);
         $driver->shouldReceive('executeAsyncScript')->with(
             'eval(arguments[0]).addEventListener(arguments[1], () => arguments[2](), { once: true });',
-            ['body form', 'submit']
+            [$form, 'submit']
         );
         $driver->shouldReceive('wait')->with(3, 100)->andReturnUsing(function ($seconds, $interval) use ($driver) {
             return new WebDriverWait($driver, $seconds, $interval);
@@ -605,7 +607,7 @@ JS;
         $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('findOrFail')
             ->with('form')
-            ->andReturn('body form');
+            ->andReturn($form);
 
         $browser = new Browser($driver, $resolver);
 

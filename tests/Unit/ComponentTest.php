@@ -2,12 +2,12 @@
 
 namespace Laravel\Dusk\Tests\Unit;
 
+use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Laravel\Dusk\Browser;
 use Laravel\Dusk\Component;
 use Laravel\Dusk\Page;
 use Mockery as m;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 
 class ComponentTest extends TestCase
 {
@@ -18,7 +18,7 @@ class ComponentTest extends TestCase
 
     public function test_within_method_triggers_assertion()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $browser->within($component = new TestComponent, function ($browser) {
@@ -32,7 +32,7 @@ class ComponentTest extends TestCase
 
     public function test_within_method_resolver_prefix()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $browser->within($component = new TestComponent, function ($browser) {
@@ -50,7 +50,7 @@ class ComponentTest extends TestCase
 
     public function test_within_method_component_macros()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $browser->within($component = new TestComponent, function ($browser) {
@@ -66,7 +66,7 @@ class ComponentTest extends TestCase
 
     public function test_within_method_component_elements()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $browser->within($component = new TestComponent, function ($browser) {
@@ -87,7 +87,7 @@ class ComponentTest extends TestCase
 
     public function test_within_method_root_selector_can_be_dusk_hook()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $component = new TestComponent;
@@ -100,7 +100,7 @@ class ComponentTest extends TestCase
 
     public function test_within_method_root_selector_can_be_element_alias()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $component = new TestComponent;
@@ -113,7 +113,7 @@ class ComponentTest extends TestCase
 
     public function test_within_method_component_overrides_page_macros()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $browser->on($page = new TestPage);
@@ -132,7 +132,7 @@ class ComponentTest extends TestCase
 
     public function test_within_method_chains()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $browser->within(new TestComponent, function ($browser) {
@@ -156,7 +156,7 @@ class ComponentTest extends TestCase
 
     public function test_component_method_triggers_assertion()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $scoped = $browser->component(new TestComponent);
@@ -168,7 +168,7 @@ class ComponentTest extends TestCase
 
     public function test_component_method_resolver_prefix()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $scoped = $browser->component(new TestComponent);
@@ -184,7 +184,7 @@ class ComponentTest extends TestCase
 
     public function test_component_method_component_macros()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $scoped = $browser->component(new TestComponent);
@@ -198,7 +198,7 @@ class ComponentTest extends TestCase
 
     public function test_component_method_component_elements()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $scoped = $browser->component(new TestComponent);
@@ -217,7 +217,7 @@ class ComponentTest extends TestCase
 
     public function test_component_method_root_selector_can_be_dusk_hook()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $component = new TestComponent;
@@ -229,7 +229,7 @@ class ComponentTest extends TestCase
 
     public function test_component_method_root_selector_can_be_element_alias()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $component = new TestComponent;
@@ -241,7 +241,7 @@ class ComponentTest extends TestCase
 
     public function test_component_method_overrides_page_macros()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $browser->on($page = new TestPage);
@@ -260,7 +260,7 @@ class TestPage extends Page
 {
     public $macroed = false;
 
-    public function url()
+    public function url(): string
     {
         return '/login';
     }
@@ -282,12 +282,12 @@ class TestComponent extends Component
     public $asserted = false;
     public $macroed = false;
 
-    public function assert(Browser $browser)
+    public function assert(Browser $browser): void
     {
         $this->asserted = true;
     }
 
-    public function selector()
+    public function selector(): string
     {
         return $this->selector;
     }
@@ -297,7 +297,7 @@ class TestComponent extends Component
         $this->macroed = true;
     }
 
-    public function elements()
+    public function elements(): array
     {
         return [
             '@component-alias' => '#component-alias',
@@ -311,12 +311,12 @@ class TestNestedComponent extends Component
     public $asserted = false;
     public $macroed = false;
 
-    public function selector()
+    public function selector(): string
     {
         return '#nested-root';
     }
 
-    public function assert(Browser $browser)
+    public function assert(Browser $browser): void
     {
         $this->asserted = true;
     }
@@ -326,7 +326,7 @@ class TestNestedComponent extends Component
         $this->macroed = true;
     }
 
-    public function elements()
+    public function elements(): array
     {
         return [
             '@nested-alias' => '#nested-alias',
