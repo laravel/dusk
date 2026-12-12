@@ -5,6 +5,7 @@ namespace Laravel\Dusk;
 use Exception;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\TestCase as FoundationTestCase;
 use Laravel\Dusk\Chrome\SupportsChrome;
 use Laravel\Dusk\Concerns\ProvidesBrowser;
@@ -40,7 +41,7 @@ abstract class TestCase extends FoundationTestCase
      *
      * @return \Facebook\WebDriver\Remote\RemoteWebDriver
      */
-    protected function driver()
+    protected function driver(): RemoteWebDriver
     {
         return RemoteWebDriver::create(
             $_ENV['DUSK_DRIVER_URL'] ?? env('DUSK_DRIVER_URL') ?? 'http://localhost:9515',
@@ -53,7 +54,7 @@ abstract class TestCase extends FoundationTestCase
      *
      * @return string
      */
-    protected function baseUrl()
+    protected function baseUrl(): string
     {
         return rtrim(config('app.url'), '/');
     }
@@ -61,11 +62,11 @@ abstract class TestCase extends FoundationTestCase
     /**
      * Return the default user to authenticate.
      *
-     * @return \App\Models\User|int|null
+     * @return \Illuminate\Contracts\Auth\Authenticatable|int|string|null
      *
      * @throws \Exception
      */
-    protected function user()
+    protected function user(): Authenticatable|int|string|null
     {
         throw new Exception('User resolver has not been set.');
     }
@@ -93,7 +94,7 @@ abstract class TestCase extends FoundationTestCase
      *
      * @return bool
      */
-    protected static function runningInSail()
+    protected static function runningInSail(): bool
     {
         return isset($_ENV['LARAVEL_SAIL']) && $_ENV['LARAVEL_SAIL'] == '1';
     }

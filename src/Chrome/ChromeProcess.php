@@ -13,7 +13,7 @@ class ChromeProcess
      *
      * @var string|null
      */
-    protected $driver;
+    protected ?string $driver = null;
 
     /**
      * Create a new ChromeProcess instance.
@@ -51,13 +51,15 @@ class ChromeProcess
             $driver = __DIR__.'/../../bin'.DIRECTORY_SEPARATOR.$filenames[$this->operatingSystemId()];
         }
 
-        $this->driver = realpath($driver);
+        $path = realpath($driver);
 
-        if ($this->driver === false) {
+        if ($path === false) {
             throw new RuntimeException(
                 "Invalid path to Chromedriver [{$driver}]. Make sure to install the Chromedriver first by running the dusk:chrome-driver command."
             );
         }
+
+        $this->driver = $path;
 
         return $this->process($arguments);
     }
