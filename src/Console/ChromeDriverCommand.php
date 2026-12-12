@@ -37,41 +37,6 @@ class ChromeDriverCommand extends Command
     protected $description = 'Install the ChromeDriver binary';
 
     /**
-     * The legacy versions for ChromeDriver.
-     *
-     * @var array
-     */
-    protected $legacyVersions = [
-        43 => '2.20',
-        44 => '2.20',
-        45 => '2.20',
-        46 => '2.21',
-        47 => '2.21',
-        48 => '2.21',
-        49 => '2.22',
-        50 => '2.22',
-        51 => '2.23',
-        52 => '2.24',
-        53 => '2.26',
-        54 => '2.27',
-        55 => '2.28',
-        56 => '2.29',
-        57 => '2.29',
-        58 => '2.31',
-        59 => '2.32',
-        60 => '2.33',
-        61 => '2.34',
-        62 => '2.35',
-        63 => '2.36',
-        64 => '2.37',
-        65 => '2.38',
-        66 => '2.40',
-        67 => '2.41',
-        68 => '2.42',
-        69 => '2.44',
-    ];
-
-    /**
      * Path to the bin directory.
      *
      * @var string
@@ -127,17 +92,15 @@ class ChromeDriverCommand extends Command
             return $this->latestVersion();
         }
 
+        if (preg_match('/^(\d+)/', $version, $matches) && (int) $matches[1] < 115) {
+            throw new Exception('ChromeDriver versions older than 115 are not supported.');
+        }
+
         if (! ctype_digit($version)) {
             return $version;
         }
 
         $version = (int) $version;
-
-        if ($version < 70) {
-            return $this->legacyVersions[$version];
-        } elseif ($version < 115) {
-            return $this->fetchChromeVersionFromUrl($version);
-        }
 
         $milestones = $this->resolveChromeVersionsPerMilestone();
 
@@ -274,18 +237,6 @@ class ChromeDriverCommand extends Command
     }
 
     /**
-     * Get the Chrome version from URL.
-     *
-     * @return string
-     */
-    protected function fetchChromeVersionFromUrl(int $version)
-    {
-        return trim((string) $this->getUrl(
-            sprintf('https://chromedriver.storage.googleapis.com/LATEST_RELEASE_%d', $version)
-        ));
-    }
-
-    /**
      * Get the Chrome versions per milestone.
      *
      * @return array
@@ -306,11 +257,7 @@ class ChromeDriverCommand extends Command
      */
     protected function resolveChromeDriverDownloadUrl(string $version, string $os)
     {
-        $slug = OperatingSystem::chromeDriverSlug($os, $version);
-
-        if (version_compare($version, '115.0', '<')) {
-            return sprintf('https://chromedriver.storage.googleapis.com/%s/chromedriver_%s.zip', $version, $slug);
-        }
+        $slug = OperatingSystem::chromeDriverSlug($os);
 
         $milestone = (int) $version;
 

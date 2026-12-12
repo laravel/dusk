@@ -2,9 +2,11 @@
 
 namespace Laravel\Dusk\Tests\Feature;
 
+use Exception;
 use Illuminate\Contracts\Console\Kernel;
 use Laravel\Dusk\Console\ChromeDriverCommand;
 use Orchestra\Testbench\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class ChromeDriverCommandTest extends TestCase
 {
@@ -30,6 +32,22 @@ class ChromeDriverCommandTest extends TestCase
 
         $this->assertNotContains('linux-arm', FakeChromeDriverCommand::$installed);
         $this->assertContains('linux', FakeChromeDriverCommand::$installed);
+    }
+
+    #[DataProvider('unsupportedVersionDataProvider')]
+    public function test_versions_older_than_115_are_not_supported($version)
+    {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage('ChromeDriver versions older than 115 are not supported.');
+
+        $this->artisan('dusk:chrome-driver', ['version' => $version])->run();
+    }
+
+    public static function unsupportedVersionDataProvider()
+    {
+        yield ['114'];
+        yield ['69'];
+        yield ['114.0.5735.90'];
     }
 }
 
