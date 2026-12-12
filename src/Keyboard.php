@@ -37,7 +37,7 @@ class Keyboard
      *
      * @return $this
      */
-    public function press($key): static
+    public function press(string $key): static
     {
         $this->pressKey($key);
 
@@ -49,7 +49,7 @@ class Keyboard
      *
      * @return $this
      */
-    public function release($key): static
+    public function release(string $key): static
     {
         $this->releaseKey($key);
 
@@ -62,7 +62,7 @@ class Keyboard
      * @param  string|array<int, string>  $keys
      * @return $this
      */
-    public function type($keys): static
+    public function type(string|array $keys): static
     {
         $this->sendKeys($keys);
 
@@ -75,7 +75,7 @@ class Keyboard
      * @param  int  $milliseconds
      * @return $this
      */
-    public function pause($milliseconds): static
+    public function pause(int $milliseconds): static
     {
         $this->browser->pause($milliseconds);
 
@@ -91,7 +91,7 @@ class Keyboard
      *
      * @throws \BadMethodCallException
      */
-    public function __call($method, $parameters)
+    public function __call(string $method, array $parameters)
     {
         if (static::hasMacro($method)) {
             return $this->macroCall($method, $parameters);
