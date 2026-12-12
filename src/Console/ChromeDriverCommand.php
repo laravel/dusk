@@ -76,14 +76,14 @@ class ChromeDriverCommand extends Command
      *
      * @var string
      */
-    protected $directory = __DIR__.'/../../bin/';
+    protected string $directory = __DIR__.'/../../bin/';
 
     /**
      * Execute the console command.
      *
      * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         $version = $this->version();
 
@@ -115,7 +115,7 @@ class ChromeDriverCommand extends Command
      *
      * @return string
      */
-    protected function version()
+    protected function version(): string
     {
         $version = $this->argument('version');
 
@@ -150,7 +150,7 @@ class ChromeDriverCommand extends Command
      *
      * @return string
      */
-    protected function latestVersion()
+    protected function latestVersion(): string
     {
         $versions = json_decode($this->getUrl('https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json'), true);
 
@@ -164,7 +164,7 @@ class ChromeDriverCommand extends Command
      * @param  string  $os
      * @return string|false
      */
-    protected function detectChromeVersion($os)
+    protected function detectChromeVersion(string $os): string|false
     {
         foreach (OperatingSystem::chromeVersionCommands($os) as $command) {
             $process = Process::fromShellCommandline($command);
@@ -192,7 +192,7 @@ class ChromeDriverCommand extends Command
      * @param  string  $os
      * @return string
      */
-    protected function download($version, $os)
+    protected function download(string $version, string $os): string
     {
         $url = $this->resolveChromeDriverDownloadUrl($version, $os);
 
@@ -222,7 +222,7 @@ class ChromeDriverCommand extends Command
      *
      * @throws \Exception
      */
-    protected function extract($archive)
+    protected function extract(string $archive): string
     {
         $zip = new ZipArchive;
 
@@ -260,7 +260,7 @@ class ChromeDriverCommand extends Command
      * @param  string  $os
      * @return void
      */
-    protected function rename($binary, $os)
+    protected function rename(string $binary, string $os): void
     {
         $binary = str_replace(DIRECTORY_SEPARATOR, '/', $binary);
 
@@ -288,9 +288,9 @@ class ChromeDriverCommand extends Command
     /**
      * Get the Chrome versions per milestone.
      *
-     * @return array
+     * @return array|null
      */
-    protected function resolveChromeVersionsPerMilestone()
+    protected function resolveChromeVersionsPerMilestone(): ?array
     {
         return json_decode(
             $this->getUrl('https://googlechromelabs.github.io/chrome-for-testing/latest-versions-per-milestone-with-downloads.json'), true
@@ -304,7 +304,7 @@ class ChromeDriverCommand extends Command
      *
      * @throws \Exception
      */
-    protected function resolveChromeDriverDownloadUrl(string $version, string $os)
+    protected function resolveChromeDriverDownloadUrl(string $version, string $os): string
     {
         $slug = OperatingSystem::chromeDriverSlug($os, $version);
 
@@ -331,7 +331,7 @@ class ChromeDriverCommand extends Command
      *
      * @throws \Exception
      */
-    protected function getUrl(string $url)
+    protected function getUrl(string $url): string
     {
         $client = new Client();
 
