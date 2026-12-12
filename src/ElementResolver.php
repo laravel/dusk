@@ -3,6 +3,8 @@
 namespace Laravel\Dusk;
 
 use Exception;
+use Facebook\WebDriver\Remote\RemoteWebDriver;
+use Facebook\WebDriver\Remote\RemoteWebElement;
 use Facebook\WebDriver\WebDriverBy;
 use Illuminate\Support\Str;
 use Illuminate\Support\Traits\Macroable;
@@ -17,28 +19,28 @@ class ElementResolver
      *
      * @var \Facebook\WebDriver\Remote\RemoteWebDriver
      */
-    public $driver;
+    public ?RemoteWebDriver $driver = null;
 
     /**
      * The selector prefix for the resolver.
      *
      * @var string
      */
-    public $prefix;
+    public ?string $prefix = null;
 
     /**
      * Set the elements the resolver should use as shortcuts.
      *
      * @var array<string, string>
      */
-    public $elements = [];
+    public array $elements = [];
 
     /**
      * The button finding methods.
      *
      * @var array
      */
-    protected $buttonFinders = [
+    protected array $buttonFinders = [
         'findById',
         'findButtonBySelector',
         'findButtonByName',
@@ -53,7 +55,7 @@ class ElementResolver
      * @param  string  $prefix
      * @return void
      */
-    public function __construct($driver, $prefix = 'body')
+    public function __construct(RemoteWebDriver $driver, string $prefix = 'body')
     {
         $this->driver = $driver;
         $this->prefix = trim($prefix);
@@ -65,7 +67,7 @@ class ElementResolver
      * @param  array<string, string>  $elements
      * @return $this
      */
-    public function pageElements(array $elements)
+    public function pageElements(array $elements): static
     {
         $this->elements = $elements;
 
@@ -80,7 +82,7 @@ class ElementResolver
      *
      * @throws \Exception
      */
-    public function resolveForTyping($field)
+    public function resolveForTyping(string $field): RemoteWebElement
     {
         if (! is_null($element = $this->findById($field))) {
             return $element;
@@ -99,7 +101,7 @@ class ElementResolver
      *
      * @throws \Exception
      */
-    public function resolveForSelection($field)
+    public function resolveForSelection(string $field): RemoteWebElement
     {
         if (! is_null($element = $this->findById($field))) {
             return $element;
@@ -119,7 +121,7 @@ class ElementResolver
      *
      * @throws \Exception
      */
-    public function resolveSelectOptions($field, array $values)
+    public function resolveSelectOptions(string $field, array $values): array
     {
         $options = $this->resolveForSelection($field)
                 ->findElements(WebDriverBy::tagName('option'));
@@ -143,7 +145,7 @@ class ElementResolver
      * @throws \Exception
      * @throws \InvalidArgumentException
      */
-    public function resolveForRadioSelection($field, $value = null)
+    public function resolveForRadioSelection(string $field, ?string $value = null): RemoteWebElement
     {
         if (! is_null($element = $this->findById($field))) {
             return $element;
@@ -169,7 +171,7 @@ class ElementResolver
      *
      * @throws \Exception
      */
-    public function resolveForChecking($field, $value = null)
+    public function resolveForChecking(?string $field, ?string $value = null): RemoteWebElement
     {
         if (! is_null($element = $this->findById($field))) {
             return $element;
@@ -198,7 +200,7 @@ class ElementResolver
      *
      * @throws \Exception
      */
-    public function resolveForAttachment($field)
+    public function resolveForAttachment(string $field): RemoteWebElement
     {
         if (! is_null($element = $this->findById($field))) {
             return $element;
@@ -217,7 +219,7 @@ class ElementResolver
      *
      * @throws \Exception
      */
-    public function resolveForField($field)
+    public function resolveForField(string $field): RemoteWebElement
     {
         if (! is_null($element = $this->findById($field))) {
             return $element;
@@ -237,7 +239,7 @@ class ElementResolver
      *
      * @throws \InvalidArgumentException
      */
-    public function resolveForButtonPress($button)
+    public function resolveForButtonPress(string $button): RemoteWebElement
     {
         foreach ($this->buttonFinders as $method) {
             if (! is_null($element = $this->{$method}($button))) {
@@ -256,7 +258,7 @@ class ElementResolver
      * @param  string  $button
      * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
-    protected function findButtonBySelector($button)
+    protected function findButtonBySelector(string $button): ?RemoteWebElement
     {
         if (! is_null($element = $this->find($button))) {
             return $element;
@@ -271,7 +273,7 @@ class ElementResolver
      * @param  string  $button
      * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
-    protected function findButtonByName($button)
+    protected function findButtonByName(string $button): ?RemoteWebElement
     {
         if (! is_null($element = $this->find("input[type=submit][name='{$button}']")) ||
             ! is_null($element = $this->find("input[type=button][value='{$button}']")) ||
@@ -288,7 +290,7 @@ class ElementResolver
      * @param  string  $button
      * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
-    protected function findButtonByValue($button)
+    protected function findButtonByValue(string $button): ?RemoteWebElement
     {
         foreach ($this->all('input[type=submit]') as $element) {
             if ($element->getAttribute('value') === $button) {
@@ -305,7 +307,7 @@ class ElementResolver
      * @param  string  $button
      * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
-    protected function findButtonByText($button)
+    protected function findButtonByText(string $button): ?RemoteWebElement
     {
         // First, try to find a button with an exact text match...
         foreach ($this->all('button') as $element) {
@@ -330,7 +332,7 @@ class ElementResolver
      * @param  string  $selector
      * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
-    protected function findById($selector)
+    protected function findById(string $selector): ?RemoteWebElement
     {
         if (preg_match('/^#[\w\-:]+$/', $selector)) {
             return $this->driver->findElement(WebDriverBy::id(substr($selector, 1)));
@@ -345,7 +347,7 @@ class ElementResolver
      * @param  string  $selector
      * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
-    public function find($selector)
+    public function find(string $selector): ?RemoteWebElement
     {
         try {
             return $this->findOrFail($selector);
@@ -364,7 +366,7 @@ class ElementResolver
      *
      * @throws \Exception
      */
-    public function firstOrFail($selectors)
+    public function firstOrFail(array $selectors): RemoteWebElement
     {
         foreach ((array) $selectors as $selector) {
             try {
@@ -383,7 +385,7 @@ class ElementResolver
      * @param  string  $selector
      * @return \Facebook\WebDriver\Remote\RemoteWebElement
      */
-    public function findOrFail($selector)
+    public function findOrFail(string $selector): RemoteWebElement
     {
         if (! is_null($element = $this->findById($selector))) {
             return $element;
@@ -400,7 +402,7 @@ class ElementResolver
      * @param  string  $selector
      * @return \Facebook\WebDriver\Remote\RemoteWebElement[]
      */
-    public function all($selector)
+    public function all(string $selector): array
     {
         try {
             return $this->driver->findElements(
@@ -419,7 +421,7 @@ class ElementResolver
      * @param  \Laravel\Dusk\Component|string  $selector
      * @return string
      */
-    public function format($selector)
+    public function format(Component|string $selector): string
     {
         $sortedElements = collect($this->elements)->sortByDesc(function ($element, $key) {
             return strlen($key);
