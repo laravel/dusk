@@ -19,7 +19,7 @@ class Keyboard
      *
      * @var \Laravel\Dusk\Browser
      */
-    public $browser;
+    public Browser $browser;
 
     /**
      * Create a keyboard instance.
@@ -37,7 +37,7 @@ class Keyboard
      *
      * @return $this
      */
-    public function press($key)
+    public function press($key): static
     {
         $this->pressKey($key);
 
@@ -49,7 +49,7 @@ class Keyboard
      *
      * @return $this
      */
-    public function release($key)
+    public function release($key): static
     {
         $this->releaseKey($key);
 
@@ -62,7 +62,7 @@ class Keyboard
      * @param  string|array<int, string>  $keys
      * @return $this
      */
-    public function type($keys)
+    public function type($keys): static
     {
         $this->sendKeys($keys);
 
@@ -75,7 +75,7 @@ class Keyboard
      * @param  int  $milliseconds
      * @return $this
      */
-    public function pause($milliseconds)
+    public function pause($milliseconds): static
     {
         $this->browser->pause($milliseconds);
 
