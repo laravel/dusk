@@ -6,7 +6,6 @@ use Dotenv\Dotenv;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
 use NunoMaduro\Collision\Adapters\Phpunit\Subscribers\EnsurePrinterIsRegisteredSubscriber;
-use PHPUnit\Runner\Version;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Process\Exception\ProcessSignaledException;
@@ -140,14 +139,12 @@ class DuskCommand extends Command
             $file = base_path('phpunit.dusk.xml.dist');
         }
 
-        if (version_compare(Version::id(), '10.0', '>=')) {
-            if ($this->option('ansi')) {
-                $options[] = '--colors=always';
-            }
+        if ($this->option('ansi')) {
+            $options[] = '--colors=always';
+        }
 
-            if ($this->option('no-ansi')) {
-                $options[] = '--colors=never';
-            }
+        if ($this->option('no-ansi')) {
+            $options[] = '--colors=never';
         }
 
         return array_merge(['-c', $file], $options);
@@ -181,8 +178,7 @@ class DuskCommand extends Command
     protected function shouldUseCollisionPrinter()
     {
         return ! $this->usingPest()
-            && class_exists(EnsurePrinterIsRegisteredSubscriber::class)
-            && version_compare(Version::id(), '10.0', '>=');
+            && class_exists(EnsurePrinterIsRegisteredSubscriber::class);
     }
 
     /**

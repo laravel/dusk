@@ -7,7 +7,6 @@ use Exception;
 use Illuminate\Support\Collection;
 use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\AfterClass;
-use PHPUnit\Runner\Version;
 use ReflectionFunction;
 use Throwable;
 
@@ -228,13 +227,9 @@ trait ProvidesBrowser
      */
     protected function getCallerName()
     {
-        $name = version_compare(Version::id(), '10', '>=')
-            ? $this->name()
-            : $this->getName(false); // @phpstan-ignore-line
-
         $parts = array_filter([
             str_replace('\\', '_', get_class($this)),
-            $name,
+            $this->name(),
             str_replace(['\\', DIRECTORY_SEPARATOR, ' '], ['', '', '_'], $this->dataName()),
         ], fn ($part) => $part !== '');
 
