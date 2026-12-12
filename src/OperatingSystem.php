@@ -12,7 +12,7 @@ class OperatingSystem
      *
      * @var array<string, array{slug: string, commands: array<int, string>}>
      */
-    protected static $platforms = [
+    protected static array $platforms = [
         'linux' => [
             'slug' => 'linux64',
             'commands' => [
@@ -66,7 +66,7 @@ class OperatingSystem
      * @param  string  $operatingSystem
      * @return array<int, string>
      */
-    public static function chromeVersionCommands($operatingSystem)
+    public static function chromeVersionCommands(string $operatingSystem): array
     {
         $commands = static::$platforms[$operatingSystem]['commands'] ?? null;
 
@@ -83,7 +83,7 @@ class OperatingSystem
      * @param  string  $operatingSystem
      * @return string
      */
-    public static function chromeDriverSlug($operatingSystem)
+    public static function chromeDriverSlug(string $operatingSystem): string
     {
         $slug = static::$platforms[$operatingSystem]['slug'] ?? null;
 
@@ -99,7 +99,7 @@ class OperatingSystem
      *
      * @return array<int, string>
      */
-    public static function all()
+    public static function all(): array
     {
         return array_keys(static::$platforms);
     }
@@ -109,7 +109,7 @@ class OperatingSystem
      *
      * @return string
      */
-    public static function id()
+    public static function id(): string
     {
         if (static::onWindows()) {
             return 'win';
@@ -127,7 +127,7 @@ class OperatingSystem
      *
      * @return bool
      */
-    public static function onWindows()
+    public static function onWindows(): bool
     {
         return PHP_OS === 'WINNT' || Str::contains(php_uname(), 'Microsoft');
     }
@@ -137,7 +137,7 @@ class OperatingSystem
      *
      * @return bool
      */
-    public static function onMac()
+    public static function onMac(): bool
     {
         return PHP_OS === 'Darwin';
     }
@@ -147,7 +147,7 @@ class OperatingSystem
      *
      * @return string
      */
-    public static function macArchitectureId()
+    public static function macArchitectureId(): string
     {
         switch (php_uname('m')) {
             case 'arm64':
