@@ -27,7 +27,7 @@ class DuskFailsCommand extends DuskCommand
      * @param  array  $options
      * @return array
      */
-    protected function phpunitArguments($options)
+    protected function phpunitArguments(array $options): array
     {
         return array_unique(array_merge(parent::phpunitArguments($options), [
             '--cache-result', '--order-by=defects', '--stop-on-failure',

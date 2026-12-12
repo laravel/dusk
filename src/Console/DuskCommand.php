@@ -2,6 +2,7 @@
 
 namespace Laravel\Dusk\Console;
 
+use Closure;
 use Dotenv\Dotenv;
 use Illuminate\Console\Command;
 use Illuminate\Support\Str;
@@ -39,7 +40,7 @@ class DuskCommand extends Command
      *
      * @var bool
      */
-    protected $hasPhpUnitConfiguration = false;
+    protected bool $hasPhpUnitConfiguration = false;
 
     /**
      * Create a new command instance.
@@ -58,7 +59,7 @@ class DuskCommand extends Command
      *
      * @return mixed
      */
-    public function handle()
+    public function handle(): mixed
     {
         $this->purgeScreenshots();
 
@@ -105,7 +106,7 @@ class DuskCommand extends Command
      *
      * @return array
      */
-    protected function binary()
+    protected function binary(): array
     {
         $binaryPath = 'vendor/phpunit/phpunit/phpunit';
 
@@ -126,7 +127,7 @@ class DuskCommand extends Command
      * @param  array  $options
      * @return array
      */
-    protected function phpunitArguments($options)
+    protected function phpunitArguments(array $options): array
     {
         if ($this->shouldUseCollisionPrinter()) {
             $options[] = '--no-output';
@@ -158,7 +159,7 @@ class DuskCommand extends Command
      *
      * @return array
      */
-    protected function env()
+    protected function env(): array
     {
         $variables = [];
 
@@ -178,7 +179,7 @@ class DuskCommand extends Command
      *
      * @return bool
      */
-    protected function shouldUseCollisionPrinter()
+    protected function shouldUseCollisionPrinter(): bool
     {
         return ! $this->usingPest()
             && class_exists(EnsurePrinterIsRegisteredSubscriber::class)
@@ -190,7 +191,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function purgeScreenshots()
+    protected function purgeScreenshots(): void
     {
         $this->purgeDebuggingFiles(
             base_path('tests/Browser/screenshots'), 'failure-*'
@@ -202,7 +203,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function purgeConsoleLogs()
+    protected function purgeConsoleLogs(): void
     {
         $this->purgeDebuggingFiles(
             base_path('tests/Browser/console'), '*.log'
@@ -214,7 +215,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function purgeSourceLogs()
+    protected function purgeSourceLogs(): void
     {
         $this->purgeDebuggingFiles(
             base_path('tests/Browser/source'), '*.txt'
@@ -228,7 +229,7 @@ class DuskCommand extends Command
      * @param  string  $patterns
      * @return void
      */
-    protected function purgeDebuggingFiles($path, $patterns)
+    protected function purgeDebuggingFiles(string $path, string $patterns): void
     {
         if (! is_dir($path)) {
             return;
@@ -249,7 +250,7 @@ class DuskCommand extends Command
      * @param  \Closure  $callback
      * @return mixed
      */
-    protected function withDuskEnvironment($callback)
+    protected function withDuskEnvironment(Closure $callback): mixed
     {
         $this->setupDuskEnvironment();
 
@@ -265,7 +266,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function setupDuskEnvironment()
+    protected function setupDuskEnvironment(): void
     {
         if (file_exists(base_path($this->duskFile()))) {
             if (file_exists(base_path('.env')) &&
@@ -286,7 +287,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function backupEnvironment()
+    protected function backupEnvironment(): void
     {
         copy(base_path('.env'), base_path('.env.backup'));
 
@@ -298,7 +299,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function refreshEnvironment()
+    protected function refreshEnvironment(): void
     {
         Dotenv::createMutable(base_path())->load();
     }
@@ -308,7 +309,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function writeConfiguration()
+    protected function writeConfiguration(): void
     {
         if (! file_exists($file = base_path('phpunit.dusk.xml')) &&
             ! file_exists(base_path('phpunit.dusk.xml.dist'))) {
@@ -325,7 +326,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function setupSignalHandler()
+    protected function setupSignalHandler(): void
     {
         if (extension_loaded('pcntl')) {
             pcntl_async_signals(true);
@@ -341,7 +342,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function teardownDuskEnvironment()
+    protected function teardownDuskEnvironment(): void
     {
         $this->removeConfiguration();
 
@@ -355,7 +356,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function removeConfiguration()
+    protected function removeConfiguration(): void
     {
         if (! $this->hasPhpUnitConfiguration && file_exists($file = base_path('phpunit.dusk.xml'))) {
             unlink($file);
@@ -367,7 +368,7 @@ class DuskCommand extends Command
      *
      * @return void
      */
-    protected function restoreEnvironment()
+    protected function restoreEnvironment(): void
     {
         copy(base_path('.env.backup'), base_path('.env'));
 
@@ -379,7 +380,7 @@ class DuskCommand extends Command
      *
      * @return string
      */
-    protected function duskFile()
+    protected function duskFile(): string
     {
         if (file_exists(base_path($file = '.env.dusk.'.$this->laravel->environment()))) {
             return $file;
