@@ -20,7 +20,7 @@ class DuskTestCase extends TestCase
      *
      * @return string
      */
-    protected function baseUrl()
+    protected function baseUrl(): string
     {
         return rtrim(config('app.url'), '/');
     }

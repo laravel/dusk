@@ -37,19 +37,19 @@ class FakeChromeDriverCommand extends ChromeDriverCommand
 {
     public static $installed = [];
 
-    protected function download($version, $os)
+    protected function download($version, $os): string
     {
         static::$installed[] = $os;
 
         return $os;
     }
 
-    protected function extract($archive)
+    protected function extract($archive): string
     {
         return $archive;
     }
 
-    protected function rename($binary, $os)
+    protected function rename($binary, $os): void
     {
     }
 }

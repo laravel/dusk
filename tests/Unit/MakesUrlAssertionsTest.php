@@ -2,12 +2,12 @@
 
 namespace Laravel\Dusk\Tests\Unit;
 
+use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Laravel\Dusk\Browser;
 use Laravel\Dusk\Tests\Concerns\SwapsUrlGenerator;
 use Mockery as m;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 
 class MakesUrlAssertionsTest extends TestCase
 {
@@ -20,7 +20,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_url_is()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->times(8)->andReturn(
             'http://www.google.com?foo=bar',
             'http://www.google.com:80/test?foo=bar'
@@ -44,7 +44,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_scheme_is()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->times(5)->andReturn(
             'http://www.google.com?foo=bar',
             'https://www.google.com:80/test?foo=bar',
@@ -72,7 +72,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_scheme_is_not()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.google.com/test'.
             'https://www.google.com/test',
@@ -96,7 +96,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_host_is()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->times(4)->andReturn(
             'http://www.google.com?foo=bar',
             'http://google.com?foo=bar',
@@ -122,7 +122,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_host_is_not()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.google.com/test',
             'https://www.laravel.com/test',
@@ -148,7 +148,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_port_is()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->times(4)->andReturn(
             'http://www.laravel.com:80/test?foo=bar',
             'https://www.laravel.com:443/test?foo=bar',
@@ -174,7 +174,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_port_is_not()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.laravel.com:80/test?foo=bar',
             'https://www.laravel.com:443/test?foo=bar',
@@ -200,7 +200,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_path_begins_with()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.google.com/test'
         );
@@ -221,7 +221,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_path_ends_with(): void
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.google.com/test/ending'
         );
@@ -241,7 +241,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_path_contains(): void
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.google.com/admin/test/1/details'
         );
@@ -261,7 +261,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_path_is()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             '/foo',
             'foo/bar',
@@ -289,7 +289,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_path_is_not()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.google.com/test'
         );
@@ -312,7 +312,7 @@ class MakesUrlAssertionsTest extends TestCase
     {
         $this->swapUrlGenerator();
 
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             '/test/1'
         );
@@ -333,7 +333,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_query_string_has_name()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.google.com',
             'http://www.google.com',
@@ -366,7 +366,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_query_string_has_name_value()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.google.com/?foo=bar'
         );
@@ -387,7 +387,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_query_string_has_name_array_value()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.google.com/?foo[]=bar&foo[]=buzz'
         );
@@ -408,7 +408,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_query_string_missing()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getCurrentURL')->andReturn(
             'http://www.google.com',
             'http://www.google.com/?foo=bar'
@@ -431,7 +431,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_fragment_is()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->with('return window.location.href;')->andReturn(
             'http://www.google.com/#baz'
         );
@@ -452,7 +452,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_fragment_begins_with()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->with('return window.location.href;')->andReturn(
             'http://www.google.com/#baz'
         );
@@ -473,7 +473,7 @@ class MakesUrlAssertionsTest extends TestCase
 
     public function test_assert_fragment_is_not()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->with('return window.location.href;')->andReturn(
             'http://www.google.com/#baz'
         );

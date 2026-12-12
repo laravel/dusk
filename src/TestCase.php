@@ -5,6 +5,7 @@ namespace Laravel\Dusk;
 use Exception;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\TestCase as FoundationTestCase;
 use Laravel\Dusk\Chrome\SupportsChrome;
 use Laravel\Dusk\Concerns\ProvidesBrowser;
@@ -15,8 +16,6 @@ abstract class TestCase extends FoundationTestCase
 
     /**
      * Register the base URL with Dusk.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -37,10 +36,8 @@ abstract class TestCase extends FoundationTestCase
 
     /**
      * Create the RemoteWebDriver instance.
-     *
-     * @return \Facebook\WebDriver\Remote\RemoteWebDriver
      */
-    protected function driver()
+    protected function driver(): RemoteWebDriver
     {
         return RemoteWebDriver::create(
             $_ENV['DUSK_DRIVER_URL'] ?? env('DUSK_DRIVER_URL') ?? 'http://localhost:9515',
@@ -50,10 +47,8 @@ abstract class TestCase extends FoundationTestCase
 
     /**
      * Determine the application's base URL.
-     *
-     * @return string
      */
-    protected function baseUrl()
+    protected function baseUrl(): string
     {
         return rtrim(config('app.url'), '/');
     }
@@ -61,11 +56,9 @@ abstract class TestCase extends FoundationTestCase
     /**
      * Return the default user to authenticate.
      *
-     * @return \App\Models\User|int|null
-     *
      * @throws \Exception
      */
-    protected function user()
+    protected function user(): Authenticatable|int|string|null
     {
         throw new Exception('User resolver has not been set.');
     }
@@ -90,10 +83,8 @@ abstract class TestCase extends FoundationTestCase
 
     /**
      * Determine if the tests are running within Laravel Sail.
-     *
-     * @return bool
      */
-    protected static function runningInSail()
+    protected static function runningInSail(): bool
     {
         return isset($_ENV['LARAVEL_SAIL']) && $_ENV['LARAVEL_SAIL'] == '1';
     }

@@ -2,12 +2,13 @@
 
 namespace Laravel\Dusk\Tests\Unit;
 
+use Facebook\WebDriver\Remote\RemoteWebDriver;
+use Facebook\WebDriver\Remote\RemoteWebElement;
 use InvalidArgumentException;
 use Laravel\Dusk\ElementResolver;
 use Mockery as m;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
-use stdClass;
 
 class ElementResolverTest extends TestCase
 {
@@ -21,55 +22,55 @@ class ElementResolverTest extends TestCase
      */
     public function test_resolve_for_typing_resolves_by_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForTyping('#foo'));
+        $this->assertSame($element, $resolver->resolveForTyping('#foo'));
     }
 
     public function test_resolve_for_typing_falls_back_to_selectors_without_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForTyping('foo'));
+        $this->assertSame($element, $resolver->resolveForTyping('foo'));
     }
 
     public function test_resolve_for_selection_resolves_by_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForSelection('#foo'));
+        $this->assertSame($element, $resolver->resolveForSelection('#foo'));
     }
 
     public function test_resolve_for_selection_falls_back_to_selectors_without_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForSelection('foo'));
+        $this->assertSame($element, $resolver->resolveForSelection('foo'));
     }
 
     public function test_resolve_for_radio_selection_resolves_by_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForRadioSelection('#foo'));
+        $this->assertSame($element, $resolver->resolveForRadioSelection('#foo'));
     }
 
     public function test_resolve_for_radio_selection_falls_back_to_selectors_without_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForRadioSelection('foo', 'value'));
+        $this->assertSame($element, $resolver->resolveForRadioSelection('foo', 'value'));
     }
 
     public function test_resolve_for_radio_selection_throws_exception_without_id_and_without_value()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $resolver = new ElementResolver($driver);
 
         $this->expectException(InvalidArgumentException::class);
@@ -80,65 +81,65 @@ class ElementResolverTest extends TestCase
 
     public function test_resolve_for_checking_resolves_by_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForChecking('#foo'));
+        $this->assertSame($element, $resolver->resolveForChecking('#foo'));
     }
 
     public function test_resolve_for_checking_falls_back_to_selectors_without_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForChecking('foo'));
+        $this->assertSame($element, $resolver->resolveForChecking('foo'));
     }
 
     public function test_resolve_for_attachment_resolves_by_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForAttachment('#foo'));
+        $this->assertSame($element, $resolver->resolveForAttachment('#foo'));
     }
 
     public function test_resolve_for_attachment_falls_back_to_selectors_without_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForAttachment('foo'));
+        $this->assertSame($element, $resolver->resolveForAttachment('foo'));
     }
 
     public function test_resolve_for_field_resolves_by_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForField('#foo'));
+        $this->assertSame($element, $resolver->resolveForField('#foo'));
     }
 
     public function test_resolve_for_field_falls_back_to_selectors_without_id()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
-        $this->assertSame('foo', $resolver->resolveForField('foo'));
+        $this->assertSame($element, $resolver->resolveForField('foo'));
     }
 
     public function test_format_correctly_formats_selectors()
     {
-        $resolver = new ElementResolver(new stdClass);
+        $resolver = new ElementResolver(m::mock(RemoteWebDriver::class));
         $this->assertSame('body #modal', $resolver->format('#modal'));
 
-        $resolver = new ElementResolver(new stdClass, 'prefix');
+        $resolver = new ElementResolver(m::mock(RemoteWebDriver::class), 'prefix');
         $this->assertSame('prefix #modal', $resolver->format('#modal'));
 
-        $resolver = new ElementResolver(new stdClass, 'prefix');
+        $resolver = new ElementResolver(m::mock(RemoteWebDriver::class), 'prefix');
         $resolver->pageElements(['@modal' => '#modal']);
         $this->assertSame('prefix #modal', $resolver->format('@modal'));
 
-        $resolver = new ElementResolver(new stdClass, 'prefix');
+        $resolver = new ElementResolver(m::mock(RemoteWebDriver::class), 'prefix');
         $resolver->pageElements([
             '@modal' => '#first',
             '@modal-second' => '#second',
@@ -152,14 +153,14 @@ class ElementResolverTest extends TestCase
 
     public function test_format_does_not_capture_closing_parenthesis_in_dusk_selector()
     {
-        $resolver = new ElementResolver(new stdClass, 'prefix');
+        $resolver = new ElementResolver(m::mock(RemoteWebDriver::class), 'prefix');
         $this->assertSame('prefix [dusk="products"] div:nth-child(2 of [dusk="product"])', $resolver->format('@products div:nth-child(2 of @product)'));
     }
 
     public function test_find_by_id_with_colon()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('findElement')->once()->andReturn('foo');
+        $driver = m::mock(RemoteWebDriver::class);
+        $driver->shouldReceive('findElement')->once()->andReturn($element = m::mock(RemoteWebElement::class));
         $resolver = new ElementResolver($driver);
 
         $class = new ReflectionClass($resolver);
@@ -167,18 +168,18 @@ class ElementResolverTest extends TestCase
 
         $result = $method->invoke($resolver, '#frmLogin:strCustomerLogin_userID');
 
-        $this->assertSame('foo', $result);
+        $this->assertSame($element, $result);
     }
 
     public function test_find_button_by_text_prefers_exact_match()
     {
-        $createAppButton = m::mock(stdClass::class);
+        $createAppButton = m::mock(RemoteWebElement::class);
         $createAppButton->shouldReceive('getText')->andReturn('Create Application');
 
-        $createButton = m::mock(stdClass::class);
+        $createButton = m::mock(RemoteWebElement::class);
         $createButton->shouldReceive('getText')->andReturn('Create');
 
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('findElements')->andReturn([$createAppButton, $createButton]);
 
         $resolver = new ElementResolver($driver);
@@ -195,10 +196,10 @@ class ElementResolverTest extends TestCase
 
     public function test_find_button_by_text_falls_back_to_contains_match()
     {
-        $createAppButton = m::mock(stdClass::class);
+        $createAppButton = m::mock(RemoteWebElement::class);
         $createAppButton->shouldReceive('getText')->andReturn('Create Application');
 
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('findElements')->andReturn([$createAppButton]);
 
         $resolver = new ElementResolver($driver);
@@ -214,10 +215,10 @@ class ElementResolverTest extends TestCase
 
     public function test_find_button_by_text_trims_whitespace_for_exact_match()
     {
-        $button = m::mock(stdClass::class);
+        $button = m::mock(RemoteWebElement::class);
         $button->shouldReceive('getText')->andReturn('  Create  ');
 
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('findElements')->andReturn([$button]);
 
         $resolver = new ElementResolver($driver);

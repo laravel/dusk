@@ -14,12 +14,8 @@ trait InteractsWithMouse
 {
     /**
      * Move the mouse by offset X and Y.
-     *
-     * @param  int  $xOffset
-     * @param  int  $yOffset
-     * @return $this
      */
-    public function moveMouse($xOffset, $yOffset)
+    public function moveMouse(int $xOffset, int $yOffset): static
     {
         (new WebDriverActions($this->driver))->moveByOffset(
             $xOffset, $yOffset
@@ -30,11 +26,8 @@ trait InteractsWithMouse
 
     /**
      * Move the mouse over the given selector.
-     *
-     * @param  string  $selector
-     * @return $this
      */
-    public function mouseover($selector)
+    public function mouseover(string $selector): static
     {
         $element = $this->resolver->findOrFail($selector);
 
@@ -45,11 +38,8 @@ trait InteractsWithMouse
 
     /**
      * Click the element at the given selector.
-     *
-     * @param  string|null  $selector
-     * @return $this
      */
-    public function click($selector = null)
+    public function click(?string $selector = null): static
     {
         if (is_null($selector)) {
             (new WebDriverActions($this->driver))->click()->perform();
@@ -72,12 +62,8 @@ trait InteractsWithMouse
 
     /**
      * Click the topmost element at the given pair of coordinates.
-     *
-     * @param  int  $x
-     * @param  int  $y
-     * @return $this
      */
-    public function clickAtPoint($x, $y)
+    public function clickAtPoint(int $x, int $y): static
     {
         $this->driver->executeScript("document.elementFromPoint({$x}, {$y}).click()");
 
@@ -86,11 +72,8 @@ trait InteractsWithMouse
 
     /**
      * Click the element at the given XPath expression.
-     *
-     * @param  string  $expression
-     * @return $this
      */
-    public function clickAtXPath($expression)
+    public function clickAtXPath(string $expression): static
     {
         $this->driver
             ->findElement(WebDriverBy::xpath($expression))
@@ -101,11 +84,8 @@ trait InteractsWithMouse
 
     /**
      * Perform a mouse click and hold the mouse button down at the given selector.
-     *
-     * @param  string|null  $selector
-     * @return $this
      */
-    public function clickAndHold($selector = null)
+    public function clickAndHold(?string $selector = null): static
     {
         if (is_null($selector)) {
             (new WebDriverActions($this->driver))->clickAndHold()->perform();
@@ -120,11 +100,8 @@ trait InteractsWithMouse
 
     /**
      * Wait until the element at the given selector is enabled, then click it.
-     *
-     * @param  string  $selector
-     * @return $this
      */
-    public function clickWhenEnabled($selector)
+    public function clickWhenEnabled(string $selector): static
     {
         $this->waitUntilEnabled($selector);
         $this->click($selector);
@@ -134,11 +111,8 @@ trait InteractsWithMouse
 
     /**
      * Wait until the element at the given selector is visible, then click it.
-     *
-     * @param  string  $selector
-     * @return $this
      */
-    public function clickWhenVisible($selector)
+    public function clickWhenVisible(string $selector): static
     {
         $this->waitFor($selector);
         $this->click($selector);
@@ -148,11 +122,8 @@ trait InteractsWithMouse
 
     /**
      * Double click the element at the given selector.
-     *
-     * @param  string|null  $selector
-     * @return $this
      */
-    public function doubleClick($selector = null)
+    public function doubleClick(?string $selector = null): static
     {
         if (is_null($selector)) {
             (new WebDriverActions($this->driver))->doubleClick()->perform();
@@ -167,11 +138,8 @@ trait InteractsWithMouse
 
     /**
      * Right click the element at the given selector.
-     *
-     * @param  string|null  $selector
-     * @return $this
      */
-    public function rightClick($selector = null)
+    public function rightClick(?string $selector = null): static
     {
         if (is_null($selector)) {
             (new WebDriverActions($this->driver))->contextClick()->perform();
@@ -186,11 +154,8 @@ trait InteractsWithMouse
 
     /**
      * Control click the element at the given selector.
-     *
-     * @param  string|null  $selector
-     * @return $this
      */
-    public function controlClick($selector = null)
+    public function controlClick(?string $selector = null): static
     {
         return $this->withKeyboard(function (Keyboard $keyboard) use ($selector) {
             $key = OperatingSystem::onMac() ? WebDriverKeys::META : WebDriverKeys::CONTROL;
@@ -203,10 +168,8 @@ trait InteractsWithMouse
 
     /**
      * Release the currently clicked mouse button.
-     *
-     * @return $this
      */
-    public function releaseMouse()
+    public function releaseMouse(): static
     {
         (new WebDriverActions($this->driver))->release()->perform();
 

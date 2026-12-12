@@ -9,22 +9,16 @@ trait InteractsWithAuthentication
 {
     /**
      * Log into the application as the default user.
-     *
-     * @return $this
      */
-    public function login()
+    public function login(): static
     {
         return $this->loginAs(call_user_func(Browser::$userResolver));
     }
 
     /**
      * Log into the application using a given user ID or email.
-     *
-     * @param  object|string|int  $userId
-     * @param  string|null  $guard
-     * @return $this
      */
-    public function loginAs($userId, $guard = null)
+    public function loginAs(object|string|int $userId, ?string $guard = null): static
     {
         $userId = is_object($userId) && method_exists($userId, 'getKey') ? $userId->getKey() : $userId;
 
@@ -33,22 +27,16 @@ trait InteractsWithAuthentication
 
     /**
      * Log out of the application.
-     *
-     * @param  string|null  $guard
-     * @return $this
      */
-    public function logout($guard = null)
+    public function logout(?string $guard = null): static
     {
         return $this->visit(rtrim(route('dusk.logout', ['guard' => $guard], $this->shouldUseAbsoluteRouteForAuthentication()), '/'));
     }
 
     /**
      * Get the ID and the class name of the authenticated user.
-     *
-     * @param  string|null  $guard
-     * @return array
      */
-    protected function currentUserInfo($guard = null)
+    protected function currentUserInfo(?string $guard = null): array
     {
         $response = $this->visit(route('dusk.user', ['guard' => $guard], $this->shouldUseAbsoluteRouteForAuthentication()));
 
@@ -57,11 +45,8 @@ trait InteractsWithAuthentication
 
     /**
      * Assert that the user is authenticated.
-     *
-     * @param  string|null  $guard
-     * @return $this
      */
-    public function assertAuthenticated($guard = null)
+    public function assertAuthenticated(?string $guard = null): static
     {
         $currentUrl = $this->driver->getCurrentURL();
 
@@ -72,11 +57,8 @@ trait InteractsWithAuthentication
 
     /**
      * Assert that the user is not authenticated.
-     *
-     * @param  string|null  $guard
-     * @return $this
      */
-    public function assertGuest($guard = null)
+    public function assertGuest(?string $guard = null): static
     {
         $currentUrl = $this->driver->getCurrentURL();
 
@@ -89,12 +71,8 @@ trait InteractsWithAuthentication
 
     /**
      * Assert that the user is authenticated as the given user.
-     *
-     * @param  mixed  $user
-     * @param  string|null  $guard
-     * @return $this
      */
-    public function assertAuthenticatedAs($user, $guard = null)
+    public function assertAuthenticatedAs(mixed $user, ?string $guard = null): static
     {
         $currentUrl = $this->driver->getCurrentURL();
 
@@ -113,10 +91,8 @@ trait InteractsWithAuthentication
 
     /**
      * Determine if route() should use an absolute path.
-     *
-     * @return bool
      */
-    private function shouldUseAbsoluteRouteForAuthentication()
+    private function shouldUseAbsoluteRouteForAuthentication(): bool
     {
         return config('dusk.domain') !== null;
     }

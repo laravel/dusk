@@ -28,10 +28,8 @@ class InstallCommand extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return mixed
      */
-    public function handle()
+    public function handle(): void
     {
         if (! is_dir(base_path('tests/Browser/Pages'))) {
             mkdir(base_path('tests/Browser/Pages'), 0755, true);
@@ -127,10 +125,8 @@ class InstallCommand extends Command
 
     /**
      * Create the screenshots directory.
-     *
-     * @return void
      */
-    protected function createScreenshotsDirectory()
+    protected function createScreenshotsDirectory(): void
     {
         mkdir(base_path('tests/Browser/screenshots'), 0755, true);
 
@@ -141,10 +137,8 @@ class InstallCommand extends Command
 
     /**
      * Create the console directory.
-     *
-     * @return void
      */
-    protected function createConsoleDirectory()
+    protected function createConsoleDirectory(): void
     {
         mkdir(base_path('tests/Browser/console'), 0755, true);
 
@@ -155,10 +149,8 @@ class InstallCommand extends Command
 
     /**
      * Create the source directory.
-     *
-     * @return void
      */
-    protected function createSourceDirectory()
+    protected function createSourceDirectory(): void
     {
         mkdir(base_path('tests/Browser/source'), 0755, true);
 

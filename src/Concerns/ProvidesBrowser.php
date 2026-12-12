@@ -4,6 +4,7 @@ namespace Laravel\Dusk\Concerns;
 
 use Closure;
 use Exception;
+use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Collection;
 use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\AfterClass;
@@ -15,25 +16,19 @@ trait ProvidesBrowser
 {
     /**
      * All of the active browser instances.
-     *
-     * @var \Illuminate\Support\Collection|array
      */
-    protected static $browsers = [];
+    protected static Collection|array $browsers = [];
 
     /**
      * The callbacks that should be run on class tear down.
-     *
-     * @var array
      */
-    protected static $afterClassCallbacks = [];
+    protected static array $afterClassCallbacks = [];
 
     /**
      * Tear down the Dusk test case class.
-     *
-     * @return void
      */
     #[AfterClass]
-    public static function tearDownDuskClass()
+    public static function tearDownDuskClass(): void
     {
         static::closeAll();
 
@@ -44,11 +39,8 @@ trait ProvidesBrowser
 
     /**
      * Register an "after class" tear down callback.
-     *
-     * @param  \Closure  $callback
-     * @return void
      */
-    public static function afterClass(Closure $callback)
+    public static function afterClass(Closure $callback): void
     {
         static::$afterClassCallbacks[] = $callback;
     }
@@ -56,13 +48,10 @@ trait ProvidesBrowser
     /**
      * Create a new browser instance.
      *
-     * @param  \Closure  $callback
-     * @return void
-     *
      * @throws \Exception
      * @throws \Throwable
      */
-    public function browse(Closure $callback)
+    public function browse(Closure $callback): void
     {
         $browsers = $this->createBrowsersFor($callback);
 
@@ -88,12 +77,9 @@ trait ProvidesBrowser
     /**
      * Create the browser instances needed for the given callback.
      *
-     * @param  \Closure  $callback
-     * @return \Illuminate\Support\Collection
-     *
      * @throws \ReflectionException
      */
-    protected function createBrowsersFor(Closure $callback)
+    protected function createBrowsersFor(Closure $callback): Collection
     {
         if (count(static::$browsers) === 0) {
             static::$browsers = collect([$this->newBrowser($this->createWebDriver())]);
@@ -110,11 +96,8 @@ trait ProvidesBrowser
 
     /**
      * Create a new Browser instance.
-     *
-     * @param  \Facebook\WebDriver\Remote\RemoteWebDriver  $driver
-     * @return \Laravel\Dusk\Browser
      */
-    protected function newBrowser($driver)
+    protected function newBrowser(RemoteWebDriver $driver): Browser
     {
         return new Browser($driver);
     }
@@ -122,23 +105,17 @@ trait ProvidesBrowser
     /**
      * Get the number of browsers needed for a given callback.
      *
-     * @param  \Closure  $callback
-     * @return int
-     *
      * @throws \ReflectionException
      */
-    protected function browsersNeededFor(Closure $callback)
+    protected function browsersNeededFor(Closure $callback): int
     {
         return (new ReflectionFunction($callback))->getNumberOfParameters();
     }
 
     /**
      * Capture failure screenshots for each browser.
-     *
-     * @param  \Illuminate\Support\Collection  $browsers
-     * @return void
      */
-    protected function captureFailuresFor($browsers)
+    protected function captureFailuresFor(Collection $browsers): void
     {
         $browsers->each(function ($browser, $key) {
             if (property_exists($browser, 'fitOnFailure') && $browser->fitOnFailure) {
@@ -153,11 +130,8 @@ trait ProvidesBrowser
 
     /**
      * Store the console output for the given browsers.
-     *
-     * @param  \Illuminate\Support\Collection  $browsers
-     * @return void
      */
-    protected function storeConsoleLogsFor($browsers)
+    protected function storeConsoleLogsFor(Collection $browsers): void
     {
         $browsers->each(function ($browser, $key) {
             $name = $this->getCallerName();
@@ -168,11 +142,8 @@ trait ProvidesBrowser
 
     /**
      * Store the source code for the given browsers (if necessary).
-     *
-     * @param  \Illuminate\Support\Collection  $browsers
-     * @return void
      */
-    protected function storeSourceLogsFor($browsers)
+    protected function storeSourceLogsFor(Collection $browsers): void
     {
         $browsers->each(function ($browser, $key) {
             if (property_exists($browser, 'madeSourceAssertion') &&
@@ -184,11 +155,8 @@ trait ProvidesBrowser
 
     /**
      * Close all of the browsers except the primary (first) one.
-     *
-     * @param  \Illuminate\Support\Collection  $browsers
-     * @return \Illuminate\Support\Collection
      */
-    protected function closeAllButPrimary($browsers)
+    protected function closeAllButPrimary(Collection $browsers): Collection
     {
         $browsers->slice(1)->each->quit(); // @phpstan-ignore method.notFound
 
@@ -197,10 +165,8 @@ trait ProvidesBrowser
 
     /**
      * Close all of the active browsers.
-     *
-     * @return void
      */
-    public static function closeAll()
+    public static function closeAll(): void
     {
         Collection::make(static::$browsers)->each->quit(); // @phpstan-ignore method.notFound
 
@@ -210,11 +176,9 @@ trait ProvidesBrowser
     /**
      * Create the remote web driver instance.
      *
-     * @return \Facebook\WebDriver\Remote\RemoteWebDriver
-     *
      * @throws \Exception
      */
-    protected function createWebDriver()
+    protected function createWebDriver(): RemoteWebDriver
     {
         return retry(5, function () {
             return $this->driver();
@@ -223,10 +187,8 @@ trait ProvidesBrowser
 
     /**
      * Get the browser caller name.
-     *
-     * @return string
      */
-    protected function getCallerName()
+    protected function getCallerName(): string
     {
         $name = version_compare(Version::id(), '10', '>=')
             ? $this->name()
@@ -243,8 +205,6 @@ trait ProvidesBrowser
 
     /**
      * Create the RemoteWebDriver instance.
-     *
-     * @return \Facebook\WebDriver\Remote\RemoteWebDriver
      */
-    abstract protected function driver();
+    abstract protected function driver(): RemoteWebDriver;
 }

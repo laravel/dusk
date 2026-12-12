@@ -12,7 +12,7 @@ class OperatingSystem
      *
      * @var array<string, array{slug: string, commands: array<int, string>}>
      */
-    protected static $platforms = [
+    protected static array $platforms = [
         'linux' => [
             'slug' => 'linux64',
             'commands' => [
@@ -63,10 +63,9 @@ class OperatingSystem
     /**
      * Resolve the Chrome version commands for the given operating system.
      *
-     * @param  string  $operatingSystem
      * @return array<int, string>
      */
-    public static function chromeVersionCommands($operatingSystem)
+    public static function chromeVersionCommands(string $operatingSystem): array
     {
         $commands = static::$platforms[$operatingSystem]['commands'] ?? null;
 
@@ -79,12 +78,8 @@ class OperatingSystem
 
     /**
      * Resolve the ChromeDriver slug for the given operating system.
-     *
-     * @param  string  $operatingSystem
-     * @param  string|null  $version
-     * @return string
      */
-    public static function chromeDriverSlug($operatingSystem, $version = null)
+    public static function chromeDriverSlug(string $operatingSystem, ?string $version = null): string
     {
         $slug = static::$platforms[$operatingSystem]['slug'] ?? null;
 
@@ -108,17 +103,15 @@ class OperatingSystem
      *
      * @return array<int, string>
      */
-    public static function all()
+    public static function all(): array
     {
         return array_keys(static::$platforms);
     }
 
     /**
      * Get the current operating system identifier.
-     *
-     * @return string
      */
-    public static function id()
+    public static function id(): string
     {
         if (static::onWindows()) {
             return 'win';
@@ -133,30 +126,24 @@ class OperatingSystem
 
     /**
      * Determine if the operating system is Windows or Windows Subsystem for Linux.
-     *
-     * @return bool
      */
-    public static function onWindows()
+    public static function onWindows(): bool
     {
         return PHP_OS === 'WINNT' || Str::contains(php_uname(), 'Microsoft');
     }
 
     /**
      * Determine if the operating system is macOS.
-     *
-     * @return bool
      */
-    public static function onMac()
+    public static function onMac(): bool
     {
         return PHP_OS === 'Darwin';
     }
 
     /**
      * Get the current macOS platform architecture.
-     *
-     * @return string
      */
-    public static function macArchitectureId()
+    public static function macArchitectureId(): string
     {
         switch (php_uname('m')) {
             case 'arm64':
