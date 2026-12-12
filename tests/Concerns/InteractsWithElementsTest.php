@@ -31,7 +31,7 @@ class InteractsWithElementsTest extends TestCase
             ['#nu"ff', 'n"arf', 'document.querySelector("#nu\\"ff").value = "n\\"arf";'],
             ["#\nuff", "\narf", 'document.querySelector("#\\nuff").value = "\\narf";'],
             ["#\nuff\xc3\xa9", "\narf\xc3\xa9", 'document.querySelector("#\\nuff\u00e9").value = "\\narf\u00e9";'],
-            [42, false, 'document.querySelector(42).value = false;'],
+            ['42', false, 'document.querySelector("42").value = false;'],
             ['a', ['x' => 'y'], 'document.querySelector("a").value = {"x":"y"};'],
             ['a', ['y'], 'document.querySelector("a").value = ["y"];'],
         ];

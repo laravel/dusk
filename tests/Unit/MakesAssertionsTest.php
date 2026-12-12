@@ -2,12 +2,13 @@
 
 namespace Laravel\Dusk\Tests\Unit;
 
+use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Facebook\WebDriver\Remote\RemoteWebElement;
 use Laravel\Dusk\Browser;
+use Laravel\Dusk\ElementResolver;
 use Mockery as m;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 
 class MakesAssertionsTest extends TestCase
 {
@@ -18,7 +19,7 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_title()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getTitle')->andReturn(
             'foo'
         );
@@ -39,7 +40,7 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_title_contains()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getTitle')->andReturn(
             'foo'
         );
@@ -60,12 +61,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_checked_and_element_is_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(true);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForChecking')
             ->with('input[type="checkbox"]', 1)
             ->andReturn($element);
@@ -77,12 +78,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_checked_and_element_is_not_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(false);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForChecking')
             ->with('input[type="checkbox"]', 1)
             ->andReturn($element);
@@ -102,12 +103,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_not_checked_and_element_is_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(true);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForChecking')
             ->with('input[type="checkbox"]', 1)
             ->andReturn($element);
@@ -127,12 +128,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_not_checked_and_element_is_not_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(false);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForChecking')
             ->with('input[type="checkbox"]', 1)
             ->andReturn($element);
@@ -144,12 +145,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_radio_selected_and_element_is_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(true);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForRadioSelection')
             ->with('input[type="radio"]', 1)
             ->andReturn($element);
@@ -161,12 +162,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_radio_selected_and_element_is_not_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(false);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForRadioSelection')
             ->with('input[type="radio"]', 1)
             ->andReturn($element);
@@ -186,12 +187,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_radio_not_selected_and_element_is_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(true);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForRadioSelection')
             ->with('input[type="radio"]', 1)
             ->andReturn($element);
@@ -211,12 +212,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_radio_not_selected_and_element_is_not_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(false);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForRadioSelection')
             ->with('input[type="radio"]', 1)
             ->andReturn($element);
@@ -228,12 +229,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_selected_and_element_is_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(true);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->with('select[name="users"]', [2])
             ->andReturn([$element]);
@@ -245,12 +246,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_selected_and_element_is_not_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(false);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->with('select[name="users"]', [2])
             ->andReturn([$element]);
@@ -269,12 +270,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_not_selected_and_element_is_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(true);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->with('select[name="users"]', [2])
             ->andReturn([$element]);
@@ -294,12 +295,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_not_selected_and_element_is_not_selected()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isSelected')->andReturn(false);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->with('select[name="users"]', [2])
             ->andReturn([$element]);
@@ -311,13 +312,13 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_select_has_options_and_option_exists()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $option = m::mock(RemoteWebElement::class);
         $option->shouldReceive('getAttribute')
             ->andReturn(1);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->andReturn([$option]);
 
@@ -328,9 +329,9 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_select_has_options_and_option_empty()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->andReturn([]);
 
@@ -348,13 +349,13 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_select_missing_options_and_option_exists()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $option = m::mock(RemoteWebElement::class);
         $option->shouldReceive('getAttribute')
             ->andReturn(1);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->andReturn([$option]);
 
@@ -372,9 +373,9 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_select_missing_options_and_option_empty()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->andReturn([]);
 
@@ -385,13 +386,13 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_select_has_option_and_option_exists()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $option = m::mock(RemoteWebElement::class);
         $option->shouldReceive('getAttribute')
             ->andReturn(1);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->andReturn([$option]);
 
@@ -402,9 +403,9 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_select_has_option_and_option_empty()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->andReturn([]);
 
@@ -422,13 +423,13 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_select_missing_option_and_option_exists()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $option = m::mock(RemoteWebElement::class);
         $option->shouldReceive('getAttribute')
             ->andReturn(1);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->andReturn([$option]);
 
@@ -446,9 +447,9 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_select_missing_option_and_option_empty()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveSelectOptions')
             ->andReturn([]);
 
@@ -459,13 +460,13 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_value_using_supported_element()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getTagName')->andReturn('textarea');
         $element->shouldReceive('getAttribute')->andReturn('bar');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -485,13 +486,13 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_value_is_not_using_supported_element()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getTagName')->andReturn('meter');
         $element->shouldReceive('getAttribute')->andReturn('bar');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -511,12 +512,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_value_using_unsupported_element()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getTagName')->andReturn('p');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -534,12 +535,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_value_is_not_using_unsupported_element()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getTagName')->andReturn('div');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -557,16 +558,16 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_attribute()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getAttribute')->with('bar')->andReturn(
             'joe',
             null,
             'sue'
         );
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('Foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -597,15 +598,15 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_attribute_missing()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getAttribute')->with('bar')->andReturn(
             null,
             'joe',
         );
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('Foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -626,16 +627,16 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_attribute_contains()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getAttribute')->with('bar')->andReturn(
             'class-a class-b',
             null,
             'class-1 class-2'
         );
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('Foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -666,16 +667,16 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_attribute_does_not_contain()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getAttribute')->with('bar')->andReturn(
             'class-a class-b',
             null,
             'class-1 class-2'
         );
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('Foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -698,16 +699,16 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_data_attribute()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getAttribute')->with('data-bar')->andReturn(
             'joe',
             null,
             'sue'
         );
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('Foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -738,16 +739,16 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_aria_attribute()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getAttribute')->with('aria-bar')->andReturn(
             'joe',
             null,
             'sue'
         );
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('Foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -778,12 +779,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_visible_and_element_is_displayed()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isDisplayed')->andReturn(true);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -794,12 +795,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_visible_and_element_is_not_displayed()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isDisplayed')->andReturn(false);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -817,10 +818,10 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_present()
     {
-        $driver = m::mock(stdClass::class);
-        $element = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
+        $element = m::mock(RemoteWebElement::class);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('find')->with('foo')->andReturn(
             $element,
@@ -844,10 +845,10 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_not_present()
     {
-        $driver = m::mock(stdClass::class);
-        $element = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
+        $element = m::mock(RemoteWebElement::class);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('find')->with('foo')->andReturn(
             null,
@@ -875,12 +876,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_missing_and_element_is_displayed()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isDisplayed')->andReturn(true);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -898,12 +899,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_missing_and_element_is_not_displayed()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('isDisplayed')->andReturn(false);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -914,10 +915,10 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_dialog_opened()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('switchTo->alert->getText')->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
 
         $browser = new Browser($driver, $resolver);
 
@@ -935,9 +936,9 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_enabled()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForField->isEnabled')->andReturn(
             true,
             false
@@ -960,9 +961,9 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_disabled()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForField->isEnabled')->andReturn(
             false,
             true
@@ -988,8 +989,8 @@ class MakesAssertionsTest extends TestCase
         $this->expectException(ExpectationFailedException::class);
         $this->expectExceptionMessage("Expected button [Cant press me] to be enabled, but it wasn't.");
 
-        $driver = m::mock(stdClass::class);
-        $resolver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForButtonPress->isEnabled')->andReturn(
             true,
             false
@@ -1007,9 +1008,9 @@ class MakesAssertionsTest extends TestCase
         $this->expectException(ExpectationFailedException::class);
         $this->expectExceptionMessage("Expected button [Press me] to be disabled, but it wasn't.");
 
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForButtonPress->isEnabled')->twice()->andReturn(
             false,
             true
@@ -1024,14 +1025,15 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_focused()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('switchTo->activeElement->equals')->with('element')->andReturn(
+        $driver = m::mock(RemoteWebDriver::class);
+        $element = m::mock(RemoteWebElement::class);
+        $driver->shouldReceive('switchTo->activeElement->equals')->with($element)->andReturn(
             true,
             false
         );
 
-        $resolver = m::mock(stdClass::class);
-        $resolver->shouldReceive('resolveForField')->with('foo')->andReturn('element');
+        $resolver = m::mock(ElementResolver::class);
+        $resolver->shouldReceive('resolveForField')->with('foo')->andReturn($element);
 
         $browser = new Browser($driver, $resolver);
 
@@ -1050,14 +1052,15 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_not_focused()
     {
-        $driver = m::mock(stdClass::class);
-        $driver->shouldReceive('switchTo->activeElement->equals')->with('element')->andReturn(
+        $driver = m::mock(RemoteWebDriver::class);
+        $element = m::mock(RemoteWebElement::class);
+        $driver->shouldReceive('switchTo->activeElement->equals')->with($element)->andReturn(
             false,
             true
         );
 
-        $resolver = m::mock(stdClass::class);
-        $resolver->shouldReceive('resolveForField')->with('foo')->andReturn('element');
+        $resolver = m::mock(ElementResolver::class);
+        $resolver->shouldReceive('resolveForField')->with('foo')->andReturn($element);
 
         $browser = new Browser($driver, $resolver);
 
@@ -1076,7 +1079,7 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_vue()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')
             ->with(
                 "var el = document.querySelector('body foo');".
@@ -1092,7 +1095,7 @@ class MakesAssertionsTest extends TestCase
             ->twice()
             ->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
 
         $browser = new Browser($driver, $resolver);
@@ -1111,10 +1114,10 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_vue_with_array()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->andReturn(['john', 'jane']);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('@vue-component')->andReturn('body foo');
 
         $browser = new Browser($driver, $resolver);
@@ -1134,7 +1137,7 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_vue_is_not()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')
             ->with(
                 "var el = document.querySelector('body foo');".
@@ -1150,7 +1153,7 @@ class MakesAssertionsTest extends TestCase
             ->twice()
             ->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
 
         $browser = new Browser($driver, $resolver);
@@ -1169,10 +1172,10 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_vue_is_not_with_array()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->andReturn(['john', 'jane']);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('@vue-component')->andReturn('body foo');
 
         $browser = new Browser($driver, $resolver);
@@ -1192,7 +1195,7 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_vue_contains_formats_vue_prop_query()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')
             ->with(
                 'var el = document.querySelector(\'body [dusk="vue-component"]\');'.
@@ -1215,10 +1218,10 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_vue_contains()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->andReturn(['john']);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('@vue-component')->andReturn('body foo');
 
         $browser = new Browser($driver, $resolver);
@@ -1238,10 +1241,10 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_vue_contains_with_no_result()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->andReturn(null);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('@vue-component')->andReturn('body foo');
 
         $browser = new Browser($driver, $resolver);
@@ -1259,12 +1262,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_count()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
         $element1 = m::mock(RemoteWebElement::class);
         $element2 = m::mock(RemoteWebElement::class);
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('all')->with('foo')->andReturn([$element1, $element2]);
 
@@ -1285,13 +1288,13 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_script()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('executeScript')->withArgs(['return 1==1'])->andReturn(true);
         $driver->shouldReceive('executeScript')->withArgs(['return 1==1'])->andReturn(true);
         $driver->shouldReceive('executeScript')->withArgs(['return 1==2'])->andReturn(false);
         $driver->shouldReceive('executeScript')->withArgs(["return 'some string'"])->andReturn('some string');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
 
         $browser = new Browser($driver, $resolver);
 
@@ -1316,12 +1319,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_see()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('')->andReturn('body');
         $resolver->shouldReceive('findOrFail')->with('')->andReturn($element);
 
@@ -1341,12 +1344,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_dont_see()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('')->andReturn('body');
         $resolver->shouldReceive('findOrFail')->with('')->andReturn($element);
 
@@ -1366,12 +1369,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_see_in()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -1391,12 +1394,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_dont_see_in()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -1416,12 +1419,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_see_empty_text_in_element_with_empty_text()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -1432,12 +1435,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_see_empty_text_in_element_without_empty_text()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -1455,12 +1458,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_dont_see_empty_text_in_element_with_empty_text()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -1478,12 +1481,12 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_dont_see_empty_text_in_element_without_empty_text()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getText')->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('format')->with('foo')->andReturn('body foo');
         $resolver->shouldReceive('findOrFail')->with('foo')->andReturn($element);
 
@@ -1494,10 +1497,10 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_source_has()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getPageSource')->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
 
         $browser = new Browser($driver, $resolver);
 
@@ -1515,10 +1518,10 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_source_missing()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('getPageSource')->andReturn('foo');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
 
         $browser = new Browser($driver, $resolver);
 
@@ -1536,13 +1539,13 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_input_value()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getTagName')->andReturn('input');
         $element->shouldReceive('getAttribute')->andReturn('bar');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForTyping')
             ->with('foo')
             ->andReturn($element);
@@ -1563,13 +1566,13 @@ class MakesAssertionsTest extends TestCase
 
     public function test_assert_input_value_is_not()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
 
-        $element = m::mock(stdClass::class);
+        $element = m::mock(RemoteWebElement::class);
         $element->shouldReceive('getTagName')->andReturn('input');
         $element->shouldReceive('getAttribute')->andReturn('bar');
 
-        $resolver = m::mock(stdClass::class);
+        $resolver = m::mock(ElementResolver::class);
         $resolver->shouldReceive('resolveForTyping')
             ->with('foo')
             ->andReturn($element);
