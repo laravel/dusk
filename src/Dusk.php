@@ -11,7 +11,7 @@ class Dusk
      *
      * @var string
      */
-    public static $selectorHtmlAttribute = 'dusk';
+    public static string $selectorHtmlAttribute = 'dusk';
 
     /**
      * Register the Dusk service provider.
@@ -19,7 +19,7 @@ class Dusk
      * @param  array  $options
      * @return void
      */
-    public static function register(array $options = [])
+    public static function register(array $options = []): void
     {
         if (static::duskEnvironment($options)) {
             app()->register(DuskServiceProvider::class);
@@ -34,7 +34,7 @@ class Dusk
      *
      * @throws \InvalidArgumentException
      */
-    protected static function duskEnvironment($options)
+    protected static function duskEnvironment(array $options): bool
     {
         if (! isset($options['environments'])) {
             return false;
@@ -57,7 +57,7 @@ class Dusk
      * @param  string  $attribute
      * @return void
      */
-    public static function selectorHtmlAttribute(string $attribute)
+    public static function selectorHtmlAttribute(string $attribute): void
     {
         static::$selectorHtmlAttribute = $attribute;
     }

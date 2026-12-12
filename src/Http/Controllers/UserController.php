@@ -14,7 +14,7 @@ class UserController
      * @param  string|null  $guard
      * @return array
      */
-    public function user($guard = null)
+    public function user(?string $guard = null): array
     {
         $user = Auth::guard($guard)->user();
 
@@ -35,7 +35,7 @@ class UserController
      * @param  string|null  $guard
      * @return void
      */
-    public function login($userId, $guard = null)
+    public function login(string $userId, ?string $guard = null): void
     {
         $guard = $guard ?: config('auth.defaults.guard');
 
@@ -56,7 +56,7 @@ class UserController
      * @param  string|null  $guard
      * @return void
      */
-    public function logout($guard = null)
+    public function logout(?string $guard = null): void
     {
         $guard = $guard ?: config('auth.defaults.guard');
 
