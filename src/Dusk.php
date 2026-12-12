@@ -48,7 +48,7 @@ class Dusk
             throw new InvalidArgumentException('Dusk environments must be listed as an array.');
         }
 
-        return app()->environment(...$options['environments']);
+        return (bool) app()->environment(...$options['environments']);
     }
 
     /**
