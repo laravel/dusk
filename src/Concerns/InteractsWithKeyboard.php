@@ -12,7 +12,6 @@ trait InteractsWithKeyboard
      * Execute the given callback while interacting with the keyboard.
      *
      * @param  callable(\Laravel\Dusk\Keyboard):void  $callback
-     * @return $this
      */
     public function withKeyboard(callable $callback): static
     {
@@ -21,9 +20,6 @@ trait InteractsWithKeyboard
 
     /**
      * Parse the keys before sending to the keyboard.
-     *
-     * @param  array  $keys
-     * @return array
      */
     protected function parseKeys(array $keys): array
     {

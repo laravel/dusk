@@ -11,16 +11,11 @@ trait MakesAssertions
 {
     /**
      * Indicates the browser has made an assertion about the source code of the page.
-     *
-     * @var bool
      */
     public bool $madeSourceAssertion = false;
 
     /**
      * Assert that the page title matches the given text.
-     *
-     * @param  string  $title
-     * @return $this
      */
     public function assertTitle(string $title): static
     {
@@ -34,9 +29,6 @@ trait MakesAssertions
 
     /**
      * Assert that the page title contains the given text.
-     *
-     * @param  string  $title
-     * @return $this
      */
     public function assertTitleContains(string $title): static
     {
@@ -50,10 +42,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given encrypted cookie is present.
-     *
-     * @param  string  $name
-     * @param  bool  $decrypt
-     * @return $this
      */
     public function assertHasCookie(string $name, bool $decrypt = true): static
     {
@@ -69,9 +57,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given unencrypted cookie is present.
-     *
-     * @param  string  $name
-     * @return $this
      */
     public function assertHasPlainCookie(string $name): static
     {
@@ -80,10 +65,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given encrypted cookie is not present.
-     *
-     * @param  string  $name
-     * @param  bool  $decrypt
-     * @return $this
      */
     public function assertCookieMissing(string $name, bool $decrypt = true): static
     {
@@ -99,9 +80,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given unencrypted cookie is not present.
-     *
-     * @param  string  $name
-     * @return $this
      */
     public function assertPlainCookieMissing(string $name): static
     {
@@ -110,11 +88,6 @@ trait MakesAssertions
 
     /**
      * Assert that an encrypted cookie has a given value.
-     *
-     * @param  string  $name
-     * @param  string  $value
-     * @param  bool  $decrypt
-     * @return $this
      */
     public function assertCookieValue(string $name, string $value, bool $decrypt = true): static
     {
@@ -131,10 +104,6 @@ trait MakesAssertions
 
     /**
      * Assert that an unencrypted cookie has a given value.
-     *
-     * @param  string  $name
-     * @param  string  $value
-     * @return $this
      */
     public function assertPlainCookieValue(string $name, string $value): static
     {
@@ -143,10 +112,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given text is present on the page.
-     *
-     * @param  string  $text
-     * @param  bool  $ignoreCase
-     * @return $this
      */
     public function assertSee(string $text, bool $ignoreCase = false): static
     {
@@ -155,10 +120,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given text is not present on the page.
-     *
-     * @param  string  $text
-     * @param  bool  $ignoreCase
-     * @return $this
      */
     public function assertDontSee(string $text, bool $ignoreCase = false): static
     {
@@ -167,11 +128,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given text is present within the selector.
-     *
-     * @param  string  $selector
-     * @param  string  $text
-     * @param  bool  $ignoreCase
-     * @return $this
      */
     public function assertSeeIn(string $selector, string $text, bool $ignoreCase = false): static
     {
@@ -193,11 +149,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given text is not present within the selector.
-     *
-     * @param  string  $selector
-     * @param  string  $text
-     * @param  bool  $ignoreCase
-     * @return $this
      */
     public function assertDontSeeIn(string $selector, string $text, bool $ignoreCase = false): static
     {
@@ -215,9 +166,6 @@ trait MakesAssertions
 
     /**
      * Assert that any text is present within the selector.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function assertSeeAnythingIn(string $selector): static
     {
@@ -235,9 +183,6 @@ trait MakesAssertions
 
     /**
      * Assert that no text is present within the selector.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function assertSeeNothingIn(string $selector): static
     {
@@ -255,10 +200,6 @@ trait MakesAssertions
 
     /**
      * Assert that a given element is present a given amount of times.
-     *
-     * @param  string  $selector
-     * @param  int  $expected
-     * @return $this
      */
     public function assertCount(string $selector, int $expected): static
     {
@@ -275,10 +216,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given JavaScript expression evaluates to the given value.
-     *
-     * @param  string  $expression
-     * @param  mixed  $expected
-     * @return $this
      */
     public function assertScript(string $expression, mixed $expected = true): static
     {
@@ -295,9 +232,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given source code is present on the page.
-     *
-     * @param  string  $code
-     * @return $this
      */
     public function assertSourceHas(string $code): static
     {
@@ -313,9 +247,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given source code is not present on the page.
-     *
-     * @param  string  $code
-     * @return $this
      */
     public function assertSourceMissing(string $code): static
     {
@@ -331,9 +262,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given link is present on the page.
-     *
-     * @param  string  $link
-     * @return $this
      */
     public function assertSeeLink(string $link): static
     {
@@ -353,9 +281,6 @@ trait MakesAssertions
 
     /**
      * Assert that the given link is not present on the page.
-     *
-     * @param  string  $link
-     * @return $this
      */
     public function assertDontSeeLink(string $link): static
     {
@@ -375,9 +300,6 @@ trait MakesAssertions
 
     /**
      * Determine if the given link is visible.
-     *
-     * @param  string  $link
-     * @return bool
      */
     public function seeLink(string $link): bool
     {
@@ -395,10 +317,6 @@ JS;
 
     /**
      * Assert that the given input field has the given value.
-     *
-     * @param  string  $field
-     * @param  string  $value
-     * @return $this
      */
     public function assertInputValue(string $field, string $value): static
     {
@@ -413,10 +331,6 @@ JS;
 
     /**
      * Assert that the given input field does not have the given value.
-     *
-     * @param  string  $field
-     * @param  string  $value
-     * @return $this
      */
     public function assertInputValueIsNot(string $field, string $value): static
     {
@@ -431,9 +345,6 @@ JS;
 
     /**
      * Get the value of the given input or text area field.
-     *
-     * @param  string  $field
-     * @return string|true|null
      */
     public function inputValue(string $field): string|true|null
     {
@@ -446,9 +357,6 @@ JS;
 
     /**
      * Assert that the given input field is present.
-     *
-     * @param  string  $field
-     * @return $this
      */
     public function assertInputPresent(string $field): static
     {
@@ -461,9 +369,6 @@ JS;
 
     /**
      * Assert that the given input field is not visible.
-     *
-     * @param  string  $field
-     * @return $this
      */
     public function assertInputMissing(string $field): static
     {
@@ -476,10 +381,6 @@ JS;
 
     /**
      * Assert that the given checkbox is checked.
-     *
-     * @param  string  $field
-     * @param  string|null  $value
-     * @return $this
      */
     public function assertChecked(string $field, ?string $value = null): static
     {
@@ -495,10 +396,6 @@ JS;
 
     /**
      * Assert that the given checkbox is not checked.
-     *
-     * @param  string  $field
-     * @param  string|null  $value
-     * @return $this
      */
     public function assertNotChecked(string $field, ?string $value = null): static
     {
@@ -514,10 +411,6 @@ JS;
 
     /**
      * Assert that the given checkbox is in an indeterminate state.
-     *
-     * @param  string  $field
-     * @param  string|null  $value
-     * @return $this
      */
     public function assertIndeterminate(string $field, ?string $value = null): static
     {
@@ -534,10 +427,6 @@ JS;
 
     /**
      * Assert that the given radio field is selected.
-     *
-     * @param  string  $field
-     * @param  string  $value
-     * @return $this
      */
     public function assertRadioSelected(string $field, string $value): static
     {
@@ -553,10 +442,6 @@ JS;
 
     /**
      * Assert that the given radio field is not selected.
-     *
-     * @param  string  $field
-     * @param  string|null  $value
-     * @return $this
      */
     public function assertRadioNotSelected(string $field, ?string $value = null): static
     {
@@ -572,10 +457,6 @@ JS;
 
     /**
      * Assert that the given dropdown has the given value selected.
-     *
-     * @param  string  $field
-     * @param  string  $value
-     * @return $this
      */
     public function assertSelected(string $field, string $value): static
     {
@@ -589,10 +470,6 @@ JS;
 
     /**
      * Assert that the given dropdown does not have the given value selected.
-     *
-     * @param  string  $field
-     * @param  string  $value
-     * @return $this
      */
     public function assertNotSelected(string $field, string $value): static
     {
@@ -606,10 +483,6 @@ JS;
 
     /**
      * Assert that the given array of values are available to be selected.
-     *
-     * @param  string  $field
-     * @param  array  $values
-     * @return $this
      */
     public function assertSelectHasOptions(string $field, array $values): static
     {
@@ -630,10 +503,6 @@ JS;
 
     /**
      * Assert that the given array of values are not available to be selected.
-     *
-     * @param  string  $field
-     * @param  array  $values
-     * @return $this
      */
     public function assertSelectMissingOptions(string $field, array $values): static
     {
@@ -648,10 +517,6 @@ JS;
 
     /**
      * Assert that the given value is available to be selected on the given field.
-     *
-     * @param  string  $field
-     * @param  string  $value
-     * @return $this
      */
     public function assertSelectHasOption(string $field, string $value): static
     {
@@ -660,10 +525,6 @@ JS;
 
     /**
      * Assert that the given value is not available to be selected.
-     *
-     * @param  string  $field
-     * @param  string  $value
-     * @return $this
      */
     public function assertSelectMissingOption(string $field, string $value): static
     {
@@ -672,10 +533,6 @@ JS;
 
     /**
      * Determine if the given value is selected for the given select field.
-     *
-     * @param  string  $field
-     * @param  string  $value
-     * @return bool
      */
     public function selected(string $field, string $value): bool
     {
@@ -688,10 +545,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector has the given value.
-     *
-     * @param  string  $selector
-     * @param  string  $value
-     * @return $this
      */
     public function assertValue(string $selector, string $value): static
     {
@@ -715,10 +568,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector does not have the given value.
-     *
-     * @param  string  $selector
-     * @param  string  $value
-     * @return $this
      */
     public function assertValueIsNot(string $selector, string $value): static
     {
@@ -742,10 +591,6 @@ JS;
 
     /**
      * Ensure the given element supports the 'value' attribute.
-     *
-     * @param  mixed  $element
-     * @param  string  $fullSelector
-     * @return void
      */
     public function ensureElementSupportsValueAttribute(mixed $element, string $fullSelector): void
     {
@@ -764,11 +609,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector has the given value in the provided attribute.
-     *
-     * @param  string  $selector
-     * @param  string  $attribute
-     * @param  string  $value
-     * @return $this
      */
     public function assertAttribute(string $selector, string $attribute, string $value): static
     {
@@ -792,10 +632,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector is missing the provided attribute.
-     *
-     * @param  string  $selector
-     * @param  string  $attribute
-     * @return $this
      */
     public function assertAttributeMissing(string $selector, string $attribute): static
     {
@@ -813,11 +649,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector contains the given value in the provided attribute.
-     *
-     * @param  string  $selector
-     * @param  string  $attribute
-     * @param  string  $value
-     * @return $this
      */
     public function assertAttributeContains(string $selector, string $attribute, string $value): static
     {
@@ -841,11 +672,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector does not contain the given value in the provided attribute.
-     *
-     * @param  string  $selector
-     * @param  string  $attribute
-     * @param  string  $value
-     * @return $this
      */
     public function assertAttributeDoesntContain(string $selector, string $attribute, string $value): static
     {
@@ -866,11 +692,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector has the given value in the provided aria attribute.
-     *
-     * @param  string  $selector
-     * @param  string  $attribute
-     * @param  string  $value
-     * @return $this
      */
     public function assertAriaAttribute(string $selector, string $attribute, string $value): static
     {
@@ -879,11 +700,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector has the given value in the provided data attribute.
-     *
-     * @param  string  $selector
-     * @param  string  $attribute
-     * @param  string  $value
-     * @return $this
      */
     public function assertDataAttribute(string $selector, string $attribute, string $value): static
     {
@@ -892,9 +708,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector is visible.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function assertVisible(string $selector): static
     {
@@ -910,9 +723,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector is present.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function assertPresent(string $selector): static
     {
@@ -928,9 +738,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector is not present in the source.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function assertNotPresent(string $selector): static
     {
@@ -946,9 +753,6 @@ JS;
 
     /**
      * Assert that the element matching the given selector is not visible.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function assertMissing(string $selector): static
     {
@@ -970,9 +774,6 @@ JS;
 
     /**
      * Assert that a JavaScript dialog with the given message has been opened.
-     *
-     * @param  string  $message
-     * @return $this
      */
     public function assertDialogOpened(string $message): static
     {
@@ -989,9 +790,6 @@ JS;
 
     /**
      * Assert that the given field is enabled.
-     *
-     * @param  string  $field
-     * @return $this
      */
     public function assertEnabled(string $field): static
     {
@@ -1007,9 +805,6 @@ JS;
 
     /**
      * Assert that the given field is disabled.
-     *
-     * @param  string  $field
-     * @return $this
      */
     public function assertDisabled(string $field): static
     {
@@ -1025,9 +820,6 @@ JS;
 
     /**
      * Assert that the given button is enabled.
-     *
-     * @param  string  $button
-     * @return $this
      */
     public function assertButtonEnabled(string $button): static
     {
@@ -1043,9 +835,6 @@ JS;
 
     /**
      * Assert that the given button is disabled.
-     *
-     * @param  string  $button
-     * @return $this
      */
     public function assertButtonDisabled(string $button): static
     {
@@ -1061,9 +850,6 @@ JS;
 
     /**
      * Assert that the given field is focused.
-     *
-     * @param  string  $field
-     * @return $this
      */
     public function assertFocused(string $field): static
     {
@@ -1079,9 +865,6 @@ JS;
 
     /**
      * Assert that the given field is not focused.
-     *
-     * @param  string  $field
-     * @return $this
      */
     public function assertNotFocused(string $field): static
     {
@@ -1097,11 +880,6 @@ JS;
 
     /**
      * Assert that the Vue component's attribute at the given key has the given value.
-     *
-     * @param  string  $key
-     * @param  mixed  $value
-     * @param  string|null  $componentSelector
-     * @return $this
      */
     public function assertVue(string $key, mixed $value, ?string $componentSelector = null): static
     {
@@ -1118,11 +896,6 @@ JS;
 
     /**
      * Assert that a given Vue component data property does not match the given value.
-     *
-     * @param  string  $key
-     * @param  mixed  $value
-     * @param  string|null  $componentSelector
-     * @return $this
      */
     public function assertVueIsNot(string $key, mixed $value, ?string $componentSelector = null): static
     {
@@ -1139,11 +912,6 @@ JS;
 
     /**
      * Assert that a given Vue component data property is an array and contains the given value.
-     *
-     * @param  string  $key
-     * @param  string  $value
-     * @param  string|null  $componentSelector
-     * @return $this
      */
     public function assertVueContains(string $key, string $value, ?string $componentSelector = null): static
     {
@@ -1161,11 +929,6 @@ JS;
 
     /**
      * Assert that a given Vue component data property is an array and does not contain the given value.
-     *
-     * @param  string  $key
-     * @param  string  $value
-     * @param  string|null  $componentSelector
-     * @return $this
      */
     public function assertVueDoesntContain(string $key, string $value, ?string $componentSelector = null): static
     {
@@ -1174,11 +937,6 @@ JS;
 
     /**
      * Assert that a given Vue component data property is an array and does not contain the given value.
-     *
-     * @param  string  $key
-     * @param  string  $value
-     * @param  string|null  $componentSelector
-     * @return $this
      */
     public function assertVueDoesNotContain(string $key, string $value, ?string $componentSelector = null): static
     {
@@ -1196,10 +954,6 @@ JS;
 
     /**
      * Retrieve the value of the Vue component's attribute at the given key.
-     *
-     * @param  string|null  $componentSelector
-     * @param  string  $key
-     * @return mixed
      */
     public function vueAttribute(?string $componentSelector, string $key): mixed
     {

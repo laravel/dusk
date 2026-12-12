@@ -16,25 +16,19 @@ trait ProvidesBrowser
 {
     /**
      * All of the active browser instances.
-     *
-     * @var \Illuminate\Support\Collection|array
      */
     protected static Collection|array $browsers = [];
 
     /**
      * The callbacks that should be run on class tear down.
-     *
-     * @var array
      */
     protected static array $afterClassCallbacks = [];
 
     /**
      * Tear down the Dusk test case class.
-     *
-     * @return void
      */
     #[AfterClass]
-    public static function tearDownDuskClass()
+    public static function tearDownDuskClass(): void
     {
         static::closeAll();
 
@@ -45,9 +39,6 @@ trait ProvidesBrowser
 
     /**
      * Register an "after class" tear down callback.
-     *
-     * @param  \Closure  $callback
-     * @return void
      */
     public static function afterClass(Closure $callback): void
     {
@@ -56,9 +47,6 @@ trait ProvidesBrowser
 
     /**
      * Create a new browser instance.
-     *
-     * @param  \Closure  $callback
-     * @return void
      *
      * @throws \Exception
      * @throws \Throwable
@@ -89,9 +77,6 @@ trait ProvidesBrowser
     /**
      * Create the browser instances needed for the given callback.
      *
-     * @param  \Closure  $callback
-     * @return \Illuminate\Support\Collection
-     *
      * @throws \ReflectionException
      */
     protected function createBrowsersFor(Closure $callback): Collection
@@ -111,9 +96,6 @@ trait ProvidesBrowser
 
     /**
      * Create a new Browser instance.
-     *
-     * @param  \Facebook\WebDriver\Remote\RemoteWebDriver  $driver
-     * @return \Laravel\Dusk\Browser
      */
     protected function newBrowser(RemoteWebDriver $driver): Browser
     {
@@ -122,9 +104,6 @@ trait ProvidesBrowser
 
     /**
      * Get the number of browsers needed for a given callback.
-     *
-     * @param  \Closure  $callback
-     * @return int
      *
      * @throws \ReflectionException
      */
@@ -135,9 +114,6 @@ trait ProvidesBrowser
 
     /**
      * Capture failure screenshots for each browser.
-     *
-     * @param  \Illuminate\Support\Collection  $browsers
-     * @return void
      */
     protected function captureFailuresFor(Collection $browsers): void
     {
@@ -154,9 +130,6 @@ trait ProvidesBrowser
 
     /**
      * Store the console output for the given browsers.
-     *
-     * @param  \Illuminate\Support\Collection  $browsers
-     * @return void
      */
     protected function storeConsoleLogsFor(Collection $browsers): void
     {
@@ -169,9 +142,6 @@ trait ProvidesBrowser
 
     /**
      * Store the source code for the given browsers (if necessary).
-     *
-     * @param  \Illuminate\Support\Collection  $browsers
-     * @return void
      */
     protected function storeSourceLogsFor(Collection $browsers): void
     {
@@ -185,9 +155,6 @@ trait ProvidesBrowser
 
     /**
      * Close all of the browsers except the primary (first) one.
-     *
-     * @param  \Illuminate\Support\Collection  $browsers
-     * @return \Illuminate\Support\Collection
      */
     protected function closeAllButPrimary(Collection $browsers): Collection
     {
@@ -198,8 +165,6 @@ trait ProvidesBrowser
 
     /**
      * Close all of the active browsers.
-     *
-     * @return void
      */
     public static function closeAll(): void
     {
@@ -210,8 +175,6 @@ trait ProvidesBrowser
 
     /**
      * Create the remote web driver instance.
-     *
-     * @return \Facebook\WebDriver\Remote\RemoteWebDriver
      *
      * @throws \Exception
      */
@@ -224,8 +187,6 @@ trait ProvidesBrowser
 
     /**
      * Get the browser caller name.
-     *
-     * @return string
      */
     protected function getCallerName(): string
     {
@@ -244,8 +205,6 @@ trait ProvidesBrowser
 
     /**
      * Create the RemoteWebDriver instance.
-     *
-     * @return \Facebook\WebDriver\Remote\RemoteWebDriver
      */
     abstract protected function driver(): RemoteWebDriver;
 }

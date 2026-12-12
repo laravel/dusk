@@ -42,8 +42,6 @@ class Browser
 
     /**
      * The common screen sizes to use for responsive screenshots.
-     *
-     * @var array
      */
     public static array $responsiveScreenSizes = [
         'xs' => [
@@ -88,8 +86,6 @@ class Browser
 
     /**
      * Console log messages to ignore when storing console logs.
-     *
-     * @var array
      */
     public static array $ignoreConsoleMessages = [
         'favicon.ico',
@@ -97,8 +93,6 @@ class Browser
 
     /**
      * The browsers that support retrieving logs.
-     *
-     * @var array
      */
     public static array $supportsRemoteLogs = [
         WebDriverBrowserType::CHROME,
@@ -114,15 +108,11 @@ class Browser
 
     /**
      * The default wait time in seconds.
-     *
-     * @var int
      */
     public static int $waitSeconds = 5;
 
     /**
      * Determine if waits should pause before the first check.
-     *
-     * @var bool
      */
     public static bool $pauseBeforeWaiting = true;
 
@@ -142,31 +132,21 @@ class Browser
 
     /**
      * The page object currently being viewed.
-     *
-     * @var mixed
      */
     public mixed $page = null;
 
     /**
      * The component object currently being viewed.
-     *
-     * @var mixed
      */
     public mixed $component = null;
 
     /**
      * Indicates that the browser should be resized to fit the entire "body" before screenshotting failures.
-     *
-     * @var bool
      */
     public bool $fitOnFailure = true;
 
     /**
      * Create a browser instance.
-     *
-     * @param  \Facebook\WebDriver\Remote\RemoteWebDriver  $driver
-     * @param  \Laravel\Dusk\ElementResolver|null  $resolver
-     * @return void
      */
     public function __construct(RemoteWebDriver $driver, ?ElementResolver $resolver = null)
     {
@@ -177,9 +157,6 @@ class Browser
 
     /**
      * Browse to the given URL.
-     *
-     * @param  string|Page  $url
-     * @return $this
      */
     public function visit(string|Page $url): static
     {
@@ -213,10 +190,6 @@ class Browser
 
     /**
      * Browse to the given route.
-     *
-     * @param  string  $route
-     * @param  array  $parameters
-     * @return $this
      */
     public function visitRoute(string $route, array $parameters = []): static
     {
@@ -225,8 +198,6 @@ class Browser
 
     /**
      * Browse to the "about:blank" page.
-     *
-     * @return $this
      */
     public function blank(): static
     {
@@ -237,9 +208,6 @@ class Browser
 
     /**
      * Set the current page object.
-     *
-     * @param  mixed  $page
-     * @return $this
      */
     public function on(mixed $page): static
     {
@@ -252,9 +220,6 @@ class Browser
 
     /**
      * Set the current page object without executing the assertions.
-     *
-     * @param  mixed  $page
-     * @return $this
      */
     public function onWithoutAssert(mixed $page): static
     {
@@ -272,8 +237,6 @@ class Browser
 
     /**
      * Refresh the page.
-     *
-     * @return $this
      */
     public function refresh(): static
     {
@@ -284,8 +247,6 @@ class Browser
 
     /**
      * Navigate to the previous page.
-     *
-     * @return $this
      */
     public function back(): static
     {
@@ -296,8 +257,6 @@ class Browser
 
     /**
      * Navigate to the next page.
-     *
-     * @return $this
      */
     public function forward(): static
     {
@@ -308,8 +267,6 @@ class Browser
 
     /**
      * Maximize the browser window.
-     *
-     * @return $this
      */
     public function maximize(): static
     {
@@ -320,10 +277,6 @@ class Browser
 
     /**
      * Resize the browser window.
-     *
-     * @param  int  $width
-     * @param  int  $height
-     * @return $this
      */
     public function resize(int $width, int $height): static
     {
@@ -336,8 +289,6 @@ class Browser
 
     /**
      * Make the browser window as large as the content.
-     *
-     * @return $this
      */
     public function fitContent(): static
     {
@@ -355,8 +306,6 @@ class Browser
 
     /**
      * Disable fit on failures.
-     *
-     * @return $this
      */
     public function disableFitOnFailure(): static
     {
@@ -367,8 +316,6 @@ class Browser
 
     /**
      * Enable fit on failures.
-     *
-     * @return $this
      */
     public function enableFitOnFailure(): static
     {
@@ -379,10 +326,6 @@ class Browser
 
     /**
      * Move the browser window.
-     *
-     * @param  int  $x
-     * @param  int  $y
-     * @return $this
      */
     public function move(int $x, int $y): static
     {
@@ -395,9 +338,6 @@ class Browser
 
     /**
      * Scroll element into view at the given selector.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function scrollIntoView(string $selector): static
     {
@@ -410,9 +350,6 @@ class Browser
 
     /**
      * Scroll screen to element at the given selector.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function scrollTo(string $selector): static
     {
@@ -425,9 +362,6 @@ class Browser
 
     /**
      * Take a screenshot and store it with the given name.
-     *
-     * @param  string  $name
-     * @return $this
      */
     public function screenshot(string $name): static
     {
@@ -446,9 +380,6 @@ class Browser
 
     /**
      * Take a series of screenshots at different browser sizes to emulate different devices.
-     *
-     * @param  string  $name
-     * @return $this
      */
     public function responsiveScreenshots(string $name): static
     {
@@ -466,10 +397,6 @@ class Browser
 
     /**
      * Take a screenshot of a specific element and store it with the given name.
-     *
-     * @param  string  $selector
-     * @param  string  $name
-     * @return $this
      */
     public function screenshotElement(string $selector, string $name): static
     {
@@ -490,9 +417,6 @@ class Browser
 
     /**
      * Store the console output with the given name.
-     *
-     * @param  string  $name
-     * @return $this
      */
     public function storeConsoleLog(string $name): static
     {
@@ -522,9 +446,6 @@ class Browser
 
     /**
      * Store a snapshot of the page's current source code with the given name.
-     *
-     * @param  string  $name
-     * @return $this
      */
     public function storeSource(string $name): static
     {
@@ -547,10 +468,6 @@ class Browser
 
     /**
      * Switch to a specified frame in the browser and execute the given callback.
-     *
-     * @param  string  $selector
-     * @param  \Closure  $callback
-     * @return $this
      */
     public function withinFrame(string $selector, Closure $callback): static
     {
@@ -565,10 +482,6 @@ class Browser
 
     /**
      * Execute a Closure with a scoped browser instance.
-     *
-     * @param  string|\Laravel\Dusk\Component  $selector
-     * @param  \Closure  $callback
-     * @return $this
      */
     public function within(string|Component $selector, Closure $callback): static
     {
@@ -577,10 +490,6 @@ class Browser
 
     /**
      * Execute a Closure with a scoped browser instance.
-     *
-     * @param  string|\Laravel\Dusk\Component  $selector
-     * @param  \Closure  $callback
-     * @return $this
      */
     public function with(string|Component $selector, Closure $callback): static
     {
@@ -603,10 +512,6 @@ class Browser
 
     /**
      * Execute a Closure outside of the current browser scope.
-     *
-     * @param  string|\Laravel\Dusk\Component  $selector
-     * @param  \Closure  $callback
-     * @return $this
      */
     public function elsewhere(string|Component $selector, Closure $callback): static
     {
@@ -629,11 +534,6 @@ class Browser
 
     /**
      * Execute a Closure outside of the current browser scope when the selector is available.
-     *
-     * @param  string  $selector
-     * @param  \Closure  $callback
-     * @param  int|null  $seconds
-     * @return $this
      */
     public function elsewhereWhenAvailable(string $selector, Closure $callback, ?int $seconds = null): static
     {
@@ -644,9 +544,6 @@ class Browser
 
     /**
      * Return a browser scoped to the given component.
-     *
-     * @param  \Laravel\Dusk\Component  $component
-     * @return static
      */
     public function component(Component $component): static
     {
@@ -665,10 +562,6 @@ class Browser
 
     /**
      * Set the current component state.
-     *
-     * @param  \Laravel\Dusk\Component  $component
-     * @param  \Laravel\Dusk\ElementResolver  $parentResolver
-     * @return void
      */
     public function onComponent(Component $component, ElementResolver $parentResolver): void
     {
@@ -690,9 +583,6 @@ class Browser
 
     /**
      * Pause for the given amount of milliseconds.
-     *
-     * @param  int  $milliseconds
-     * @return $this
      */
     public function pause(int $milliseconds): static
     {
@@ -703,10 +593,6 @@ class Browser
 
     /**
      * Pause for the given amount of milliseconds if the given condition is true.
-     *
-     * @param  bool  $boolean
-     * @param  int  $milliseconds
-     * @return $this
      */
     public function pauseIf(bool $boolean, int $milliseconds): static
     {
@@ -719,10 +605,6 @@ class Browser
 
     /**
      * Pause for the given amount of milliseconds unless the given condition is true.
-     *
-     * @param  bool  $boolean
-     * @param  int  $milliseconds
-     * @return $this
      */
     public function pauseUnless(bool $boolean, int $milliseconds): static
     {
@@ -735,8 +617,6 @@ class Browser
 
     /**
      * Close the browser.
-     *
-     * @return void
      */
     public function quit(): void
     {
@@ -745,9 +625,6 @@ class Browser
 
     /**
      * Tap the browser into a callback.
-     *
-     * @param  \Closure  $callback
-     * @return $this
      */
     public function tap(Closure $callback): static
     {
@@ -758,8 +635,6 @@ class Browser
 
     /**
      * Dump the content from the last response.
-     *
-     * @return $this
      */
     public function dump(): static
     {
@@ -770,8 +645,6 @@ class Browser
 
     /**
      * Dump and die the content from the last response.
-     *
-     * @return void
      */
     public function dd(): void
     {
@@ -784,8 +657,6 @@ class Browser
 
     /**
      * Pause execution of test and open Laravel Tinker (PsySH) REPL.
-     *
-     * @return $this
      */
     public function tinker(): static
     {
@@ -801,8 +672,6 @@ class Browser
 
     /**
      * Stop running tests but leave the browser open.
-     *
-     * @return void
      */
     public function stop(): void
     {
@@ -812,13 +681,9 @@ class Browser
     /**
      * Dynamically call a method on the browser.
      *
-     * @param  string  $method
-     * @param  array  $parameters
-     * @return mixed
-     *
      * @throws \BadMethodCallException
      */
-    public function __call(string $method, array $parameters)
+    public function __call(string $method, array $parameters): mixed
     {
         if (static::hasMacro($method)) {
             return $this->macroCall($method, $parameters);

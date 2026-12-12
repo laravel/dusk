@@ -6,8 +6,6 @@ trait InteractsWithTestingFrameworks
 {
     /**
      * Determine if Pest is being used by the application.
-     *
-     * @return bool
      */
     protected function usingPest(): bool
     {

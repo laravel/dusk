@@ -37,15 +37,11 @@ class DuskCommand extends Command
 
     /**
      * Indicates if the project has its own PHPUnit configuration.
-     *
-     * @var bool
      */
     protected bool $hasPhpUnitConfiguration = false;
 
     /**
      * Create a new command instance.
-     *
-     * @return void
      */
     public function __construct()
     {
@@ -56,8 +52,6 @@ class DuskCommand extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return mixed
      */
     public function handle(): mixed
     {
@@ -103,8 +97,6 @@ class DuskCommand extends Command
 
     /**
      * Get the PHP binary to execute.
-     *
-     * @return array
      */
     protected function binary(): array
     {
@@ -123,9 +115,6 @@ class DuskCommand extends Command
 
     /**
      * Get the array of arguments for running PHPUnit.
-     *
-     * @param  array  $options
-     * @return array
      */
     protected function phpunitArguments(array $options): array
     {
@@ -156,8 +145,6 @@ class DuskCommand extends Command
 
     /**
      * Get the PHP binary environment variables.
-     *
-     * @return array
      */
     protected function env(): array
     {
@@ -176,8 +163,6 @@ class DuskCommand extends Command
 
     /**
      * Determine if Collision's printer should be used.
-     *
-     * @return bool
      */
     protected function shouldUseCollisionPrinter(): bool
     {
@@ -188,8 +173,6 @@ class DuskCommand extends Command
 
     /**
      * Purge the failure screenshots.
-     *
-     * @return void
      */
     protected function purgeScreenshots(): void
     {
@@ -200,8 +183,6 @@ class DuskCommand extends Command
 
     /**
      * Purge the console logs.
-     *
-     * @return void
      */
     protected function purgeConsoleLogs(): void
     {
@@ -212,8 +193,6 @@ class DuskCommand extends Command
 
     /**
      * Purge the source logs.
-     *
-     * @return void
      */
     protected function purgeSourceLogs(): void
     {
@@ -224,10 +203,6 @@ class DuskCommand extends Command
 
     /**
      * Purge debugging files based on path and patterns.
-     *
-     * @param  string  $path
-     * @param  string  $patterns
-     * @return void
      */
     protected function purgeDebuggingFiles(string $path, string $patterns): void
     {
@@ -246,9 +221,6 @@ class DuskCommand extends Command
 
     /**
      * Run the given callback with the Dusk configuration files.
-     *
-     * @param  \Closure  $callback
-     * @return mixed
      */
     protected function withDuskEnvironment(Closure $callback): mixed
     {
@@ -263,8 +235,6 @@ class DuskCommand extends Command
 
     /**
      * Setup the Dusk environment.
-     *
-     * @return void
      */
     protected function setupDuskEnvironment(): void
     {
@@ -284,8 +254,6 @@ class DuskCommand extends Command
 
     /**
      * Backup the current environment file.
-     *
-     * @return void
      */
     protected function backupEnvironment(): void
     {
@@ -296,8 +264,6 @@ class DuskCommand extends Command
 
     /**
      * Refresh the current environment variables.
-     *
-     * @return void
      */
     protected function refreshEnvironment(): void
     {
@@ -306,8 +272,6 @@ class DuskCommand extends Command
 
     /**
      * Write the Dusk PHPUnit configuration.
-     *
-     * @return void
      */
     protected function writeConfiguration(): void
     {
@@ -323,8 +287,6 @@ class DuskCommand extends Command
 
     /**
      * Setup the SIGINT signal handler for CTRL+C exits.
-     *
-     * @return void
      */
     protected function setupSignalHandler(): void
     {
@@ -339,8 +301,6 @@ class DuskCommand extends Command
 
     /**
      * Restore the original environment.
-     *
-     * @return void
      */
     protected function teardownDuskEnvironment(): void
     {
@@ -353,8 +313,6 @@ class DuskCommand extends Command
 
     /**
      * Remove the Dusk PHPUnit configuration.
-     *
-     * @return void
      */
     protected function removeConfiguration(): void
     {
@@ -365,8 +323,6 @@ class DuskCommand extends Command
 
     /**
      * Restore the backed-up environment file.
-     *
-     * @return void
      */
     protected function restoreEnvironment(): void
     {
@@ -377,8 +333,6 @@ class DuskCommand extends Command
 
     /**
      * Get the name of the Dusk file for the environment.
-     *
-     * @return string
      */
     protected function duskFile(): string
     {

@@ -63,7 +63,6 @@ class OperatingSystem
     /**
      * Resolve the Chrome version commands for the given operating system.
      *
-     * @param  string  $operatingSystem
      * @return array<int, string>
      */
     public static function chromeVersionCommands(string $operatingSystem): array
@@ -79,10 +78,6 @@ class OperatingSystem
 
     /**
      * Resolve the ChromeDriver slug for the given operating system.
-     *
-     * @param  string  $operatingSystem
-     * @param  string|null  $version
-     * @return string
      */
     public static function chromeDriverSlug(string $operatingSystem, ?string $version = null): string
     {
@@ -115,8 +110,6 @@ class OperatingSystem
 
     /**
      * Get the current operating system identifier.
-     *
-     * @return string
      */
     public static function id(): string
     {
@@ -133,8 +126,6 @@ class OperatingSystem
 
     /**
      * Determine if the operating system is Windows or Windows Subsystem for Linux.
-     *
-     * @return bool
      */
     public static function onWindows(): bool
     {
@@ -143,8 +134,6 @@ class OperatingSystem
 
     /**
      * Determine if the operating system is macOS.
-     *
-     * @return bool
      */
     public static function onMac(): bool
     {
@@ -153,8 +142,6 @@ class OperatingSystem
 
     /**
      * Get the current macOS platform architecture.
-     *
-     * @return string
      */
     public static function macArchitectureId(): string
     {

@@ -16,8 +16,6 @@ abstract class TestCase extends FoundationTestCase
 
     /**
      * Register the base URL with Dusk.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -38,8 +36,6 @@ abstract class TestCase extends FoundationTestCase
 
     /**
      * Create the RemoteWebDriver instance.
-     *
-     * @return \Facebook\WebDriver\Remote\RemoteWebDriver
      */
     protected function driver(): RemoteWebDriver
     {
@@ -51,8 +47,6 @@ abstract class TestCase extends FoundationTestCase
 
     /**
      * Determine the application's base URL.
-     *
-     * @return string
      */
     protected function baseUrl(): string
     {
@@ -61,8 +55,6 @@ abstract class TestCase extends FoundationTestCase
 
     /**
      * Return the default user to authenticate.
-     *
-     * @return \Illuminate\Contracts\Auth\Authenticatable|int|string|null
      *
      * @throws \Exception
      */
@@ -91,8 +83,6 @@ abstract class TestCase extends FoundationTestCase
 
     /**
      * Determine if the tests are running within Laravel Sail.
-     *
-     * @return bool
      */
     protected static function runningInSail(): bool
     {

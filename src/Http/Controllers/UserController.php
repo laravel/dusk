@@ -10,9 +10,6 @@ class UserController
 {
     /**
      * Retrieve the authenticated user identifier and class name.
-     *
-     * @param  string|null  $guard
-     * @return array
      */
     public function user(?string $guard = null): array
     {
@@ -30,10 +27,6 @@ class UserController
 
     /**
      * Login using the given user ID / email.
-     *
-     * @param  string  $userId
-     * @param  string|null  $guard
-     * @return void
      */
     public function login(string $userId, ?string $guard = null): void
     {
@@ -52,9 +45,6 @@ class UserController
 
     /**
      * Log the user out of the application.
-     *
-     * @param  string|null  $guard
-     * @return void
      */
     public function logout(?string $guard = null): void
     {

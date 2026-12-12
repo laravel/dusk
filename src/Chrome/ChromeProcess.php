@@ -10,16 +10,11 @@ class ChromeProcess
 {
     /**
      * The path to the Chromedriver.
-     *
-     * @var string|null
      */
     protected ?string $driver = null;
 
     /**
      * Create a new ChromeProcess instance.
-     *
-     * @param  string|null  $driver
-     * @return void
      */
     public function __construct(?string $driver = null)
     {
@@ -28,9 +23,6 @@ class ChromeProcess
 
     /**
      * Build the process to run Chromedriver.
-     *
-     * @param  array  $arguments
-     * @return \Symfony\Component\Process\Process
      *
      * @throws \RuntimeException
      */
@@ -66,9 +58,6 @@ class ChromeProcess
 
     /**
      * Build the Chromedriver with Symfony Process.
-     *
-     * @param  array  $arguments
-     * @return \Symfony\Component\Process\Process
      */
     protected function process(array $arguments = []): Process
     {
@@ -79,8 +68,6 @@ class ChromeProcess
 
     /**
      * Get the Chromedriver environment variables.
-     *
-     * @return array
      */
     protected function chromeEnvironment(): array
     {
@@ -93,8 +80,6 @@ class ChromeProcess
 
     /**
      * Determine if Dusk is running on Windows or Windows Subsystem for Linux.
-     *
-     * @return bool
      */
     protected function onWindows(): bool
     {
@@ -103,8 +88,6 @@ class ChromeProcess
 
     /**
      * Determine if Dusk is running on Mac.
-     *
-     * @return bool
      */
     protected function onMac(): bool
     {
@@ -113,8 +96,6 @@ class ChromeProcess
 
     /**
      * Determine OS ID.
-     *
-     * @return string
      */
     protected function operatingSystemId(): string
     {
