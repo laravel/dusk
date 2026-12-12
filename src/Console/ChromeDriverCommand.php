@@ -38,15 +38,11 @@ class ChromeDriverCommand extends Command
 
     /**
      * Path to the bin directory.
-     *
-     * @var string
      */
     protected string $directory = __DIR__.'/../../bin/';
 
     /**
      * Execute the console command.
-     *
-     * @return void
      */
     public function handle(): void
     {
@@ -77,8 +73,6 @@ class ChromeDriverCommand extends Command
 
     /**
      * Get the desired ChromeDriver version.
-     *
-     * @return string
      */
     protected function version(): string
     {
@@ -110,8 +104,6 @@ class ChromeDriverCommand extends Command
 
     /**
      * Get the latest stable ChromeDriver version.
-     *
-     * @return string
      */
     protected function latestVersion(): string
     {
@@ -123,9 +115,6 @@ class ChromeDriverCommand extends Command
 
     /**
      * Detect the installed Chrome / Chromium major version.
-     *
-     * @param  string  $os
-     * @return string|false
      */
     protected function detectChromeVersion(string $os): string|false
     {
@@ -150,10 +139,6 @@ class ChromeDriverCommand extends Command
 
     /**
      * Download the ChromeDriver archive.
-     *
-     * @param  string  $version
-     * @param  string  $os
-     * @return string
      */
     protected function download(string $version, string $os): string
     {
@@ -179,9 +164,6 @@ class ChromeDriverCommand extends Command
 
     /**
      * Extract the ChromeDriver binary from the archive and delete the archive.
-     *
-     * @param  string  $archive
-     * @return string
      *
      * @throws \Exception
      */
@@ -218,10 +200,6 @@ class ChromeDriverCommand extends Command
 
     /**
      * Rename the ChromeDriver binary and make it executable.
-     *
-     * @param  string  $binary
-     * @param  string  $os
-     * @return void
      */
     protected function rename(string $binary, string $os): void
     {
@@ -238,8 +216,6 @@ class ChromeDriverCommand extends Command
 
     /**
      * Get the Chrome versions per milestone.
-     *
-     * @return array|null
      */
     protected function resolveChromeVersionsPerMilestone(): ?array
     {
@@ -250,8 +226,6 @@ class ChromeDriverCommand extends Command
 
     /**
      * Resolve the download URL.
-     *
-     * @return string
      *
      * @throws \Exception
      */
@@ -273,8 +247,6 @@ class ChromeDriverCommand extends Command
 
     /**
      * Get the contents of a URL using the 'proxy' and 'ssl-no-verify' command options.
-     *
-     * @return string
      *
      * @throws \Exception
      */

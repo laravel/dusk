@@ -8,16 +8,11 @@ class Dusk
 {
     /**
      * The Dusk selector (@dusk) HTML attribute.
-     *
-     * @var string
      */
     public static string $selectorHtmlAttribute = 'dusk';
 
     /**
      * Register the Dusk service provider.
-     *
-     * @param  array  $options
-     * @return void
      */
     public static function register(array $options = []): void
     {
@@ -28,9 +23,6 @@ class Dusk
 
     /**
      * Determine if Dusk may run in this environment.
-     *
-     * @param  array  $options
-     * @return bool
      *
      * @throws \InvalidArgumentException
      */
@@ -53,9 +45,6 @@ class Dusk
 
     /**
      * Set the Dusk selector (@dusk) HTML attribute.
-     *
-     * @param  string  $attribute
-     * @return void
      */
     public static function selectorHtmlAttribute(string $attribute): void
     {

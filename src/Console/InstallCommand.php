@@ -28,8 +28,6 @@ class InstallCommand extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return void
      */
     public function handle(): void
     {
@@ -127,8 +125,6 @@ class InstallCommand extends Command
 
     /**
      * Create the screenshots directory.
-     *
-     * @return void
      */
     protected function createScreenshotsDirectory(): void
     {
@@ -141,8 +137,6 @@ class InstallCommand extends Command
 
     /**
      * Create the console directory.
-     *
-     * @return void
      */
     protected function createConsoleDirectory(): void
     {
@@ -155,8 +149,6 @@ class InstallCommand extends Command
 
     /**
      * Create the source directory.
-     *
-     * @return void
      */
     protected function createSourceDirectory(): void
     {

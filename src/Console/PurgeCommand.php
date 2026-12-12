@@ -26,8 +26,6 @@ class PurgeCommand extends Command
 
     /**
      * Create a new command instance.
-     *
-     * @return void
      */
     public function __construct()
     {
@@ -38,8 +36,6 @@ class PurgeCommand extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return void
      */
     public function handle(): void
     {
@@ -50,8 +46,6 @@ class PurgeCommand extends Command
 
     /**
      * Purge the failure screenshots.
-     *
-     * @return void
      */
     protected function purgeScreenshots(): void
     {
@@ -62,8 +56,6 @@ class PurgeCommand extends Command
 
     /**
      * Purge the console logs.
-     *
-     * @return void
      */
     protected function purgeConsoleLogs(): void
     {
@@ -74,8 +66,6 @@ class PurgeCommand extends Command
 
     /**
      * Purge the source logs.
-     *
-     * @return void
      */
     protected function purgeSourceLogs(): void
     {
@@ -86,10 +76,6 @@ class PurgeCommand extends Command
 
     /**
      * Purge debugging files based on path and patterns.
-     *
-     * @param  string  $relativePath
-     * @param  string  $patterns
-     * @return void
      */
     protected function purgeDebuggingFiles(string $relativePath, string $patterns): void
     {

@@ -23,9 +23,6 @@ class DuskFailsCommand extends DuskCommand
 
     /**
      * Get the array of arguments for running PHPUnit.
-     *
-     * @param  array  $options
-     * @return array
      */
     protected function phpunitArguments(array $options): array
     {

@@ -9,8 +9,6 @@ trait InteractsWithAuthentication
 {
     /**
      * Log into the application as the default user.
-     *
-     * @return $this
      */
     public function login(): static
     {
@@ -19,10 +17,6 @@ trait InteractsWithAuthentication
 
     /**
      * Log into the application using a given user ID or email.
-     *
-     * @param  object|string|int  $userId
-     * @param  string|null  $guard
-     * @return $this
      */
     public function loginAs(object|string|int $userId, ?string $guard = null): static
     {
@@ -33,9 +27,6 @@ trait InteractsWithAuthentication
 
     /**
      * Log out of the application.
-     *
-     * @param  string|null  $guard
-     * @return $this
      */
     public function logout(?string $guard = null): static
     {
@@ -44,9 +35,6 @@ trait InteractsWithAuthentication
 
     /**
      * Get the ID and the class name of the authenticated user.
-     *
-     * @param  string|null  $guard
-     * @return array
      */
     protected function currentUserInfo(?string $guard = null): array
     {
@@ -57,9 +45,6 @@ trait InteractsWithAuthentication
 
     /**
      * Assert that the user is authenticated.
-     *
-     * @param  string|null  $guard
-     * @return $this
      */
     public function assertAuthenticated(?string $guard = null): static
     {
@@ -72,9 +57,6 @@ trait InteractsWithAuthentication
 
     /**
      * Assert that the user is not authenticated.
-     *
-     * @param  string|null  $guard
-     * @return $this
      */
     public function assertGuest(?string $guard = null): static
     {
@@ -89,10 +71,6 @@ trait InteractsWithAuthentication
 
     /**
      * Assert that the user is authenticated as the given user.
-     *
-     * @param  mixed  $user
-     * @param  string|null  $guard
-     * @return $this
      */
     public function assertAuthenticatedAs(mixed $user, ?string $guard = null): static
     {
@@ -113,8 +91,6 @@ trait InteractsWithAuthentication
 
     /**
      * Determine if route() should use an absolute path.
-     *
-     * @return bool
      */
     private function shouldUseAbsoluteRouteForAuthentication(): bool
     {

@@ -16,11 +16,6 @@ trait WaitsForElements
     /**
      * Execute the given callback in a scoped browser once the selector is available.
      *
-     * @param  string  $selector
-     * @param  \Closure  $callback
-     * @param  int|null  $seconds
-     * @return $this
-     *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
     public function whenAvailable(string $selector, Closure $callback, ?int $seconds = null): static
@@ -30,10 +25,6 @@ trait WaitsForElements
 
     /**
      * Wait for the given selector to become visible.
-     *
-     * @param  string  $selector
-     * @param  int|null  $seconds
-     * @return $this
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
@@ -49,10 +40,6 @@ trait WaitsForElements
     /**
      * Wait for the given selector to be present in the DOM, regardless of visibility.
      *
-     * @param  string  $selector
-     * @param  int|null  $seconds
-     * @return $this
-     *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
     public function waitUntilPresent(string $selector, ?int $seconds = null): static
@@ -66,10 +53,6 @@ trait WaitsForElements
 
     /**
      * Wait for the given selector to be removed.
-     *
-     * @param  string  $selector
-     * @param  int|null  $seconds
-     * @return $this
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
@@ -91,10 +74,6 @@ trait WaitsForElements
     /**
      * Wait for the given text to be removed.
      *
-     * @param  array|string  $text
-     * @param  int|null  $seconds
-     * @return $this
-     *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
     public function waitUntilMissingText(array|string $text, ?int $seconds = null): static
@@ -110,11 +89,6 @@ trait WaitsForElements
 
     /**
      * Wait for the given text to become visible.
-     *
-     * @param  array|string  $text
-     * @param  int|null  $seconds
-     * @param  bool  $ignoreCase
-     * @return $this
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
@@ -132,12 +106,6 @@ trait WaitsForElements
     /**
      * Wait for the given text to become visible inside the given selector.
      *
-     * @param  string  $selector
-     * @param  array|string  $text
-     * @param  int|null  $seconds
-     * @param  bool  $ignoreCase
-     * @return $this
-     *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
     public function waitForTextIn(string $selector, array|string $text, ?int $seconds = null, bool $ignoreCase = false): static
@@ -151,12 +119,6 @@ trait WaitsForElements
 
     /**
      * Wait for the given attribute to have the given value inside the given selector.
-     *
-     * @param  string  $selector
-     * @param  string  $attribute
-     * @param  string  $value
-     * @param  int|null  $seconds
-     * @return $this
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
@@ -172,10 +134,6 @@ trait WaitsForElements
     /**
      * Wait for the given link to become visible.
      *
-     * @param  string  $link
-     * @param  int|null  $seconds
-     * @return $this
-     *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
     public function waitForLink(string $link, ?int $seconds = null): static
@@ -189,10 +147,6 @@ trait WaitsForElements
 
     /**
      * Wait for an input field to become visible.
-     *
-     * @param  string  $field
-     * @param  int|null  $seconds
-     * @return $this
      */
     public function waitForInput(string $field, ?int $seconds = null): static
     {
@@ -201,10 +155,6 @@ trait WaitsForElements
 
     /**
      * Wait for the given location.
-     *
-     * @param  string  $path
-     * @param  int|null  $seconds
-     * @return $this
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
@@ -220,11 +170,6 @@ trait WaitsForElements
     /**
      * Wait for the given location using a named route.
      *
-     * @param  string  $route
-     * @param  array  $parameters
-     * @param  int|null  $seconds
-     * @return $this
-     *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
     public function waitForRoute(string $route, array $parameters = [], ?int $seconds = null): static
@@ -234,10 +179,6 @@ trait WaitsForElements
 
     /**
      * Wait until an element is enabled.
-     *
-     * @param  string  $selector
-     * @param  int|null  $seconds
-     * @return $this
      */
     public function waitUntilEnabled(string $selector, ?int $seconds = null): static
     {
@@ -252,10 +193,6 @@ trait WaitsForElements
 
     /**
      * Wait until an element is disabled.
-     *
-     * @param  string  $selector
-     * @param  int|null  $seconds
-     * @return $this
      */
     public function waitUntilDisabled(string $selector, ?int $seconds = null): static
     {
@@ -270,11 +207,6 @@ trait WaitsForElements
 
     /**
      * Wait until the given script returns true.
-     *
-     * @param  string  $script
-     * @param  int|null  $seconds
-     * @param  string|null  $message
-     * @return $this
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
@@ -295,12 +227,6 @@ trait WaitsForElements
 
     /**
      * Wait until the Vue component's attribute at the given key has the given value.
-     *
-     * @param  string  $key
-     * @param  string  $value
-     * @param  string|null  $componentSelector
-     * @param  int|null  $seconds
-     * @return $this
      */
     public function waitUntilVue(string $key, string $value, ?string $componentSelector = null, ?int $seconds = null): static
     {
@@ -313,12 +239,6 @@ trait WaitsForElements
 
     /**
      * Wait until the Vue component's attribute at the given key does not have the given value.
-     *
-     * @param  string  $key
-     * @param  string  $value
-     * @param  string|null  $componentSelector
-     * @param  int|null  $seconds
-     * @return $this
      */
     public function waitUntilVueIsNot(string $key, string $value, ?string $componentSelector = null, ?int $seconds = null): static
     {
@@ -331,9 +251,6 @@ trait WaitsForElements
 
     /**
      * Wait for a JavaScript dialog to open.
-     *
-     * @param  int|null  $seconds
-     * @return $this
      */
     public function waitForDialog(?int $seconds = null): static
     {
@@ -348,10 +265,6 @@ trait WaitsForElements
 
     /**
      * Wait for the current page to reload.
-     *
-     * @param  \Closure|null  $callback
-     * @param  int|null  $seconds
-     * @return $this
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
@@ -372,10 +285,6 @@ trait WaitsForElements
 
     /**
      * Click an element and wait for the page to reload.
-     *
-     * @param  string|null  $selector
-     * @param  int|null  $seconds
-     * @return $this
      */
     public function clickAndWaitForReload(?string $selector = null, ?int $seconds = null): static
     {
@@ -386,11 +295,6 @@ trait WaitsForElements
 
     /**
      * Wait for the given event type to occur on a target.
-     *
-     * @param  string  $type
-     * @param  string|null  $target
-     * @param  int|null  $seconds
-     * @return $this
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
@@ -419,12 +323,6 @@ trait WaitsForElements
     /**
      * Wait for the given callback to be true.
      *
-     * @param  int|null  $seconds
-     * @param  int  $interval
-     * @param  \Closure  $callback
-     * @param  string|null  $message
-     * @return $this
-     *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
     public function waitUsing(?int $seconds, int $interval, Closure $callback, ?string $message = null): static
@@ -451,10 +349,6 @@ trait WaitsForElements
 
     /**
      * Prepare custom TimeoutException message for sprintf().
-     *
-     * @param  string  $message
-     * @param  string  $expected
-     * @return string
      */
     protected function formatTimeOutMessage(string $message, string $expected): string
     {
@@ -463,9 +357,6 @@ trait WaitsForElements
 
     /**
      * Escape percent characters in preparation for sending the given message to "sprintf".
-     *
-     * @param  string  $message
-     * @return string
      */
     protected function escapePercentCharacters(string $message): string
     {

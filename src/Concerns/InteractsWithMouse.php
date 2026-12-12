@@ -14,10 +14,6 @@ trait InteractsWithMouse
 {
     /**
      * Move the mouse by offset X and Y.
-     *
-     * @param  int  $xOffset
-     * @param  int  $yOffset
-     * @return $this
      */
     public function moveMouse(int $xOffset, int $yOffset): static
     {
@@ -30,9 +26,6 @@ trait InteractsWithMouse
 
     /**
      * Move the mouse over the given selector.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function mouseover(string $selector): static
     {
@@ -45,9 +38,6 @@ trait InteractsWithMouse
 
     /**
      * Click the element at the given selector.
-     *
-     * @param  string|null  $selector
-     * @return $this
      */
     public function click(?string $selector = null): static
     {
@@ -72,10 +62,6 @@ trait InteractsWithMouse
 
     /**
      * Click the topmost element at the given pair of coordinates.
-     *
-     * @param  int  $x
-     * @param  int  $y
-     * @return $this
      */
     public function clickAtPoint(int $x, int $y): static
     {
@@ -86,9 +72,6 @@ trait InteractsWithMouse
 
     /**
      * Click the element at the given XPath expression.
-     *
-     * @param  string  $expression
-     * @return $this
      */
     public function clickAtXPath(string $expression): static
     {
@@ -101,9 +84,6 @@ trait InteractsWithMouse
 
     /**
      * Perform a mouse click and hold the mouse button down at the given selector.
-     *
-     * @param  string|null  $selector
-     * @return $this
      */
     public function clickAndHold(?string $selector = null): static
     {
@@ -120,9 +100,6 @@ trait InteractsWithMouse
 
     /**
      * Wait until the element at the given selector is enabled, then click it.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function clickWhenEnabled(string $selector): static
     {
@@ -134,9 +111,6 @@ trait InteractsWithMouse
 
     /**
      * Wait until the element at the given selector is visible, then click it.
-     *
-     * @param  string  $selector
-     * @return $this
      */
     public function clickWhenVisible(string $selector): static
     {
@@ -148,9 +122,6 @@ trait InteractsWithMouse
 
     /**
      * Double click the element at the given selector.
-     *
-     * @param  string|null  $selector
-     * @return $this
      */
     public function doubleClick(?string $selector = null): static
     {
@@ -167,9 +138,6 @@ trait InteractsWithMouse
 
     /**
      * Right click the element at the given selector.
-     *
-     * @param  string|null  $selector
-     * @return $this
      */
     public function rightClick(?string $selector = null): static
     {
@@ -186,9 +154,6 @@ trait InteractsWithMouse
 
     /**
      * Control click the element at the given selector.
-     *
-     * @param  string|null  $selector
-     * @return $this
      */
     public function controlClick(?string $selector = null): static
     {
@@ -203,8 +168,6 @@ trait InteractsWithMouse
 
     /**
      * Release the currently clicked mouse button.
-     *
-     * @return $this
      */
     public function releaseMouse(): static
     {

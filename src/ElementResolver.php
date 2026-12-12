@@ -37,8 +37,6 @@ class ElementResolver
 
     /**
      * The button finding methods.
-     *
-     * @var array
      */
     protected array $buttonFinders = [
         'findById',
@@ -50,10 +48,6 @@ class ElementResolver
 
     /**
      * Create a new element resolver instance.
-     *
-     * @param  \Facebook\WebDriver\Remote\RemoteWebDriver  $driver
-     * @param  string  $prefix
-     * @return void
      */
     public function __construct(RemoteWebDriver $driver, string $prefix = 'body')
     {
@@ -65,7 +59,6 @@ class ElementResolver
      * Set the page elements the resolver should use as shortcuts.
      *
      * @param  array<string, string>  $elements
-     * @return $this
      */
     public function pageElements(array $elements): static
     {
@@ -76,9 +69,6 @@ class ElementResolver
 
     /**
      * Resolve the element for a given input "field".
-     *
-     * @param  string  $field
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement
      *
      * @throws \Exception
      */
@@ -96,9 +86,6 @@ class ElementResolver
     /**
      * Resolve the element for a given select "field".
      *
-     * @param  string  $field
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement
-     *
      * @throws \Exception
      */
     public function resolveForSelection(string $field): RemoteWebElement
@@ -115,8 +102,6 @@ class ElementResolver
     /**
      * Resolve all the options with the given value on the select field.
      *
-     * @param  string  $field
-     * @param  array  $values
      * @return \Facebook\WebDriver\Remote\RemoteWebElement[]
      *
      * @throws \Exception
@@ -137,10 +122,6 @@ class ElementResolver
 
     /**
      * Resolve the element for a given radio "field" / value.
-     *
-     * @param  string  $field
-     * @param  string|null  $value
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement
      *
      * @throws \Exception
      * @throws \InvalidArgumentException
@@ -164,10 +145,6 @@ class ElementResolver
 
     /**
      * Resolve the element for a given checkbox "field".
-     *
-     * @param  string|null  $field
-     * @param  string|null  $value
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement
      *
      * @throws \Exception
      */
@@ -195,9 +172,6 @@ class ElementResolver
     /**
      * Resolve the element for a given file "field".
      *
-     * @param  string  $field
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement
-     *
      * @throws \Exception
      */
     public function resolveForAttachment(string $field): RemoteWebElement
@@ -213,9 +187,6 @@ class ElementResolver
 
     /**
      * Resolve the element for a given "field".
-     *
-     * @param  string  $field
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement
      *
      * @throws \Exception
      */
@@ -234,9 +205,6 @@ class ElementResolver
     /**
      * Resolve the element for a given button.
      *
-     * @param  string  $button
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement
-     *
      * @throws \InvalidArgumentException
      */
     public function resolveForButtonPress(string $button): RemoteWebElement
@@ -254,9 +222,6 @@ class ElementResolver
 
     /**
      * Resolve the element for a given button by selector.
-     *
-     * @param  string  $button
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
     protected function findButtonBySelector(string $button): ?RemoteWebElement
     {
@@ -269,9 +234,6 @@ class ElementResolver
 
     /**
      * Resolve the element for a given button by name.
-     *
-     * @param  string  $button
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
     protected function findButtonByName(string $button): ?RemoteWebElement
     {
@@ -286,9 +248,6 @@ class ElementResolver
 
     /**
      * Resolve the element for a given button by value.
-     *
-     * @param  string  $button
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
     protected function findButtonByValue(string $button): ?RemoteWebElement
     {
@@ -303,9 +262,6 @@ class ElementResolver
 
     /**
      * Resolve the element for a given button by text.
-     *
-     * @param  string  $button
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
     protected function findButtonByText(string $button): ?RemoteWebElement
     {
@@ -328,9 +284,6 @@ class ElementResolver
 
     /**
      * Attempt to find the selector by ID.
-     *
-     * @param  string  $selector
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
     protected function findById(string $selector): ?RemoteWebElement
     {
@@ -343,9 +296,6 @@ class ElementResolver
 
     /**
      * Find an element by the given selector or return null.
-     *
-     * @param  string  $selector
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
     public function find(string $selector): ?RemoteWebElement
     {
@@ -360,9 +310,6 @@ class ElementResolver
 
     /**
      * Get the first element matching the given selectors.
-     *
-     * @param  array  $selectors
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement
      *
      * @throws \Exception
      */
@@ -381,9 +328,6 @@ class ElementResolver
 
     /**
      * Find an element by the given selector or throw an exception.
-     *
-     * @param  string  $selector
-     * @return \Facebook\WebDriver\Remote\RemoteWebElement
      */
     public function findOrFail(string $selector): RemoteWebElement
     {
@@ -399,7 +343,6 @@ class ElementResolver
     /**
      * Find the elements by the given selector or return an empty array.
      *
-     * @param  string  $selector
      * @return \Facebook\WebDriver\Remote\RemoteWebElement[]
      */
     public function all(string $selector): array
@@ -417,9 +360,6 @@ class ElementResolver
 
     /**
      * Format the given selector with the current prefix.
-     *
-     * @param  \Laravel\Dusk\Component|string  $selector
-     * @return string
      */
     public function format(Component|string $selector): string
     {

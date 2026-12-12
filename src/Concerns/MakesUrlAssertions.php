@@ -10,9 +10,6 @@ trait MakesUrlAssertions
 {
     /**
      * Assert that the current URL (without the query string) matches the given string.
-     *
-     * @param  string  $url
-     * @return $this
      */
     public function assertUrlIs(string $url): static
     {
@@ -38,9 +35,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL scheme matches the given scheme.
-     *
-     * @param  string  $scheme
-     * @return $this
      */
     public function assertSchemeIs(string $scheme): static
     {
@@ -58,9 +52,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL scheme does not match the given scheme.
-     *
-     * @param  string  $scheme
-     * @return $this
      */
     public function assertSchemeIsNot(string $scheme): static
     {
@@ -76,9 +67,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL host matches the given host.
-     *
-     * @param  string  $host
-     * @return $this
      */
     public function assertHostIs(string $host): static
     {
@@ -96,9 +84,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL host does not match the given host.
-     *
-     * @param  string  $host
-     * @return $this
      */
     public function assertHostIsNot(string $host): static
     {
@@ -114,9 +99,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL port matches the given port.
-     *
-     * @param  string  $port
-     * @return $this
      */
     public function assertPortIs(string $port): static
     {
@@ -134,9 +116,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL port does not match the given port.
-     *
-     * @param  string  $port
-     * @return $this
      */
     public function assertPortIsNot(string $port): static
     {
@@ -152,9 +131,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL path begins with the given path.
-     *
-     * @param  string  $path
-     * @return $this
      */
     public function assertPathBeginsWith(string $path): static
     {
@@ -170,9 +146,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL path ends with the given path.
-     *
-     * @param  string  $path
-     * @return $this
      */
     public function assertPathEndsWith(string $path): static
     {
@@ -188,9 +161,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL path contains the given path.
-     *
-     * @param  string  $path
-     * @return $this
      */
     public function assertPathContains(string $path): static
     {
@@ -206,9 +176,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current path matches the given path.
-     *
-     * @param  string  $path
-     * @return $this
      */
     public function assertPathIs(string $path): static
     {
@@ -226,9 +193,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current path does not match the given path.
-     *
-     * @param  string  $path
-     * @return $this
      */
     public function assertPathIsNot(string $path): static
     {
@@ -244,10 +208,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL matches the given named route's URL.
-     *
-     * @param  string  $route
-     * @param  array  $parameters
-     * @return $this
      */
     public function assertRouteIs(string $route, array $parameters = []): static
     {
@@ -256,10 +216,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the given query string parameter is present and has a given value.
-     *
-     * @param  string  $name
-     * @param  string|array|null  $value
-     * @return $this
      */
     public function assertQueryStringHas(string $name, string|array|null $value = null): static
     {
@@ -283,9 +239,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the given query string parameter is missing.
-     *
-     * @param  string  $name
-     * @return $this
      */
     public function assertQueryStringMissing(string $name): static
     {
@@ -309,9 +262,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the URL's current hash fragment matches the given fragment.
-     *
-     * @param  string  $fragment
-     * @return $this
      */
     public function assertFragmentIs(string $fragment): static
     {
@@ -329,9 +279,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the URL's current hash fragment begins with the given fragment.
-     *
-     * @param  string  $fragment
-     * @return $this
      */
     public function assertFragmentBeginsWith(string $fragment): static
     {
@@ -347,9 +294,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the URL's current hash fragment does not match the given fragment.
-     *
-     * @param  string  $fragment
-     * @return $this
      */
     public function assertFragmentIsNot(string $fragment): static
     {
@@ -365,9 +309,6 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the given query string parameter is present.
-     *
-     * @param  string  $name
-     * @return array
      */
     protected function assertHasQueryStringParameter(string $name): array
     {
