@@ -43,11 +43,16 @@ trait InteractsWithElements
      */
     public function clickLink($link, $element = 'a')
     {
-        $selector = addslashes(trim($this->resolver->format("{$element}")));
+        $selector = json_encode(trim($this->resolver->format("{$element}")));
 
-        $link = str_replace("'", "\\\\'", $link);
+        $link = json_encode($link);
 
-        $this->driver->executeScript("window.document.querySelector(`{$selector}:contains('{$link}'):visible`).click();");
+        $this->driver->executeScript(<<<JS
+            Array.from(document.querySelectorAll({$selector}))
+                .find((element) => element.textContent.includes({$link})
+                    && (element.offsetWidth || element.offsetHeight || element.getClientRects().length))
+                .click();
+            JS);
 
         return $this;
     }
