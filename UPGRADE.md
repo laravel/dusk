@@ -2,6 +2,14 @@
 
 ## Upgrading To 9.0 From 8.x
 
+### Native Types
+
+Native parameter and return types have been added to Dusk's internal classes: `OperatingSystem`, `ChromeProcess`, `Dusk`, `Keyboard`, the `UserController`, the service provider, and the `dusk:chrome-driver`, `dusk:install`, `dusk:purge`, `dusk:make`, `dusk:page` and `dusk:component` commands. If you extend one of these classes and override its methods, add matching return types to your overrides.
+
+`Browser`, `Page`, `Component`, `TestCase`, `ElementResolver` and the `dusk` / `dusk:fails` commands are unchanged, so existing pages, components, test cases and resolver mocks continue to work.
+
+### jQuery
+
 jQuery has been [removed as a dependency](https://github.com/laravel/dusk/pull/1166), improving performance. Sites using the jQuery library should find version conflicts are now avoided during Dusk tests.
 
 Dusk no longer injects jQuery into the page, so calls to `jQuery(...)` or `$(...)` will only work if your application loads jQuery itself.
