@@ -9,7 +9,7 @@ abstract class Page
      *
      * @return string
      */
-    abstract public function url();
+    abstract public function url(): string;
 
     /**
      * Assert that the browser is on the page.
@@ -17,7 +17,7 @@ abstract class Page
      * @param  \Laravel\Dusk\Browser  $browser
      * @return void
      */
-    public function assert(Browser $browser)
+    public function assert(Browser $browser): void
     {
         //
     }
@@ -27,7 +27,7 @@ abstract class Page
      *
      * @return array
      */
-    public function elements()
+    public function elements(): array
     {
         return [];
     }
@@ -37,7 +37,7 @@ abstract class Page
      *
      * @return array
      */
-    public static function siteElements()
+    public static function siteElements(): array
     {
         return [];
     }

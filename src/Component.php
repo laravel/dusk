@@ -9,7 +9,7 @@ abstract class Component
      *
      * @return string
      */
-    abstract public function selector();
+    abstract public function selector(): string;
 
     /**
      * Assert that the current page contains this component.
@@ -17,7 +17,7 @@ abstract class Component
      * @param  \Laravel\Dusk\Browser  $browser
      * @return void
      */
-    public function assert(Browser $browser)
+    public function assert(Browser $browser): void
     {
         //
     }
@@ -27,7 +27,7 @@ abstract class Component
      *
      * @return array
      */
-    public function elements()
+    public function elements(): array
     {
         return [];
     }

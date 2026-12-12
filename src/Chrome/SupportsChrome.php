@@ -2,6 +2,8 @@
 
 namespace Laravel\Dusk\Chrome;
 
+use Symfony\Component\Process\Process;
+
 trait SupportsChrome
 {
     /**
@@ -9,14 +11,14 @@ trait SupportsChrome
      *
      * @var string|null
      */
-    protected static $chromeDriver;
+    protected static ?string $chromeDriver = null;
 
     /**
      * The Chromedriver process instance.
      *
      * @var \Symfony\Component\Process\Process|null
      */
-    protected static $chromeProcess;
+    protected static ?Process $chromeProcess = null;
 
     /**
      * Start the Chromedriver process.
@@ -26,7 +28,7 @@ trait SupportsChrome
      *
      * @throws \RuntimeException
      */
-    public static function startChromeDriver(array $arguments = [])
+    public static function startChromeDriver(array $arguments = []): void
     {
         static::$chromeProcess = static::buildChromeProcess($arguments);
 
@@ -42,7 +44,7 @@ trait SupportsChrome
      *
      * @return void
      */
-    public static function stopChromeDriver()
+    public static function stopChromeDriver(): void
     {
         if (static::$chromeProcess) {
             static::$chromeProcess->stop();
@@ -57,7 +59,7 @@ trait SupportsChrome
      *
      * @throws \RuntimeException
      */
-    protected static function buildChromeProcess(array $arguments = [])
+    protected static function buildChromeProcess(array $arguments = []): Process
     {
         return (new ChromeProcess(static::$chromeDriver))->toProcess($arguments);
     }
@@ -68,7 +70,7 @@ trait SupportsChrome
      * @param  string  $path
      * @return void
      */
-    public static function useChromedriver($path)
+    public static function useChromedriver(string $path): void
     {
         static::$chromeDriver = $path;
     }
