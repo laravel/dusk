@@ -23,7 +23,7 @@ jobs:
       fail-fast: true
       matrix:
         php: [8.3, 8.4, 8.5]
-        laravel: [12, 13]
+        laravel: [13]
         phpunit: [11, 12, 13]
         experimental: [false]
         include:
@@ -32,11 +32,7 @@ jobs:
             phpunit: 13
             experimental: true
         exclude:
-          - php: 8.5
-            laravel: 12
           - php: 8.3
-            phpunit: 13
-          - laravel: 12
             phpunit: 13
 
     name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }} - PHPUnit ${{ matrix.phpunit }}
@@ -69,11 +65,8 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        php: [8.2, 8.3, 8.4]
-        laravel: [12, 13]
-        exclude:
-          - php: 8.2
-            laravel: 13
+        php: [8.3, 8.4, 8.5]
+        laravel: [13]
 
     name: Test Stubs PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }}
 
