@@ -39,9 +39,9 @@ class PurgeCommand extends Command
     /**
      * Execute the console command.
      *
-     * @return mixed
+     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         $this->purgeScreenshots();
         $this->purgeConsoleLogs();
@@ -53,7 +53,7 @@ class PurgeCommand extends Command
      *
      * @return void
      */
-    protected function purgeScreenshots()
+    protected function purgeScreenshots(): void
     {
         $this->purgeDebuggingFiles(
             'tests/Browser/screenshots', 'failure-*'
@@ -65,7 +65,7 @@ class PurgeCommand extends Command
      *
      * @return void
      */
-    protected function purgeConsoleLogs()
+    protected function purgeConsoleLogs(): void
     {
         $this->purgeDebuggingFiles(
             'tests/Browser/console', '*.log'
@@ -77,7 +77,7 @@ class PurgeCommand extends Command
      *
      * @return void
      */
-    protected function purgeSourceLogs()
+    protected function purgeSourceLogs(): void
     {
         $this->purgeDebuggingFiles(
             'tests/Browser/source', '*.txt'
@@ -91,7 +91,7 @@ class PurgeCommand extends Command
      * @param  string  $patterns
      * @return void
      */
-    protected function purgeDebuggingFiles($relativePath, $patterns)
+    protected function purgeDebuggingFiles(string $relativePath, string $patterns): void
     {
         $path = base_path($relativePath);
 
