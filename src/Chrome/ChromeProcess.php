@@ -21,7 +21,7 @@ class ChromeProcess
      * @param  string|null  $driver
      * @return void
      */
-    public function __construct($driver = null)
+    public function __construct(?string $driver = null)
     {
         $this->driver = $driver;
     }
@@ -34,7 +34,7 @@ class ChromeProcess
      *
      * @throws \RuntimeException
      */
-    public function toProcess(array $arguments = [])
+    public function toProcess(array $arguments = []): Process
     {
         if ($this->driver) {
             $driver = $this->driver;
@@ -68,7 +68,7 @@ class ChromeProcess
      * @param  array  $arguments
      * @return \Symfony\Component\Process\Process
      */
-    protected function process(array $arguments = [])
+    protected function process(array $arguments = []): Process
     {
         return new Process(
             array_merge([$this->driver], $arguments), null, $this->chromeEnvironment()
@@ -80,7 +80,7 @@ class ChromeProcess
      *
      * @return array
      */
-    protected function chromeEnvironment()
+    protected function chromeEnvironment(): array
     {
         if ($this->onMac() || $this->onWindows()) {
             return [];
@@ -94,7 +94,7 @@ class ChromeProcess
      *
      * @return bool
      */
-    protected function onWindows()
+    protected function onWindows(): bool
     {
         return OperatingSystem::onWindows();
     }
@@ -104,7 +104,7 @@ class ChromeProcess
      *
      * @return bool
      */
-    protected function onMac()
+    protected function onMac(): bool
     {
         return OperatingSystem::onMac();
     }
@@ -114,7 +114,7 @@ class ChromeProcess
      *
      * @return string
      */
-    protected function operatingSystemId()
+    protected function operatingSystemId(): string
     {
         return OperatingSystem::id();
     }
