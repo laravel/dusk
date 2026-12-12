@@ -4,6 +4,7 @@ namespace Laravel\Dusk;
 
 use BadMethodCallException;
 use Closure;
+use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Facebook\WebDriver\Remote\WebDriverBrowserType;
 use Facebook\WebDriver\WebDriverBy;
 use Facebook\WebDriver\WebDriverDimension;
@@ -30,21 +31,21 @@ class Browser
      *
      * @var string
      */
-    public static $baseUrl;
+    public static ?string $baseUrl = null;
 
     /**
      * The directory that will contain any screenshots.
      *
      * @var string
      */
-    public static $storeScreenshotsAt;
+    public static ?string $storeScreenshotsAt = null;
 
     /**
      * The common screen sizes to use for responsive screenshots.
      *
      * @var array
      */
-    public static $responsiveScreenSizes = [
+    public static array $responsiveScreenSizes = [
         'xs' => [
             'width' => 360,
             'height' => 640,
@@ -76,21 +77,21 @@ class Browser
      *
      * @var string
      */
-    public static $storeConsoleLogAt;
+    public static ?string $storeConsoleLogAt = null;
 
     /**
      * The directory where source code snapshots will be stored.
      *
      * @var string
      */
-    public static $storeSourceAt;
+    public static ?string $storeSourceAt = null;
 
     /**
      * Console log messages to ignore when storing console logs.
      *
      * @var array
      */
-    public static $ignoreConsoleMessages = [
+    public static array $ignoreConsoleMessages = [
         'favicon.ico',
     ];
 
@@ -99,7 +100,7 @@ class Browser
      *
      * @var array
      */
-    public static $supportsRemoteLogs = [
+    public static array $supportsRemoteLogs = [
         WebDriverBrowserType::CHROME,
         WebDriverBrowserType::PHANTOMJS,
     ];
@@ -109,56 +110,56 @@ class Browser
      *
      * @var \Closure
      */
-    public static $userResolver;
+    public static ?Closure $userResolver = null;
 
     /**
      * The default wait time in seconds.
      *
      * @var int
      */
-    public static $waitSeconds = 5;
+    public static int $waitSeconds = 5;
 
     /**
      * Determine if waits should pause before the first check.
      *
      * @var bool
      */
-    public static $pauseBeforeWaiting = true;
+    public static bool $pauseBeforeWaiting = true;
 
     /**
      * The RemoteWebDriver instance.
      *
      * @var \Facebook\WebDriver\Remote\RemoteWebDriver
      */
-    public $driver;
+    public ?RemoteWebDriver $driver = null;
 
     /**
      * The element resolver instance.
      *
      * @var \Laravel\Dusk\ElementResolver
      */
-    public $resolver;
+    public ?ElementResolver $resolver = null;
 
     /**
      * The page object currently being viewed.
      *
      * @var mixed
      */
-    public $page;
+    public mixed $page = null;
 
     /**
      * The component object currently being viewed.
      *
      * @var mixed
      */
-    public $component;
+    public mixed $component = null;
 
     /**
      * Indicates that the browser should be resized to fit the entire "body" before screenshotting failures.
      *
      * @var bool
      */
-    public $fitOnFailure = true;
+    public bool $fitOnFailure = true;
 
     /**
      * Create a browser instance.
@@ -167,7 +168,7 @@ class Browser
      * @param  \Laravel\Dusk\ElementResolver|null  $resolver
      * @return void
      */
-    public function __construct($driver, $resolver = null)
+    public function __construct(RemoteWebDriver $driver, ?ElementResolver $resolver = null)
     {
         $this->driver = $driver;
 
@@ -180,7 +181,7 @@ class Browser
      * @param  string|Page  $url
      * @return $this
      */
-    public function visit($url)
+    public function visit(string|Page $url): static
     {
         // First, if the URL is an object it means we are actually dealing with a page
         // and we need to create this page then get the URL from the page object as
@@ -217,7 +218,7 @@ class Browser
      * @param  array  $parameters
      * @return $this
      */
-    public function visitRoute($route, $parameters = [])
+    public function visitRoute(string $route, array $parameters = []): static
     {
         return $this->visit(route($route, $parameters));
     }
@@ -227,7 +228,7 @@ class Browser
      *
      * @return $this
      */
-    public function blank()
+    public function blank(): static
     {
         $this->driver->navigate()->to('about:blank');
 
@@ -240,7 +241,7 @@ class Browser
      * @param  mixed  $page
      * @return $this
      */
-    public function on($page)
+    public function on(mixed $page): static
     {
         $this->onWithoutAssert($page);
 
@@ -255,7 +256,7 @@ class Browser
      * @param  mixed  $page
      * @return $this
      */
-    public function onWithoutAssert($page)
+    public function onWithoutAssert(mixed $page): static
     {
         $this->page = $page;
 
@@ -274,7 +275,7 @@ class Browser
      *
      * @return $this
      */
-    public function refresh()
+    public function refresh(): static
     {
         $this->driver->navigate()->refresh();
 
@@ -286,7 +287,7 @@ class Browser
      *
      * @return $this
      */
-    public function back()
+    public function back(): static
     {
         $this->driver->navigate()->back();
 
@@ -298,7 +299,7 @@ class Browser
      *
      * @return $this
      */
-    public function forward()
+    public function forward(): static
     {
         $this->driver->navigate()->forward();
 
@@ -310,7 +311,7 @@ class Browser
      *
      * @return $this
      */
-    public function maximize()
+    public function maximize(): static
     {
         $this->driver->manage()->window()->maximize();
 
@@ -324,7 +325,7 @@ class Browser
      * @param  int  $height
      * @return $this
      */
-    public function resize($width, $height)
+    public function resize(int $width, int $height): static
     {
         $this->driver->manage()->window()->setSize(
             new WebDriverDimension($width, $height)
@@ -338,7 +339,7 @@ class Browser
      *
      * @return $this
      */
-    public function fitContent()
+    public function fitContent(): static
     {
         $this->driver->switchTo()->defaultContent();
 
@@ -357,7 +358,7 @@ class Browser
      *
      * @return $this
      */
-    public function disableFitOnFailure()
+    public function disableFitOnFailure(): static
     {
         $this->fitOnFailure = false;
 
@@ -369,7 +370,7 @@ class Browser
      *
      * @return $this
      */
-    public function enableFitOnFailure()
+    public function enableFitOnFailure(): static
     {
         $this->fitOnFailure = true;
 
@@ -383,7 +384,7 @@ class Browser
      * @param  int  $y
      * @return $this
      */
-    public function move($x, $y)
+    public function move(int $x, int $y): static
     {
         $this->driver->manage()->window()->setPosition(
             new WebDriverPoint($x, $y)
@@ -398,7 +399,7 @@ class Browser
      * @param  string  $selector
      * @return $this
      */
-    public function scrollIntoView($selector)
+    public function scrollIntoView(string $selector): static
     {
         $selector = addslashes($this->resolver->format($selector));
 
@@ -413,7 +414,7 @@ class Browser
      * @param  string  $selector
      * @return $this
      */
-    public function scrollTo($selector)
+    public function scrollTo(string $selector): static
     {
         $selector = json_encode($this->resolver->format($selector));
 
@@ -433,7 +434,7 @@ class Browser
      * @param  string  $name
      * @return $this
      */
-    public function screenshot($name)
+    public function screenshot(string $name): static
     {
         $filePath = sprintf('%s/%s.png', rtrim(static::$storeScreenshotsAt, '/'), $name);
 
@@ -454,7 +455,7 @@ class Browser
      * @param  string  $name
      * @return $this
      */
-    public function responsiveScreenshots($name)
+    public function responsiveScreenshots(string $name): static
     {
         if (substr($name, -1) !== '/') {
             $name .= '-';
@@ -475,7 +476,7 @@ class Browser
      * @param  string  $name
      * @return $this
      */
-    public function screenshotElement($selector, $name)
+    public function screenshotElement(string $selector, string $name): static
     {
         $filePath = sprintf('%s/%s.png', rtrim(static::$storeScreenshotsAt, '/'), $name);
 
@@ -498,7 +499,7 @@ class Browser
      * @param  string  $name
      * @return $this
      */
-    public function storeConsoleLog($name)
+    public function storeConsoleLog(string $name): static
     {
         if (in_array($this->driver->getCapabilities()->getBrowserName(), static::$supportsRemoteLogs)) {
             $console = collect($this->driver->manage()->getLog('browser'))
@@ -530,7 +531,7 @@ class Browser
      * @param  string  $name
      * @return $this
      */
-    public function storeSource($name)
+    public function storeSource(string $name): static
     {
         $source = $this->driver->getPageSource();
 
@@ -556,7 +557,7 @@ class Browser
      * @param  \Closure  $callback
      * @return $this
      */
-    public function withinFrame($selector, Closure $callback)
+    public function withinFrame(string $selector, Closure $callback): static
     {
         $this->driver->switchTo()->frame($this->resolver->findOrFail($selector));
 
@@ -574,7 +575,7 @@ class Browser
      * @param  \Closure  $callback
      * @return $this
      */
-    public function within($selector, Closure $callback)
+    public function within(string|Component $selector, Closure $callback): static
     {
         return $this->with($selector, $callback);
     }
@@ -586,7 +587,7 @@ class Browser
      * @param  \Closure  $callback
      * @return $this
      */
-    public function with($selector, Closure $callback)
+    public function with(string|Component $selector, Closure $callback): static
     {
         $browser = new static(
             $this->driver, new ElementResolver($this->driver, $this->resolver->format($selector))
@@ -612,7 +613,7 @@ class Browser
      * @param  \Closure  $callback
      * @return $this
      */
-    public function elsewhere($selector, Closure $callback)
+    public function elsewhere(string|Component $selector, Closure $callback): static
     {
         $browser = new static(
             $this->driver, new ElementResolver($this->driver, 'body '.$selector)
@@ -639,7 +640,7 @@ class Browser
      * @param  int|null  $seconds
      * @return $this
      */
-    public function elsewhereWhenAvailable($selector, Closure $callback, $seconds = null)
+    public function elsewhereWhenAvailable(string $selector, Closure $callback, ?int $seconds = null): static
     {
         return $this->elsewhere('', function ($browser) use ($selector, $callback, $seconds) {
             $browser->whenAvailable($selector, $callback, $seconds);
@@ -652,7 +653,7 @@ class Browser
      * @param  \Laravel\Dusk\Component  $component
      * @return static
      */
-    public function component(Component $component)
+    public function component(Component $component): static
     {
         $browser = new static(
             $this->driver, new ElementResolver($this->driver, $this->resolver->format($component))
@@ -674,7 +675,7 @@ class Browser
      * @param  \Laravel\Dusk\ElementResolver  $parentResolver
      * @return void
      */
-    public function onComponent($component, $parentResolver)
+    public function onComponent(Component $component, ElementResolver $parentResolver): void
     {
         $this->component = $component;
 
@@ -698,7 +699,7 @@ class Browser
      * @param  int  $milliseconds
      * @return $this
      */
-    public function pause($milliseconds)
+    public function pause(int $milliseconds): static
     {
         usleep($milliseconds * 1000);
 
@@ -712,7 +713,7 @@ class Browser
      * @param  int  $milliseconds
      * @return $this
      */
-    public function pauseIf($boolean, $milliseconds)
+    public function pauseIf(bool $boolean, int $milliseconds): static
     {
         if ($boolean) {
             return $this->pause($milliseconds);
@@ -728,7 +729,7 @@ class Browser
      * @param  int  $milliseconds
      * @return $this
      */
-    public function pauseUnless($boolean, $milliseconds)
+    public function pauseUnless(bool $boolean, int $milliseconds): static
     {
         if (! $boolean) {
             return $this->pause($milliseconds);
@@ -742,7 +743,7 @@ class Browser
      *
      * @return void
      */
-    public function quit()
+    public function quit(): void
     {
         $this->driver->quit();
     }
@@ -753,7 +754,7 @@ class Browser
      * @param  \Closure  $callback
      * @return $this
      */
-    public function tap($callback)
+    public function tap(Closure $callback): static
     {
         $callback($this);
 
@@ -765,7 +766,7 @@ class Browser
      *
      * @return $this
      */
-    public function dump()
+    public function dump(): static
     {
         dump($this->driver->getPageSource());
 
@@ -777,7 +778,7 @@ class Browser
      *
      * @return void
      */
-    public function dd()
+    public function dd(): void
     {
         dump($this->driver->getPageSource());
 
@@ -791,7 +792,7 @@ class Browser
      *
      * @return $this
      */
-    public function tinker()
+    public function tinker(): static
     {
         \Psy\debug([
             'browser' => $this,
@@ -808,7 +809,7 @@ class Browser
      *
      * @return void
      */
-    public function stop()
+    public function stop(): void
     {
         exit;
     }
@@ -822,7 +823,7 @@ class Browser
      *
      * @throws \BadMethodCallException
      */
-    public function __call($method, $parameters)
+    public function __call(string $method, array $parameters)
     {
         if (static::hasMacro($method)) {
             return $this->macroCall($method, $parameters);

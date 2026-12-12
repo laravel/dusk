@@ -23,7 +23,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function whenAvailable($selector, Closure $callback, $seconds = null)
+    public function whenAvailable(string $selector, Closure $callback, ?int $seconds = null): static
     {
         return $this->waitFor($selector, $seconds)->with($selector, $callback);
     }
@@ -37,7 +37,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitFor($selector, $seconds = null)
+    public function waitFor(string $selector, ?int $seconds = null): static
     {
         $message = $this->formatTimeOutMessage('Waited %s seconds for selector', $selector);
 
@@ -55,7 +55,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitUntilPresent($selector, $seconds = null)
+    public function waitUntilPresent(string $selector, ?int $seconds = null): static
     {
         $message = $this->formatTimeOutMessage('Waited %s seconds for presence of selector', $selector);
 
@@ -73,7 +73,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitUntilMissing($selector, $seconds = null)
+    public function waitUntilMissing(string $selector, ?int $seconds = null): static
     {
         $message = $this->formatTimeOutMessage('Waited %s seconds for removal of selector', $selector);
 
@@ -97,7 +97,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitUntilMissingText($text, $seconds = null)
+    public function waitUntilMissingText(array|string $text, ?int $seconds = null): static
     {
         $text = Arr::wrap($text);
 
@@ -118,7 +118,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitForText($text, $seconds = null, $ignoreCase = false)
+    public function waitForText(array|string $text, ?int $seconds = null, bool $ignoreCase = false): static
     {
         $text = Arr::wrap($text);
 
@@ -140,7 +140,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitForTextIn($selector, $text, $seconds = null, $ignoreCase = false)
+    public function waitForTextIn(string $selector, array|string $text, ?int $seconds = null, bool $ignoreCase = false): static
     {
         $message = 'Waited %s seconds for text "'.$this->escapePercentCharacters($text).'" in selector '.$selector;
 
@@ -160,7 +160,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitForAttributeIn($selector, $attribute, $value, $seconds = null)
+    public function waitForAttributeIn(string $selector, string $attribute, string $value, ?int $seconds = null): static
     {
         $message = 'Waited %s seconds for attribute ['.$attribute.'] with value "'.$this->escapePercentCharacters($value).'" in selector '.$selector;
 
@@ -178,7 +178,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitForLink($link, $seconds = null)
+    public function waitForLink(string $link, ?int $seconds = null): static
     {
         $message = $this->formatTimeOutMessage('Waited %s seconds for link', $link);
 
@@ -194,7 +194,7 @@ trait WaitsForElements
      * @param  int|null  $seconds
      * @return $this
      */
-    public function waitForInput($field, $seconds = null)
+    public function waitForInput(string $field, ?int $seconds = null): static
     {
         return $this->waitFor("input[name='{$field}'], textarea[name='{$field}'], select[name='{$field}']", $seconds);
     }
@@ -208,7 +208,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitForLocation($path, $seconds = null)
+    public function waitForLocation(string $path, ?int $seconds = null): static
     {
         $message = $this->formatTimeOutMessage('Waited %s seconds for location', $path);
 
@@ -227,7 +227,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitForRoute($route, $parameters = [], $seconds = null)
+    public function waitForRoute(string $route, array $parameters = [], ?int $seconds = null): static
     {
         return $this->waitForLocation(route($route, $parameters, false), $seconds);
     }
@@ -239,7 +239,7 @@ trait WaitsForElements
      * @param  int|null  $seconds
      * @return $this
      */
-    public function waitUntilEnabled($selector, $seconds = null)
+    public function waitUntilEnabled(string $selector, ?int $seconds = null): static
     {
         $message = $this->formatTimeOutMessage('Waited %s seconds for element to be enabled', $selector);
 
@@ -257,7 +257,7 @@ trait WaitsForElements
      * @param  int|null  $seconds
      * @return $this
      */
-    public function waitUntilDisabled($selector, $seconds = null)
+    public function waitUntilDisabled(string $selector, ?int $seconds = null): static
     {
         $message = $this->formatTimeOutMessage('Waited %s seconds for element to be disabled', $selector);
 
@@ -278,7 +278,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitUntil($script, $seconds = null, $message = null)
+    public function waitUntil(string $script, ?int $seconds = null, ?string $message = null): static
     {
         if (! Str::startsWith($script, 'return ')) {
             $script = 'return '.$script;
@@ -302,7 +302,7 @@ trait WaitsForElements
      * @param  int|null  $seconds
      * @return $this
      */
-    public function waitUntilVue($key, $value, $componentSelector = null, $seconds = null)
+    public function waitUntilVue(string $key, string $value, ?string $componentSelector = null, ?int $seconds = null): static
     {
         $this->waitUsing($seconds, 100, function () use ($key, $value, $componentSelector) {
             return $value == $this->vueAttribute($componentSelector, $key);
@@ -320,7 +320,7 @@ trait WaitsForElements
      * @param  int|null  $seconds
      * @return $this
      */
-    public function waitUntilVueIsNot($key, $value, $componentSelector = null, $seconds = null)
+    public function waitUntilVueIsNot(string $key, string $value, ?string $componentSelector = null, ?int $seconds = null): static
     {
         $this->waitUsing($seconds, 100, function () use ($key, $value, $componentSelector) {
             return $value != $this->vueAttribute($componentSelector, $key);
@@ -335,7 +335,7 @@ trait WaitsForElements
      * @param  int|null  $seconds
      * @return $this
      */
-    public function waitForDialog($seconds = null)
+    public function waitForDialog(?int $seconds = null): static
     {
         $seconds = is_null($seconds) ? static::$waitSeconds : $seconds;
 
@@ -355,7 +355,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitForReload($callback = null, $seconds = null)
+    public function waitForReload(?Closure $callback = null, ?int $seconds = null): static
     {
         $token = Str::random();
 
@@ -377,7 +377,7 @@ trait WaitsForElements
      * @param  int|null  $seconds
      * @return $this
      */
-    public function clickAndWaitForReload($selector = null, $seconds = null)
+    public function clickAndWaitForReload(?string $selector = null, ?int $seconds = null): static
     {
         return $this->waitForReload(function ($browser) use ($selector) {
             $browser->click($selector);
@@ -394,7 +394,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitForEvent($type, $target = null, $seconds = null)
+    public function waitForEvent(string $type, ?string $target = null, ?int $seconds = null): static
     {
         $seconds = is_null($seconds) ? static::$waitSeconds : $seconds;
 
@@ -427,7 +427,7 @@ trait WaitsForElements
      *
      * @throws \Facebook\WebDriver\Exception\TimeoutException
      */
-    public function waitUsing($seconds, $interval, Closure $callback, $message = null)
+    public function waitUsing(?int $seconds, int $interval, Closure $callback, ?string $message = null): static
     {
         $seconds = is_null($seconds) ? static::$waitSeconds : $seconds;
 
@@ -456,7 +456,7 @@ trait WaitsForElements
      * @param  string  $expected
      * @return string
      */
-    protected function formatTimeOutMessage($message, $expected)
+    protected function formatTimeOutMessage(string $message, string $expected): string
     {
         return $message.' ['.$this->escapePercentCharacters($expected).'].';
     }
@@ -467,7 +467,7 @@ trait WaitsForElements
      * @param  string  $message
      * @return string
      */
-    protected function escapePercentCharacters($message)
+    protected function escapePercentCharacters(string $message): string
     {
         return str_replace('%', '%%', $message);
     }

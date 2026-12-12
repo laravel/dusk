@@ -4,6 +4,7 @@ namespace Laravel\Dusk\Concerns;
 
 use Facebook\WebDriver\Interactions\WebDriverActions;
 use Facebook\WebDriver\Remote\LocalFileDetector;
+use Facebook\WebDriver\Remote\RemoteWebElement;
 use Facebook\WebDriver\WebDriverBy;
 use Facebook\WebDriver\WebDriverSelect;
 use Illuminate\Support\Arr;
@@ -18,7 +19,7 @@ trait InteractsWithElements
      * @param  string  $selector
      * @return \Facebook\WebDriver\Remote\RemoteWebElement[]
      */
-    public function elements($selector)
+    public function elements(string $selector): array
     {
         return $this->resolver->all($selector);
     }
@@ -29,7 +30,7 @@ trait InteractsWithElements
      * @param  string  $selector
      * @return \Facebook\WebDriver\Remote\RemoteWebElement|null
      */
-    public function element($selector)
+    public function element(string $selector): ?RemoteWebElement
     {
         return $this->resolver->find($selector);
     }
@@ -41,7 +42,7 @@ trait InteractsWithElements
      * @param  string  $element
      * @return $this
      */
-    public function clickLink($link, $element = 'a')
+    public function clickLink(string $link, string $element = 'a'): static
     {
         $selector = json_encode(trim($this->resolver->format("{$element}")));
 
@@ -61,10 +62,10 @@ trait InteractsWithElements
      * Directly get or set the value attribute of an input field.
      *
      * @param  string  $selector
-     * @param  string|null  $value
+     * @param  mixed  $value
      * @return ($value is null ? string|true|null : $this)
      */
-    public function value($selector, $value = null)
+    public function value(string $selector, mixed $value = null): static|string|true|null
     {
         if (is_null($value)) {
             return $this->resolver->findOrFail($selector)->getAttribute('value');
@@ -85,7 +86,7 @@ trait InteractsWithElements
      * @param  string  $selector
      * @return string
      */
-    public function text($selector)
+    public function text(string $selector): string
     {
         return $this->resolver->findOrFail($selector)->getText();
     }
@@ -97,7 +98,7 @@ trait InteractsWithElements
      * @param  string  $attribute
      * @return string|true|null
      */
-    public function attribute($selector, $attribute)
+    public function attribute(string $selector, string $attribute): string|true|null
     {
         return $this->resolver->findOrFail($selector)->getAttribute($attribute);
     }
@@ -109,7 +110,7 @@ trait InteractsWithElements
      * @param  mixed  $keys
      * @return $this
      */
-    public function keys($selector, ...$keys)
+    public function keys(string $selector, mixed ...$keys): static
     {
         $this->resolver->findOrFail($selector)->sendKeys($this->parseKeys($keys));
 
@@ -123,7 +124,7 @@ trait InteractsWithElements
      * @param  string  $value
      * @return $this
      */
-    public function type($field, $value)
+    public function type(string $field, string $value): static
     {
         $this->resolver->resolveForTyping($field)->clear()->sendKeys($value);
 
@@ -138,7 +139,7 @@ trait InteractsWithElements
      * @param  int  $pause
      * @return $this
      */
-    public function typeSlowly($field, $value, $pause = 100)
+    public function typeSlowly(string $field, string $value, int $pause = 100): static
     {
         $this->clear($field)->appendSlowly($field, $value, $pause);
 
@@ -152,7 +153,7 @@ trait InteractsWithElements
      * @param  string  $value
      * @return $this
      */
-    public function append($field, $value)
+    public function append(string $field, string $value): static
     {
         $this->resolver->resolveForTyping($field)->sendKeys($value);
 
@@ -167,7 +168,7 @@ trait InteractsWithElements
      * @param  int  $pause
      * @return $this
      */
-    public function appendSlowly($field, $value, $pause = 100)
+    public function appendSlowly(string $field, string $value, int $pause = 100): static
     {
         $characters = preg_split('//u', $value, -1, PREG_SPLIT_NO_EMPTY);
 
@@ -186,7 +187,7 @@ trait InteractsWithElements
      * @param  string  $field
      * @return $this
      */
-    public function clear($field)
+    public function clear(string $field): static
     {
         $this->resolver->resolveForTyping($field)->clear();
 
@@ -200,7 +201,7 @@ trait InteractsWithElements
      * @param  string|array|null  $value
      * @return $this
      */
-    public function select($field, $value = null)
+    public function select(string $field, string|array|null $value = null): static
     {
         $element = $this->resolver->resolveForSelection($field);
 
@@ -248,7 +249,7 @@ trait InteractsWithElements
      * @param  string  $value
      * @return $this
      */
-    public function radio($field, $value)
+    public function radio(string $field, string $value): static
     {
         $this->resolver->resolveForRadioSelection($field, $value)->click();
 
@@ -262,7 +263,7 @@ trait InteractsWithElements
      * @param  string|null  $value
      * @return $this
      */
-    public function check($field, $value = null)
+    public function check(string $field, ?string $value = null): static
     {
         $element = $this->resolver->resolveForChecking($field, $value);
 
@@ -280,7 +281,7 @@ trait InteractsWithElements
      * @param  string|null  $value
      * @return $this
      */
-    public function uncheck($field, $value = null)
+    public function uncheck(string $field, ?string $value = null): static
     {
         $element = $this->resolver->resolveForChecking($field, $value);
 
@@ -298,7 +299,7 @@ trait InteractsWithElements
      * @param  string  $path
      * @return $this
      */
-    public function attach($field, $path)
+    public function attach(string $field, string $path): static
     {
         $element = $this->resolver->resolveForAttachment($field);
 
@@ -313,7 +314,7 @@ trait InteractsWithElements
      * @param  string  $button
      * @return $this
      */
-    public function press($button)
+    public function press(string $button): static
     {
         $this->resolver->resolveForButtonPress($button)->click();
 
@@ -327,7 +328,7 @@ trait InteractsWithElements
      * @param  int  $seconds
      * @return $this
      */
-    public function pressAndWaitFor($button, $seconds = 5)
+    public function pressAndWaitFor(string $button, int $seconds = 5): static
     {
         $element = $this->resolver->resolveForButtonPress($button);
 
@@ -345,7 +346,7 @@ trait InteractsWithElements
      * @param  string  $to
      * @return $this
      */
-    public function drag($from, $to)
+    public function drag(string $from, string $to): static
     {
         (new WebDriverActions($this->driver))->dragAndDrop(
             $this->resolver->findOrFail($from), $this->resolver->findOrFail($to)
@@ -361,7 +362,7 @@ trait InteractsWithElements
      * @param  int  $offset
      * @return $this
      */
-    public function dragUp($selector, $offset)
+    public function dragUp(string $selector, int $offset): static
     {
         return $this->dragOffset($selector, 0, -$offset);
     }
@@ -373,7 +374,7 @@ trait InteractsWithElements
      * @param  int  $offset
      * @return $this
      */
-    public function dragDown($selector, $offset)
+    public function dragDown(string $selector, int $offset): static
     {
         return $this->dragOffset($selector, 0, $offset);
     }
@@ -385,7 +386,7 @@ trait InteractsWithElements
      * @param  int  $offset
      * @return $this
      */
-    public function dragLeft($selector, $offset)
+    public function dragLeft(string $selector, int $offset): static
     {
         return $this->dragOffset($selector, -$offset, 0);
     }
@@ -397,7 +398,7 @@ trait InteractsWithElements
      * @param  int  $offset
      * @return $this
      */
-    public function dragRight($selector, $offset)
+    public function dragRight(string $selector, int $offset): static
     {
         return $this->dragOffset($selector, $offset, 0);
     }
@@ -410,7 +411,7 @@ trait InteractsWithElements
      * @param  int  $y
      * @return $this
      */
-    public function dragOffset($selector, $x = 0, $y = 0)
+    public function dragOffset(string $selector, int $x = 0, int $y = 0): static
     {
         (new WebDriverActions($this->driver))->dragAndDropBy(
             $this->resolver->findOrFail($selector), $x, $y
@@ -424,7 +425,7 @@ trait InteractsWithElements
      *
      * @return $this
      */
-    public function acceptDialog()
+    public function acceptDialog(): static
     {
         $this->driver->switchTo()->alert()->accept();
 
@@ -437,7 +438,7 @@ trait InteractsWithElements
      * @param  string  $value
      * @return $this
      */
-    public function typeInDialog($value)
+    public function typeInDialog(string $value): static
     {
         $this->driver->switchTo()->alert()->sendKeys($value);
 
@@ -449,7 +450,7 @@ trait InteractsWithElements
      *
      * @return $this
      */
-    public function dismissDialog()
+    public function dismissDialog(): static
     {
         $this->driver->switchTo()->alert()->dismiss();
 

@@ -4,6 +4,7 @@ namespace Laravel\Dusk\Concerns;
 
 use Closure;
 use Exception;
+use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Collection;
 use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\AfterClass;
@@ -17,14 +18,14 @@ trait ProvidesBrowser
      *
      * @var \Illuminate\Support\Collection|array
      */
-    protected static $browsers = [];
+    protected static Collection|array $browsers = [];
 
     /**
      * The callbacks that should be run on class tear down.
      *
      * @var array
      */
-    protected static $afterClassCallbacks = [];
+    protected static array $afterClassCallbacks = [];
 
     /**
      * Tear down the Dusk test case class.
@@ -47,7 +48,7 @@ trait ProvidesBrowser
      * @param  \Closure  $callback
      * @return void
      */
-    public static function afterClass(Closure $callback)
+    public static function afterClass(Closure $callback): void
     {
         static::$afterClassCallbacks[] = $callback;
     }
@@ -61,7 +62,7 @@ trait ProvidesBrowser
      * @throws \Exception
      * @throws \Throwable
      */
-    public function browse(Closure $callback)
+    public function browse(Closure $callback): void
     {
         $browsers = $this->createBrowsersFor($callback);
 
@@ -92,7 +93,7 @@ trait ProvidesBrowser
      *
      * @throws \ReflectionException
      */
-    protected function createBrowsersFor(Closure $callback)
+    protected function createBrowsersFor(Closure $callback): Collection
     {
         if (count(static::$browsers) === 0) {
             static::$browsers = collect([$this->newBrowser($this->createWebDriver())]);
@@ -113,7 +114,7 @@ trait ProvidesBrowser
      * @param  \Facebook\WebDriver\Remote\RemoteWebDriver  $driver
      * @return \Laravel\Dusk\Browser
      */
-    protected function newBrowser($driver)
+    protected function newBrowser(RemoteWebDriver $driver): Browser
     {
         return new Browser($driver);
     }
@@ -126,7 +127,7 @@ trait ProvidesBrowser
      *
      * @throws \ReflectionException
      */
-    protected function browsersNeededFor(Closure $callback)
+    protected function browsersNeededFor(Closure $callback): int
     {
         return (new ReflectionFunction($callback))->getNumberOfParameters();
     }
@@ -137,7 +138,7 @@ trait ProvidesBrowser
      * @param  \Illuminate\Support\Collection  $browsers
      * @return void
      */
-    protected function captureFailuresFor($browsers)
+    protected function captureFailuresFor(Collection $browsers): void
     {
         $browsers->each(function ($browser, $key) {
             if (property_exists($browser, 'fitOnFailure') && $browser->fitOnFailure) {
@@ -156,7 +157,7 @@ trait ProvidesBrowser
      * @param  \Illuminate\Support\Collection  $browsers
      * @return void
      */
-    protected function storeConsoleLogsFor($browsers)
+    protected function storeConsoleLogsFor(Collection $browsers): void
     {
         $browsers->each(function ($browser, $key) {
             $name = $this->getCallerName();
@@ -171,7 +172,7 @@ trait ProvidesBrowser
      * @param  \Illuminate\Support\Collection  $browsers
      * @return void
      */
-    protected function storeSourceLogsFor($browsers)
+    protected function storeSourceLogsFor(Collection $browsers): void
     {
         $browsers->each(function ($browser, $key) {
             if (property_exists($browser, 'madeSourceAssertion') &&
@@ -187,7 +188,7 @@ trait ProvidesBrowser
      * @param  \Illuminate\Support\Collection  $browsers
      * @return \Illuminate\Support\Collection
      */
-    protected function closeAllButPrimary($browsers)
+    protected function closeAllButPrimary(Collection $browsers): Collection
     {
         $browsers->slice(1)->each->quit(); // @phpstan-ignore method.notFound
 
@@ -199,7 +200,7 @@ trait ProvidesBrowser
      *
      * @return void
      */
-    public static function closeAll()
+    public static function closeAll(): void
     {
         Collection::make(static::$browsers)->each->quit(); // @phpstan-ignore method.notFound
 
@@ -213,7 +214,7 @@ trait ProvidesBrowser
      *
      * @throws \Exception
      */
-    protected function createWebDriver()
+    protected function createWebDriver(): RemoteWebDriver
     {
         return retry(5, function () {
             return $this->driver();
@@ -225,7 +226,7 @@ trait ProvidesBrowser
      *
      * @return string
      */
-    protected function getCallerName()
+    protected function getCallerName(): string
     {
         $parts = array_filter([
             str_replace('\\', '_', get_class($this)),
@@ -241,5 +242,5 @@ trait ProvidesBrowser
      *
      * @return \Facebook\WebDriver\Remote\RemoteWebDriver
      */
-    abstract protected function driver();
+    abstract protected function driver(): RemoteWebDriver;
 }

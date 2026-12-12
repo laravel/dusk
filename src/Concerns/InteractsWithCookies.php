@@ -18,7 +18,7 @@ trait InteractsWithCookies
      * @param  array  $options
      * @return ($value is null ? string|null : $this)
      */
-    public function cookie($name, $value = null, $expiry = null, array $options = [])
+    public function cookie(string $name, ?string $value = null, int|DateTimeInterface|null $expiry = null, array $options = []): static|string|null
     {
         if (! is_null($value)) {
             return $this->addCookie($name, $value, $expiry, $options);
@@ -50,7 +50,7 @@ trait InteractsWithCookies
      * @param  array  $options
      * @return ($value is null ? string|null : $this)
      */
-    public function plainCookie($name, $value = null, $expiry = null, array $options = [])
+    public function plainCookie(string $name, ?string $value = null, int|DateTimeInterface|null $expiry = null, array $options = []): static|string|null
     {
         if (! is_null($value)) {
             return $this->addCookie($name, $value, $expiry, $options, false);
@@ -79,7 +79,7 @@ trait InteractsWithCookies
      * @param  bool  $encrypt
      * @return $this
      */
-    public function addCookie($name, $value, $expiry = null, array $options = [], $encrypt = true)
+    public function addCookie(string $name, string $value, int|DateTimeInterface|null $expiry = null, array $options = [], bool $encrypt = true): static
     {
         if ($encrypt) {
             $prefix = CookieValuePrefix::create($name, Crypt::getKey());
@@ -104,7 +104,7 @@ trait InteractsWithCookies
      * @param  string  $name
      * @return $this
      */
-    public function deleteCookie($name)
+    public function deleteCookie(string $name): static
     {
         $this->driver->manage()->deleteCookieNamed($name);
 
