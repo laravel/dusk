@@ -14,7 +14,7 @@ trait MakesAssertions
      *
      * @var bool
      */
-    public $madeSourceAssertion = false;
+    public bool $madeSourceAssertion = false;
 
     /**
      * Assert that the page title matches the given text.
@@ -22,7 +22,7 @@ trait MakesAssertions
      * @param  string  $title
      * @return $this
      */
-    public function assertTitle($title)
+    public function assertTitle(string $title): static
     {
         PHPUnit::assertEquals(
             $title, $this->driver->getTitle(),
@@ -38,7 +38,7 @@ trait MakesAssertions
      * @param  string  $title
      * @return $this
      */
-    public function assertTitleContains($title)
+    public function assertTitleContains(string $title): static
     {
         PHPUnit::assertTrue(
             Str::contains($this->driver->getTitle(), $title),
@@ -55,7 +55,7 @@ trait MakesAssertions
      * @param  bool  $decrypt
      * @return $this
      */
-    public function assertHasCookie($name, $decrypt = true)
+    public function assertHasCookie(string $name, bool $decrypt = true): static
     {
         $cookie = $decrypt ? $this->cookie($name) : $this->plainCookie($name);
 
@@ -73,7 +73,7 @@ trait MakesAssertions
      * @param  string  $name
      * @return $this
      */
-    public function assertHasPlainCookie($name)
+    public function assertHasPlainCookie(string $name): static
     {
         return $this->assertHasCookie($name, false);
     }
@@ -85,7 +85,7 @@ trait MakesAssertions
      * @param  bool  $decrypt
      * @return $this
      */
-    public function assertCookieMissing($name, $decrypt = true)
+    public function assertCookieMissing(string $name, bool $decrypt = true): static
     {
         $cookie = $decrypt ? $this->cookie($name) : $this->plainCookie($name);
 
@@ -103,7 +103,7 @@ trait MakesAssertions
      * @param  string  $name
      * @return $this
      */
-    public function assertPlainCookieMissing($name)
+    public function assertPlainCookieMissing(string $name): static
     {
         return $this->assertCookieMissing($name, false);
     }
@@ -116,7 +116,7 @@ trait MakesAssertions
      * @param  bool  $decrypt
      * @return $this
      */
-    public function assertCookieValue($name, $value, $decrypt = true)
+    public function assertCookieValue(string $name, string $value, bool $decrypt = true): static
     {
         $actual = $decrypt ? $this->cookie($name) : $this->plainCookie($name);
 
@@ -136,7 +136,7 @@ trait MakesAssertions
      * @param  string  $value
      * @return $this
      */
-    public function assertPlainCookieValue($name, $value)
+    public function assertPlainCookieValue(string $name, string $value): static
     {
         return $this->assertCookieValue($name, $value, false);
     }
@@ -148,7 +148,7 @@ trait MakesAssertions
      * @param  bool  $ignoreCase
      * @return $this
      */
-    public function assertSee($text, $ignoreCase = false)
+    public function assertSee(string $text, bool $ignoreCase = false): static
     {
         return $this->assertSeeIn('', $text, $ignoreCase);
     }
@@ -160,7 +160,7 @@ trait MakesAssertions
      * @param  bool  $ignoreCase
      * @return $this
      */
-    public function assertDontSee($text, $ignoreCase = false)
+    public function assertDontSee(string $text, bool $ignoreCase = false): static
     {
         return $this->assertDontSeeIn('', $text, $ignoreCase);
     }
@@ -173,7 +173,7 @@ trait MakesAssertions
      * @param  bool  $ignoreCase
      * @return $this
      */
-    public function assertSeeIn($selector, $text, $ignoreCase = false)
+    public function assertSeeIn(string $selector, string $text, bool $ignoreCase = false): static
     {
         if ($text === '') {
             return $this->assertSeeNothingIn($selector);
@@ -199,7 +199,7 @@ trait MakesAssertions
      * @param  bool  $ignoreCase
      * @return $this
      */
-    public function assertDontSeeIn($selector, $text, $ignoreCase = false)
+    public function assertDontSeeIn(string $selector, string $text, bool $ignoreCase = false): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -219,7 +219,7 @@ trait MakesAssertions
      * @param  string  $selector
      * @return $this
      */
-    public function assertSeeAnythingIn($selector)
+    public function assertSeeAnythingIn(string $selector): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -239,7 +239,7 @@ trait MakesAssertions
      * @param  string  $selector
      * @return $this
      */
-    public function assertSeeNothingIn($selector)
+    public function assertSeeNothingIn(string $selector): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -260,7 +260,7 @@ trait MakesAssertions
      * @param  int  $expected
      * @return $this
      */
-    public function assertCount($selector, $expected)
+    public function assertCount(string $selector, int $expected): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -280,7 +280,7 @@ trait MakesAssertions
      * @param  mixed  $expected
      * @return $this
      */
-    public function assertScript($expression, $expected = true)
+    public function assertScript(string $expression, mixed $expected = true): static
     {
         $expression = Str::start($expression, 'return ');
 
@@ -299,7 +299,7 @@ trait MakesAssertions
      * @param  string  $code
      * @return $this
      */
-    public function assertSourceHas($code)
+    public function assertSourceHas(string $code): static
     {
         $this->madeSourceAssertion = true;
 
@@ -317,7 +317,7 @@ trait MakesAssertions
      * @param  string  $code
      * @return $this
      */
-    public function assertSourceMissing($code)
+    public function assertSourceMissing(string $code): static
     {
         $this->madeSourceAssertion = true;
 
@@ -335,7 +335,7 @@ trait MakesAssertions
      * @param  string  $link
      * @return $this
      */
-    public function assertSeeLink($link)
+    public function assertSeeLink(string $link): static
     {
         if ($this->resolver->prefix) {
             $message = "Did not see expected link [{$link}] within [{$this->resolver->prefix}].";
@@ -357,7 +357,7 @@ trait MakesAssertions
      * @param  string  $link
      * @return $this
      */
-    public function assertDontSeeLink($link)
+    public function assertDontSeeLink(string $link): static
     {
         if ($this->resolver->prefix) {
             $message = "Saw unexpected link [{$link}] within [{$this->resolver->prefix}].";
@@ -379,7 +379,7 @@ trait MakesAssertions
      * @param  string  $link
      * @return bool
      */
-    public function seeLink($link)
+    public function seeLink(string $link): bool
     {
         $selector = addslashes(trim($this->resolver->format('a')));
 
@@ -400,7 +400,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertInputValue($field, $value)
+    public function assertInputValue(string $field, string $value): static
     {
         PHPUnit::assertEquals(
             $value,
@@ -418,7 +418,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertInputValueIsNot($field, $value)
+    public function assertInputValueIsNot(string $field, string $value): static
     {
         PHPUnit::assertNotEquals(
             $value,
@@ -435,7 +435,7 @@ JS;
      * @param  string  $field
      * @return string|true|null
      */
-    public function inputValue($field)
+    public function inputValue(string $field): string|true|null
     {
         $element = $this->resolver->resolveForTyping($field);
 
@@ -450,7 +450,7 @@ JS;
      * @param  string  $field
      * @return $this
      */
-    public function assertInputPresent($field)
+    public function assertInputPresent(string $field): static
     {
         $this->assertPresent(
             "input[name='{$field}'], textarea[name='{$field}'], select[name='{$field}']"
@@ -465,7 +465,7 @@ JS;
      * @param  string  $field
      * @return $this
      */
-    public function assertInputMissing($field)
+    public function assertInputMissing(string $field): static
     {
         $this->assertMissing(
             "input[name='{$field}'], textarea[name='{$field}'], select[name='{$field}']"
@@ -481,7 +481,7 @@ JS;
      * @param  string|null  $value
      * @return $this
      */
-    public function assertChecked($field, $value = null)
+    public function assertChecked(string $field, ?string $value = null): static
     {
         $element = $this->resolver->resolveForChecking($field, $value);
 
@@ -500,7 +500,7 @@ JS;
      * @param  string|null  $value
      * @return $this
      */
-    public function assertNotChecked($field, $value = null)
+    public function assertNotChecked(string $field, ?string $value = null): static
     {
         $element = $this->resolver->resolveForChecking($field, $value);
 
@@ -519,7 +519,7 @@ JS;
      * @param  string|null  $value
      * @return $this
      */
-    public function assertIndeterminate($field, $value = null)
+    public function assertIndeterminate(string $field, ?string $value = null): static
     {
         $this->assertNotChecked($field, $value);
 
@@ -539,7 +539,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertRadioSelected($field, $value)
+    public function assertRadioSelected(string $field, string $value): static
     {
         $element = $this->resolver->resolveForRadioSelection($field, $value);
 
@@ -558,7 +558,7 @@ JS;
      * @param  string|null  $value
      * @return $this
      */
-    public function assertRadioNotSelected($field, $value = null)
+    public function assertRadioNotSelected(string $field, ?string $value = null): static
     {
         $element = $this->resolver->resolveForRadioSelection($field, $value);
 
@@ -577,7 +577,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertSelected($field, $value)
+    public function assertSelected(string $field, string $value): static
     {
         PHPUnit::assertTrue(
             $this->selected($field, $value),
@@ -594,7 +594,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertNotSelected($field, $value)
+    public function assertNotSelected(string $field, string $value): static
     {
         PHPUnit::assertFalse(
             $this->selected($field, $value),
@@ -611,7 +611,7 @@ JS;
      * @param  array  $values
      * @return $this
      */
-    public function assertSelectHasOptions($field, array $values)
+    public function assertSelectHasOptions(string $field, array $values): static
     {
         $options = $this->resolver->resolveSelectOptions($field, $values);
 
@@ -635,7 +635,7 @@ JS;
      * @param  array  $values
      * @return $this
      */
-    public function assertSelectMissingOptions($field, array $values)
+    public function assertSelectMissingOptions(string $field, array $values): static
     {
         PHPUnit::assertCount(
             0,
@@ -653,7 +653,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertSelectHasOption($field, $value)
+    public function assertSelectHasOption(string $field, string $value): static
     {
         return $this->assertSelectHasOptions($field, [$value]);
     }
@@ -665,7 +665,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertSelectMissingOption($field, $value)
+    public function assertSelectMissingOption(string $field, string $value): static
     {
         return $this->assertSelectMissingOptions($field, [$value]);
     }
@@ -677,7 +677,7 @@ JS;
      * @param  string  $value
      * @return bool
      */
-    public function selected($field, $value)
+    public function selected(string $field, string $value): bool
     {
         $options = $this->resolver->resolveSelectOptions($field, (array) $value);
 
@@ -693,7 +693,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertValue($selector, $value)
+    public function assertValue(string $selector, string $value): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -720,7 +720,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertValueIsNot($selector, $value)
+    public function assertValueIsNot(string $selector, string $value): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -747,7 +747,7 @@ JS;
      * @param  string  $fullSelector
      * @return void
      */
-    public function ensureElementSupportsValueAttribute($element, $fullSelector)
+    public function ensureElementSupportsValueAttribute(mixed $element, string $fullSelector): void
     {
         PHPUnit::assertTrue(in_array($element->getTagName(), [
             'textarea',
@@ -770,7 +770,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertAttribute($selector, $attribute, $value)
+    public function assertAttribute(string $selector, string $attribute, string $value): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -797,7 +797,7 @@ JS;
      * @param  string  $attribute
      * @return $this
      */
-    public function assertAttributeMissing($selector, $attribute)
+    public function assertAttributeMissing(string $selector, string $attribute): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -819,7 +819,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertAttributeContains($selector, $attribute, $value)
+    public function assertAttributeContains(string $selector, string $attribute, string $value): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -847,7 +847,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertAttributeDoesntContain($selector, $attribute, $value)
+    public function assertAttributeDoesntContain(string $selector, string $attribute, string $value): static
     {
         $actual = $this->resolver->findOrFail($selector)->getAttribute($attribute);
 
@@ -872,7 +872,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertAriaAttribute($selector, $attribute, $value)
+    public function assertAriaAttribute(string $selector, string $attribute, string $value): static
     {
         return $this->assertAttribute($selector, 'aria-'.$attribute, $value);
     }
@@ -885,7 +885,7 @@ JS;
      * @param  string  $value
      * @return $this
      */
-    public function assertDataAttribute($selector, $attribute, $value)
+    public function assertDataAttribute(string $selector, string $attribute, string $value): static
     {
         return $this->assertAttribute($selector, 'data-'.$attribute, $value);
     }
@@ -896,7 +896,7 @@ JS;
      * @param  string  $selector
      * @return $this
      */
-    public function assertVisible($selector)
+    public function assertVisible(string $selector): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -914,7 +914,7 @@ JS;
      * @param  string  $selector
      * @return $this
      */
-    public function assertPresent($selector)
+    public function assertPresent(string $selector): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -932,7 +932,7 @@ JS;
      * @param  string  $selector
      * @return $this
      */
-    public function assertNotPresent($selector)
+    public function assertNotPresent(string $selector): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -950,7 +950,7 @@ JS;
      * @param  string  $selector
      * @return $this
      */
-    public function assertMissing($selector)
+    public function assertMissing(string $selector): static
     {
         $fullSelector = $this->resolver->format($selector);
 
@@ -974,7 +974,7 @@ JS;
      * @param  string  $message
      * @return $this
      */
-    public function assertDialogOpened($message)
+    public function assertDialogOpened(string $message): static
     {
         $actualMessage = $this->driver->switchTo()->alert()->getText();
 
@@ -993,7 +993,7 @@ JS;
      * @param  string  $field
      * @return $this
      */
-    public function assertEnabled($field)
+    public function assertEnabled(string $field): static
     {
         $element = $this->resolver->resolveForField($field);
 
@@ -1011,7 +1011,7 @@ JS;
      * @param  string  $field
      * @return $this
      */
-    public function assertDisabled($field)
+    public function assertDisabled(string $field): static
     {
         $element = $this->resolver->resolveForField($field);
 
@@ -1029,7 +1029,7 @@ JS;
      * @param  string  $button
      * @return $this
      */
-    public function assertButtonEnabled($button)
+    public function assertButtonEnabled(string $button): static
     {
         $element = $this->resolver->resolveForButtonPress($button);
 
@@ -1047,7 +1047,7 @@ JS;
      * @param  string  $button
      * @return $this
      */
-    public function assertButtonDisabled($button)
+    public function assertButtonDisabled(string $button): static
     {
         $element = $this->resolver->resolveForButtonPress($button);
 
@@ -1065,7 +1065,7 @@ JS;
      * @param  string  $field
      * @return $this
      */
-    public function assertFocused($field)
+    public function assertFocused(string $field): static
     {
         $element = $this->resolver->resolveForField($field);
 
@@ -1083,7 +1083,7 @@ JS;
      * @param  string  $field
      * @return $this
      */
-    public function assertNotFocused($field)
+    public function assertNotFocused(string $field): static
     {
         $element = $this->resolver->resolveForField($field);
 
@@ -1103,7 +1103,7 @@ JS;
      * @param  string|null  $componentSelector
      * @return $this
      */
-    public function assertVue($key, $value, $componentSelector = null)
+    public function assertVue(string $key, mixed $value, ?string $componentSelector = null): static
     {
         $formattedValue = json_encode($value);
 
@@ -1124,7 +1124,7 @@ JS;
      * @param  string|null  $componentSelector
      * @return $this
      */
-    public function assertVueIsNot($key, $value, $componentSelector = null)
+    public function assertVueIsNot(string $key, mixed $value, ?string $componentSelector = null): static
     {
         $formattedValue = json_encode($value);
 
@@ -1145,7 +1145,7 @@ JS;
      * @param  string|null  $componentSelector
      * @return $this
      */
-    public function assertVueContains($key, $value, $componentSelector = null)
+    public function assertVueContains(string $key, string $value, ?string $componentSelector = null): static
     {
         $attribute = $this->vueAttribute($componentSelector, $key);
 
@@ -1167,7 +1167,7 @@ JS;
      * @param  string|null  $componentSelector
      * @return $this
      */
-    public function assertVueDoesntContain($key, $value, $componentSelector = null)
+    public function assertVueDoesntContain(string $key, string $value, ?string $componentSelector = null): static
     {
         return $this->assertVueDoesNotContain($key, $value, $componentSelector);
     }
@@ -1180,7 +1180,7 @@ JS;
      * @param  string|null  $componentSelector
      * @return $this
      */
-    public function assertVueDoesNotContain($key, $value, $componentSelector = null)
+    public function assertVueDoesNotContain(string $key, string $value, ?string $componentSelector = null): static
     {
         $attribute = $this->vueAttribute($componentSelector, $key);
 
@@ -1201,7 +1201,7 @@ JS;
      * @param  string  $key
      * @return mixed
      */
-    public function vueAttribute($componentSelector, $key)
+    public function vueAttribute(?string $componentSelector, string $key): mixed
     {
         $fullSelector = $this->resolver->format($componentSelector);
 
