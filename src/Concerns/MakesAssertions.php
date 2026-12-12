@@ -381,16 +381,15 @@ trait MakesAssertions
      */
     public function seeLink($link)
     {
-        $selector = addslashes(trim($this->resolver->format('a')));
+        $selector = json_encode(trim($this->resolver->format('a')));
 
-        $link = str_replace("'", "\\\\'", $link);
+        $link = json_encode($link);
 
-        $script = <<<JS
-            var link = window.document.querySelectorAll(`{$selector}:contains('{$link}'):visible`);
-            return link.length > 0;
-JS;
-
-        return $this->driver->executeScript($script);
+        return $this->driver->executeScript(<<<JS
+            return Array.from(document.querySelectorAll({$selector}))
+                .some((element) => element.textContent.includes({$link})
+                    && !! (element.offsetWidth || element.offsetHeight || element.getClientRects().length));
+            JS);
     }
 
     /**
