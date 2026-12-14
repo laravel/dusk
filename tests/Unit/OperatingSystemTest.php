@@ -44,9 +44,9 @@ class OperatingSystemTest extends TestCase
     }
 
     #[DataProvider('resolveChromeDriverSlugDataProvider')]
-    public function test_it_can_resolve_chromedriver_slug($version, $os, $expected)
+    public function test_it_can_resolve_chromedriver_slug($os, $expected)
     {
-        $this->assertSame($expected, OperatingSystem::chromeDriverSlug($os, $version));
+        $this->assertSame($expected, OperatingSystem::chromeDriverSlug($os));
     }
 
     public function test_it_cant_resolve_invalid_chromedriver_slug()
@@ -59,26 +59,11 @@ class OperatingSystemTest extends TestCase
 
     public static function resolveChromeDriverSlugDataProvider()
     {
-        yield ['115.0', 'linux', 'linux64'];
-        yield ['113.0', 'linux', 'linux64'];
-        yield ['105.0', 'linux', 'linux64'];
-
-        yield ['153.0', 'linux-arm', 'linux-arm64'];
-
-        yield ['115.0', 'mac', 'mac-x64'];
-        yield ['113.0', 'mac', 'mac64'];
-        yield ['105.0', 'mac', 'mac64'];
-
-        yield ['115.0', 'mac-intel', 'mac-x64'];
-        yield ['113.0', 'mac-intel', 'mac64'];
-        yield ['105.0', 'mac-intel', 'mac64'];
-
-        yield ['115.0', 'mac-arm', 'mac-arm64'];
-        yield ['113.0', 'mac-arm', 'mac_arm64'];
-        yield ['105.0', 'mac-arm', 'mac64_m1'];
-
-        yield ['115.0', 'win', 'win32'];
-        yield ['113.0', 'win', 'win32'];
-        yield ['105.0', 'win', 'win32'];
+        yield ['linux', 'linux64'];
+        yield ['linux-arm', 'linux-arm64'];
+        yield ['mac', 'mac-x64'];
+        yield ['mac-intel', 'mac-x64'];
+        yield ['mac-arm', 'mac-arm64'];
+        yield ['win', 'win32'];
     }
 }

@@ -14,26 +14,25 @@
         }
     ],
     "require": {
-        "php": "^8.2",
-        "ext-json": "*",
+        "php": "^8.3",
         "ext-zip": "*",
         "guzzlehttp/guzzle": "^7.15.2|^8.0.1",
-        "illuminate/console": "^12.0|^13.0",
-        "illuminate/support": "^12.0|^13.0",
+        "illuminate/console": "^13.0",
+        "illuminate/support": "^13.0",
         "php-webdriver/webdriver": "^1.15.2",
-        "symfony/console": "^7.0|^8.0",
-        "symfony/finder": "^7.0|^8.0",
+        "symfony/console": "^7.4|^8.0",
+        "symfony/finder": "^7.4|^8.0",
         "symfony/process": "^7.4.5|^8.0.5",
-        "vlucas/phpdotenv": "^5.2"
+        "vlucas/phpdotenv": "^5.6.1"
     },
     "require-dev": {
-        "laravel/framework": "^12.69|^13.30",
+        "laravel/framework": "^13.30",
         "mockery/mockery": "^1.6",
-        "orchestra/testbench-core": "^10.8|^11.0",
+        "orchestra/testbench-core": "^11.6",
         "phpstan/phpstan": "2.2.15",
-        "phpunit/phpunit": "^11.0|^12.0.1|^13.0",
-        "psy/psysh": "^0.11.12|^0.12",
-        "symfony/yaml": "^7.0|^8.0"
+        "phpunit/phpunit": "^11.5.50|^12.5.8|^13.0.3",
+        "psy/psysh": "^0.12",
+        "symfony/yaml": "^7.4|^8.0"
     },
     "suggest": {
         "ext-pcntl": "Used to gracefully terminate Dusk when tests are running."

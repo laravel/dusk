@@ -81,23 +81,14 @@ class OperatingSystem
      * Resolve the ChromeDriver slug for the given operating system.
      *
      * @param  string  $operatingSystem
-     * @param  string|null  $version
      * @return string
      */
-    public static function chromeDriverSlug($operatingSystem, $version = null)
+    public static function chromeDriverSlug($operatingSystem)
     {
         $slug = static::$platforms[$operatingSystem]['slug'] ?? null;
 
         if (is_null($slug)) {
             throw new InvalidArgumentException("Unable to find ChromeDriver slug for Operating System [{$operatingSystem}]");
-        }
-
-        if (! is_null($version) && version_compare($version, '115.0', '<')) {
-            if ($slug === 'mac-arm64') {
-                return version_compare($version, '106.0.5249', '<') ? 'mac64_m1' : 'mac_arm64';
-            } elseif ($slug === 'mac-x64') {
-                return 'mac64';
-            }
         }
 
         return $slug;

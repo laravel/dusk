@@ -1,17 +1,15 @@
 <?php
 
-namespace Laravel\Dusk\Tests\Concerns;
+namespace Laravel\Dusk\Tests\Unit;
 
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Facebook\WebDriver\Remote\RemoteWebElement;
 use Laravel\Dusk\Concerns\InteractsWithElements;
 use Laravel\Dusk\ElementResolver;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @coversDefaultClass \Laravel\Dusk\Concerns\InteractsWithElements
- */
 class InteractsWithElementsTest extends TestCase
 {
     /** @var InteractsWithElements */
@@ -75,14 +73,11 @@ class InteractsWithElementsTest extends TestCase
     }
 
     /**
-     * @covers ::value
-     *
-     * @dataProvider dataProviderValueWithValue
-     *
      * @param  mixed  $selector
      * @param  mixed  $value
      * @param  string  $js
      */
+    #[DataProvider('dataProviderValueWithValue')]
     public function testValueWithValue($selector, $value, string $js)
     {
         $this->resolver->expects(static::never())->method('findOrFail');
@@ -93,9 +88,6 @@ class InteractsWithElementsTest extends TestCase
         static::assertSame($this->trait, $this->trait->value($selector, $value));
     }
 
-    /**
-     * @covers ::value
-     */
     public function testValueWithoutValue()
     {
         $selector = '#nuff';

@@ -2,6 +2,22 @@
 
 ## Upgrading To 9.0 From 8.x
 
+### Minimum Versions
+
+The following required dependency versions have been updated:
+
+- The minimum PHP version is now v8.3
+- The minimum Laravel version is now v13.0
+- The minimum PHPUnit version is now v11.5
+
+### ChromeDriver Versions Before 115
+
+Dusk no longer installs ChromeDriver for Chrome versions older than 115. Those versions predate Chrome for Testing and were published to a separate, legacy download location. Passing an older version to `dusk:chrome-driver` now throws an exception. Update Chrome to a supported version, or install a matching ChromeDriver binary yourself.
+
+The `$version` argument has been removed from `OperatingSystem::chromeDriverSlug()`, since slugs no longer vary by version.
+
+### jQuery
+
 jQuery has been [removed as a dependency](https://github.com/laravel/dusk/pull/1166), improving performance. Sites using the jQuery library should find version conflicts are now avoided during Dusk tests.
 
 Dusk no longer injects jQuery into the page, so calls to `jQuery(...)` or `$(...)` will only work if your application loads jQuery itself.
