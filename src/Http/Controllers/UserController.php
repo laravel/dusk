@@ -65,17 +65,4 @@ class UserController
 
         Session::forget('password_hash_'.$guard);
     }
-
-    /**
-     * Get the model for the given guard.
-     *
-     * @param  string  $guard
-     * @return string
-     */
-    protected function modelForGuard($guard)
-    {
-        $provider = config("auth.guards.{$guard}.provider");
-
-        return config("auth.providers.{$provider}.model");
-    }
 }
