@@ -415,9 +415,14 @@ class Browser
      */
     public function scrollTo($selector)
     {
-        $selector = addslashes($this->resolver->format($selector));
+        $selector = json_encode($this->resolver->format($selector));
 
-        $this->driver->executeScript("window.document.body.scrollTo({top: window.document.querySelector(\"$selector\").offsetTop, behavior: 'instant'});");
+        $this->driver->executeScript(<<<JS
+            window.scrollTo({
+                top: document.querySelector({$selector}).getBoundingClientRect().top + window.scrollY,
+                behavior: 'instant',
+            });
+            JS);
 
         return $this;
     }
