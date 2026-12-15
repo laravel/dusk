@@ -9,10 +9,8 @@ class DuskServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap any package services.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         if (! $this->app->environment('production')) {
             Route::group(array_filter([

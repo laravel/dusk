@@ -13,7 +13,6 @@ use Laravel\Dusk\Keyboard;
 use Laravel\Dusk\Page;
 use Mockery as m;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 
 class BrowserTest extends TestCase
 {
@@ -25,7 +24,7 @@ class BrowserTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->driver = m::mock(stdClass::class);
+        $this->driver = m::mock(RemoteWebDriver::class);
 
         $this->browser = new Browser($this->driver);
     }
@@ -37,7 +36,7 @@ class BrowserTest extends TestCase
 
     public function test_visit()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('navigate->to')->with('http://laravel.dev/login');
         $browser = new Browser($driver);
         Browser::$baseUrl = 'http://laravel.dev';
@@ -47,7 +46,7 @@ class BrowserTest extends TestCase
 
     public function test_blank_page()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('navigate->to')->with('about:blank');
         $browser = new Browser($driver);
         Browser::$baseUrl = 'http://laravel.dev';
@@ -57,7 +56,7 @@ class BrowserTest extends TestCase
 
     public function test_visit_with_page_object()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('navigate->to')->with('http://laravel.dev/login');
         $browser = new Browser($driver);
         Browser::$baseUrl = 'http://laravel.dev';
@@ -71,7 +70,7 @@ class BrowserTest extends TestCase
 
     public function test_on_method_sets_current_page()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
         Browser::$baseUrl = 'http://laravel.dev';
 
@@ -84,7 +83,7 @@ class BrowserTest extends TestCase
 
     public function test_refresh_method()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('navigate->refresh')->once();
         $browser = new Browser($driver);
 
@@ -93,7 +92,7 @@ class BrowserTest extends TestCase
 
     public function test_with_method()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $browser->with('prefix', function ($browser) {
@@ -104,7 +103,7 @@ class BrowserTest extends TestCase
 
     public function test_with_method_with_page()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('navigate->to')->with('http://laravel.dev/login');
         $browser = new Browser($driver);
         Browser::$baseUrl = 'http://laravel.dev';
@@ -123,7 +122,7 @@ class BrowserTest extends TestCase
 
     public function test_within_method()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $browser->within('prefix', function ($browser) {
@@ -134,7 +133,7 @@ class BrowserTest extends TestCase
 
     public function test_within_method_with_page()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('navigate->to')->with('http://laravel.dev/login');
         $browser = new Browser($driver);
         Browser::$baseUrl = 'http://laravel.dev';
@@ -153,7 +152,7 @@ class BrowserTest extends TestCase
 
     public function test_elsewhere_method()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $browser = new Browser($driver);
 
         $browser->with('prefix', function ($browser) {
@@ -166,7 +165,7 @@ class BrowserTest extends TestCase
 
     public function test_page_macros()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('navigate->to')->with('http://laravel.dev/login');
         $browser = new Browser($driver);
         Browser::$baseUrl = 'http://laravel.dev';
@@ -179,7 +178,7 @@ class BrowserTest extends TestCase
 
     public function test_retrieve_console()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('manage->getLog')->with('browser')->andReturnNull();
         $driver->shouldReceive('getCapabilities->getBrowserName')->andReturn(WebDriverBrowserType::CHROME);
         $browser = new Browser($driver);
@@ -190,7 +189,7 @@ class BrowserTest extends TestCase
 
     public function test_disable_console()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldNotReceive('manage');
         $driver->shouldReceive('getCapabilities->getBrowserName')->andReturnNull();
         $browser = new Browser($driver);
@@ -200,7 +199,7 @@ class BrowserTest extends TestCase
 
     public function test_uses_keyboard()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $remoteKeyboard = m::mock(RemoteKeyboard::class);
         $driver->shouldReceive('getKeyboard')->once()->andReturn($remoteKeyboard);
         $remoteKeyboard->shouldReceive('pressKey')->once()->with(WebDriverKeys::CONTROL)->andReturnNull();
@@ -316,7 +315,7 @@ class BrowserTest extends TestCase
 
     public function test_ignores_favicon_console_messages()
     {
-        $driver = m::mock(stdClass::class);
+        $driver = m::mock(RemoteWebDriver::class);
         $driver->shouldReceive('manage->getLog')->with('browser')->andReturn([
             ['message' => 'https://example.com/favicon.ico - Failed to load resource: the server responded with a status of 404 ()', 'level' => 'SEVERE'],
         ]);
@@ -346,12 +345,12 @@ class BrowserTestPage extends Page
     public $asserted = false;
     public $macroed = false;
 
-    public function assert(Browser $browser)
+    public function assert(Browser $browser): void
     {
         $this->asserted = true;
     }
 
-    public function url()
+    public function url(): string
     {
         return '/login';
     }
@@ -361,7 +360,7 @@ class BrowserTestPage extends Page
         $this->macroed = true;
     }
 
-    public static function siteElements()
+    public static function siteElements(): array
     {
         return ['@modal' => '#modal'];
     }

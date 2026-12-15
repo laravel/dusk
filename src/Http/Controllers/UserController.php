@@ -10,11 +10,8 @@ class UserController
 {
     /**
      * Retrieve the authenticated user identifier and class name.
-     *
-     * @param  string|null  $guard
-     * @return array
      */
-    public function user($guard = null)
+    public function user(?string $guard = null): array
     {
         $user = Auth::guard($guard)->user();
 
@@ -30,12 +27,8 @@ class UserController
 
     /**
      * Login using the given user ID / email.
-     *
-     * @param  string  $userId
-     * @param  string|null  $guard
-     * @return void
      */
-    public function login($userId, $guard = null)
+    public function login(string $userId, ?string $guard = null): void
     {
         $guard = $guard ?: config('auth.defaults.guard');
 
@@ -52,11 +45,8 @@ class UserController
 
     /**
      * Log the user out of the application.
-     *
-     * @param  string|null  $guard
-     * @return void
      */
-    public function logout($guard = null)
+    public function logout(?string $guard = null): void
     {
         $guard = $guard ?: config('auth.defaults.guard');
 

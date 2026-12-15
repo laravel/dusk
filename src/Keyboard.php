@@ -16,16 +16,11 @@ class Keyboard
 
     /**
      * The browser instance.
-     *
-     * @var \Laravel\Dusk\Browser
      */
-    public $browser;
+    public Browser $browser;
 
     /**
      * Create a keyboard instance.
-     *
-     * @param  \Laravel\Dusk\Browser  $browser
-     * @return void
      */
     public function __construct(Browser $browser)
     {
@@ -34,10 +29,8 @@ class Keyboard
 
     /**
      * Press the key using keyboard.
-     *
-     * @return $this
      */
-    public function press($key)
+    public function press(string $key): static
     {
         $this->pressKey($key);
 
@@ -46,10 +39,8 @@ class Keyboard
 
     /**
      * Release the given pressed key.
-     *
-     * @return $this
      */
-    public function release($key)
+    public function release(string $key): static
     {
         $this->releaseKey($key);
 
@@ -60,9 +51,8 @@ class Keyboard
      * Type the given keys using keyboard.
      *
      * @param  string|array<int, string>  $keys
-     * @return $this
      */
-    public function type($keys)
+    public function type(string|array $keys): static
     {
         $this->sendKeys($keys);
 
@@ -71,11 +61,8 @@ class Keyboard
 
     /**
      * Pause for the given amount of milliseconds.
-     *
-     * @param  int  $milliseconds
-     * @return $this
      */
-    public function pause($milliseconds)
+    public function pause(int $milliseconds): static
     {
         $this->browser->pause($milliseconds);
 
@@ -85,13 +72,9 @@ class Keyboard
     /**
      * Dynamically call a method on the keyboard.
      *
-     * @param  string  $method
-     * @param  array  $parameters
-     * @return mixed
-     *
      * @throws \BadMethodCallException
      */
-    public function __call($method, $parameters)
+    public function __call(string $method, array $parameters): mixed
     {
         if (static::hasMacro($method)) {
             return $this->macroCall($method, $parameters);

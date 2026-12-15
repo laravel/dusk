@@ -75,17 +75,17 @@ class ChromeProcessTest extends TestCase
 
 class ChromeProcessWindows extends ChromeProcess
 {
-    protected function onMac()
+    protected function onMac(): bool
     {
         return false;
     }
 
-    protected function onWindows()
+    protected function onWindows(): bool
     {
         return true;
     }
 
-    protected function operatingSystemId()
+    protected function operatingSystemId(): string
     {
         return 'win';
     }
@@ -93,17 +93,17 @@ class ChromeProcessWindows extends ChromeProcess
 
 class ChromeProcessDarwinIntel extends ChromeProcess
 {
-    protected function onMac()
+    protected function onMac(): bool
     {
         return true;
     }
 
-    protected function onWindows()
+    protected function onWindows(): bool
     {
         return false;
     }
 
-    protected function operatingSystemId()
+    protected function operatingSystemId(): string
     {
         return 'mac-intel';
     }
@@ -111,17 +111,17 @@ class ChromeProcessDarwinIntel extends ChromeProcess
 
 class ChromeProcessDarwinArm extends ChromeProcess
 {
-    protected function onMac()
+    protected function onMac(): bool
     {
         return true;
     }
 
-    protected function onWindows()
+    protected function onWindows(): bool
     {
         return false;
     }
 
-    protected function operatingSystemId()
+    protected function operatingSystemId(): string
     {
         return 'mac-arm';
     }
@@ -129,22 +129,22 @@ class ChromeProcessDarwinArm extends ChromeProcess
 
 class ChromeProcessLinux extends ChromeProcess
 {
-    protected function onArmMac()
+    protected function onArmMac(): bool
     {
         return false;
     }
 
-    protected function onIntelMac()
+    protected function onIntelMac(): bool
     {
         return false;
     }
 
-    protected function onWindows()
+    protected function onWindows(): bool
     {
         return false;
     }
 
-    protected function operatingSystemId()
+    protected function operatingSystemId(): string
     {
         return 'linux';
     }
@@ -152,12 +152,12 @@ class ChromeProcessLinux extends ChromeProcess
 
 class ChromeProcessLinuxArm extends ChromeProcess
 {
-    protected function onWindows()
+    protected function onWindows(): bool
     {
         return false;
     }
 
-    protected function operatingSystemId()
+    protected function operatingSystemId(): string
     {
         return 'linux-arm';
     }

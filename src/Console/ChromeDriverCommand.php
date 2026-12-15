@@ -38,17 +38,13 @@ class ChromeDriverCommand extends Command
 
     /**
      * Path to the bin directory.
-     *
-     * @var string
      */
-    protected $directory = __DIR__.'/../../bin/';
+    protected string $directory = __DIR__.'/../../bin/';
 
     /**
      * Execute the console command.
-     *
-     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         $version = $this->version();
 
@@ -77,10 +73,8 @@ class ChromeDriverCommand extends Command
 
     /**
      * Get the desired ChromeDriver version.
-     *
-     * @return string
      */
-    protected function version()
+    protected function version(): string
     {
         $version = $this->argument('version');
 
@@ -110,10 +104,8 @@ class ChromeDriverCommand extends Command
 
     /**
      * Get the latest stable ChromeDriver version.
-     *
-     * @return string
      */
-    protected function latestVersion()
+    protected function latestVersion(): string
     {
         $versions = json_decode($this->getUrl('https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json'), true);
 
@@ -123,11 +115,8 @@ class ChromeDriverCommand extends Command
 
     /**
      * Detect the installed Chrome / Chromium major version.
-     *
-     * @param  string  $os
-     * @return string|false
      */
-    protected function detectChromeVersion($os)
+    protected function detectChromeVersion(string $os): string|false
     {
         foreach (OperatingSystem::chromeVersionCommands($os) as $command) {
             $process = Process::fromShellCommandline($command);
@@ -150,12 +139,8 @@ class ChromeDriverCommand extends Command
 
     /**
      * Download the ChromeDriver archive.
-     *
-     * @param  string  $version
-     * @param  string  $os
-     * @return string
      */
-    protected function download($version, $os)
+    protected function download(string $version, string $os): string
     {
         $url = $this->resolveChromeDriverDownloadUrl($version, $os);
 
@@ -180,12 +165,9 @@ class ChromeDriverCommand extends Command
     /**
      * Extract the ChromeDriver binary from the archive and delete the archive.
      *
-     * @param  string  $archive
-     * @return string
-     *
      * @throws \Exception
      */
-    protected function extract($archive)
+    protected function extract(string $archive): string
     {
         $zip = new ZipArchive;
 
@@ -218,12 +200,8 @@ class ChromeDriverCommand extends Command
 
     /**
      * Rename the ChromeDriver binary and make it executable.
-     *
-     * @param  string  $binary
-     * @param  string  $os
-     * @return void
      */
-    protected function rename($binary, $os)
+    protected function rename(string $binary, string $os): void
     {
         $binary = str_replace(DIRECTORY_SEPARATOR, '/', $binary);
 
@@ -238,10 +216,8 @@ class ChromeDriverCommand extends Command
 
     /**
      * Get the Chrome versions per milestone.
-     *
-     * @return array
      */
-    protected function resolveChromeVersionsPerMilestone()
+    protected function resolveChromeVersionsPerMilestone(): ?array
     {
         return json_decode(
             $this->getUrl('https://googlechromelabs.github.io/chrome-for-testing/latest-versions-per-milestone-with-downloads.json'), true
@@ -251,11 +227,9 @@ class ChromeDriverCommand extends Command
     /**
      * Resolve the download URL.
      *
-     * @return string
-     *
      * @throws \Exception
      */
-    protected function resolveChromeDriverDownloadUrl(string $version, string $os)
+    protected function resolveChromeDriverDownloadUrl(string $version, string $os): string
     {
         $slug = OperatingSystem::chromeDriverSlug($os);
 
@@ -274,11 +248,9 @@ class ChromeDriverCommand extends Command
     /**
      * Get the contents of a URL using the 'proxy' and 'ssl-no-verify' command options.
      *
-     * @return string
-     *
      * @throws \Exception
      */
-    protected function getUrl(string $url)
+    protected function getUrl(string $url): string
     {
         $client = new Client();
 

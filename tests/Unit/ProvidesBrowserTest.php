@@ -2,11 +2,12 @@
 
 namespace Laravel\Dusk\Tests\Unit;
 
+use Facebook\WebDriver\Remote\RemoteWebDriver;
+use Laravel\Dusk\Browser;
 use Laravel\Dusk\Concerns\ProvidesBrowser;
 use Mockery as m;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 
 class ProvidesBrowserTest extends TestCase
 {
@@ -19,7 +20,8 @@ class ProvidesBrowserTest extends TestCase
 
     public function test_capture_failures_for()
     {
-        $browser = m::mock(stdClass::class);
+        $browser = m::mock(Browser::class);
+        $browser->shouldReceive('fitContent')->once()->andReturnSelf();
         $browser->shouldReceive('screenshot')->with(
             'failure-Laravel_Dusk_Tests_Unit_ProvidesBrowserTest_test_capture_failures_for-0'
         );
@@ -31,7 +33,8 @@ class ProvidesBrowserTest extends TestCase
     #[DataProvider('data')]
     public function test_capture_failures_for_data($data)
     {
-        $browser = m::mock(stdClass::class);
+        $browser = m::mock(Browser::class);
+        $browser->shouldReceive('fitContent')->once()->andReturnSelf();
         $browser->shouldReceive('screenshot')->with(
             sprintf('failure-Laravel_Dusk_Tests_Unit_ProvidesBrowserTest_test_capture_failures_for_data_%s-0', $data)
         );
@@ -43,7 +46,7 @@ class ProvidesBrowserTest extends TestCase
     #[DataProvider('data')]
     public function test_store_console_logs_for_data($data)
     {
-        $browser = m::mock(stdClass::class);
+        $browser = m::mock(Browser::class);
         $browser->shouldReceive('storeConsoleLog')->with(
             sprintf('Laravel_Dusk_Tests_Unit_ProvidesBrowserTest_test_store_console_logs_for_data_%s-0', $data)
         );
@@ -55,7 +58,7 @@ class ProvidesBrowserTest extends TestCase
     #[DataProvider('data')]
     public function test_truncate_test_name_where_that_name_is_really_really_really_too_long_and_might_cause_issues_data($data)
     {
-        $browser = m::mock(stdClass::class);
+        $browser = m::mock(Browser::class);
         $browser->shouldReceive('storeConsoleLog')->with(
             sprintf(
                 'Dusk_Tests_Unit_ProvidesBrowserTest_test_truncate_test_name_where_that_name_is_really_really_really_too_long_and_might_cause_issues_data_%s-0',
@@ -77,7 +80,7 @@ class ProvidesBrowserTest extends TestCase
     /**
      * Implementation of abstract ProvidesBrowser::driver().
      */
-    protected function driver()
+    protected function driver(): RemoteWebDriver
     {
     }
 }

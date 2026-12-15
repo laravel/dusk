@@ -10,11 +10,8 @@ trait MakesUrlAssertions
 {
     /**
      * Assert that the current URL (without the query string) matches the given string.
-     *
-     * @param  string  $url
-     * @return $this
      */
-    public function assertUrlIs($url)
+    public function assertUrlIs(string $url): static
     {
         $pattern = str_replace('\*', '.*', preg_quote($url, '/'));
 
@@ -38,11 +35,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL scheme matches the given scheme.
-     *
-     * @param  string  $scheme
-     * @return $this
      */
-    public function assertSchemeIs($scheme)
+    public function assertSchemeIs(string $scheme): static
     {
         $pattern = str_replace('\*', '.*', preg_quote($scheme, '/'));
 
@@ -58,11 +52,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL scheme does not match the given scheme.
-     *
-     * @param  string  $scheme
-     * @return $this
      */
-    public function assertSchemeIsNot($scheme)
+    public function assertSchemeIsNot(string $scheme): static
     {
         $actual = parse_url($this->driver->getCurrentURL(), PHP_URL_SCHEME) ?? '';
 
@@ -76,11 +67,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL host matches the given host.
-     *
-     * @param  string  $host
-     * @return $this
      */
-    public function assertHostIs($host)
+    public function assertHostIs(string $host): static
     {
         $pattern = str_replace('\*', '.*', preg_quote($host, '/'));
 
@@ -96,11 +84,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL host does not match the given host.
-     *
-     * @param  string  $host
-     * @return $this
      */
-    public function assertHostIsNot($host)
+    public function assertHostIsNot(string $host): static
     {
         $actual = parse_url($this->driver->getCurrentURL(), PHP_URL_HOST) ?? '';
 
@@ -114,11 +99,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL port matches the given port.
-     *
-     * @param  string  $port
-     * @return $this
      */
-    public function assertPortIs($port)
+    public function assertPortIs(string $port): static
     {
         $pattern = str_replace('\*', '.*', preg_quote($port, '/'));
 
@@ -134,11 +116,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL port does not match the given port.
-     *
-     * @param  string  $port
-     * @return $this
      */
-    public function assertPortIsNot($port)
+    public function assertPortIsNot(string $port): static
     {
         $actual = parse_url($this->driver->getCurrentURL(), PHP_URL_PORT) ?? '';
 
@@ -152,11 +131,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL path begins with the given path.
-     *
-     * @param  string  $path
-     * @return $this
      */
-    public function assertPathBeginsWith($path)
+    public function assertPathBeginsWith(string $path): static
     {
         $actualPath = parse_url($this->driver->getCurrentURL(), PHP_URL_PATH) ?? '';
 
@@ -170,11 +146,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL path ends with the given path.
-     *
-     * @param  string  $path
-     * @return $this
      */
-    public function assertPathEndsWith($path)
+    public function assertPathEndsWith(string $path): static
     {
         $actualPath = parse_url($this->driver->getCurrentURL(), PHP_URL_PATH) ?? '';
 
@@ -188,11 +161,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL path contains the given path.
-     *
-     * @param  string  $path
-     * @return $this
      */
-    public function assertPathContains($path)
+    public function assertPathContains(string $path): static
     {
         $actualPath = parse_url($this->driver->getCurrentURL(), PHP_URL_PATH) ?? '';
 
@@ -206,11 +176,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current path matches the given path.
-     *
-     * @param  string  $path
-     * @return $this
      */
-    public function assertPathIs($path)
+    public function assertPathIs(string $path): static
     {
         $pattern = str_replace('\*', '.*', preg_quote($path, '/'));
 
@@ -226,11 +193,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current path does not match the given path.
-     *
-     * @param  string  $path
-     * @return $this
      */
-    public function assertPathIsNot($path)
+    public function assertPathIsNot(string $path): static
     {
         $actualPath = parse_url($this->driver->getCurrentURL(), PHP_URL_PATH) ?? '';
 
@@ -244,24 +208,16 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the current URL matches the given named route's URL.
-     *
-     * @param  string  $route
-     * @param  array  $parameters
-     * @return $this
      */
-    public function assertRouteIs($route, $parameters = [])
+    public function assertRouteIs(string $route, array $parameters = []): static
     {
         return $this->assertPathIs(route($route, $parameters, false));
     }
 
     /**
      * Assert that the given query string parameter is present and has a given value.
-     *
-     * @param  string  $name
-     * @param  string|array|null  $value
-     * @return $this
      */
-    public function assertQueryStringHas($name, $value = null)
+    public function assertQueryStringHas(string $name, string|array|null $value = null): static
     {
         $output = $this->assertHasQueryStringParameter($name);
 
@@ -283,11 +239,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the given query string parameter is missing.
-     *
-     * @param  string  $name
-     * @return $this
      */
-    public function assertQueryStringMissing($name)
+    public function assertQueryStringMissing(string $name): static
     {
         $parsedUrl = parse_url($this->driver->getCurrentURL());
 
@@ -309,11 +262,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the URL's current hash fragment matches the given fragment.
-     *
-     * @param  string  $fragment
-     * @return $this
      */
-    public function assertFragmentIs($fragment)
+    public function assertFragmentIs(string $fragment): static
     {
         $pattern = preg_quote($fragment, '/');
 
@@ -329,11 +279,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the URL's current hash fragment begins with the given fragment.
-     *
-     * @param  string  $fragment
-     * @return $this
      */
-    public function assertFragmentBeginsWith($fragment)
+    public function assertFragmentBeginsWith(string $fragment): static
     {
         $actualFragment = (string) parse_url($this->driver->executeScript('return window.location.href;'), PHP_URL_FRAGMENT);
 
@@ -347,11 +294,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the URL's current hash fragment does not match the given fragment.
-     *
-     * @param  string  $fragment
-     * @return $this
      */
-    public function assertFragmentIsNot($fragment)
+    public function assertFragmentIsNot(string $fragment): static
     {
         $actualFragment = (string) parse_url($this->driver->executeScript('return window.location.href;'), PHP_URL_FRAGMENT);
 
@@ -365,11 +309,8 @@ trait MakesUrlAssertions
 
     /**
      * Assert that the given query string parameter is present.
-     *
-     * @param  string  $name
-     * @return array
      */
-    protected function assertHasQueryStringParameter($name)
+    protected function assertHasQueryStringParameter(string $name): array
     {
         $parsedUrl = parse_url($this->driver->getCurrentURL());
 
